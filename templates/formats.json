@@ -1,0 +1,10 @@
+{
+  "social-ig-post":     { "w": 1080, "h": 1350, "safe": 80,  "note": "Instagram portrait, seen at ~300px in feed" },
+  "social-ig-square":   { "w": 1080, "h": 1080, "safe": 80 },
+  "social-story":       { "w": 1080, "h": 1920, "safe": 220, "note": "top/bottom 220px covered by UI" },
+  "social-linkedin":    { "w": 1200, "h": 1500, "safe": 80 },
+  "social-x":           { "w": 1600, "h": 900,  "safe": 60 },
+  "slide-16x9":         { "w": 1920, "h": 1080, "safe": 55 },
+  "landing-section":    { "w": 1440, "h": 900,  "safe": 0 },
+  "mobile-screen":      { "w": 390,  "h": 844,  "safe": 0 }
+}

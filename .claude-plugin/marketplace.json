@@ -1,0 +1,7 @@
+{
+  "name": "aerolab-design",
+  "owner": { "name": "Aerolab" },
+  "plugins": [
+    { "name": "design-studio", "source": "./", "description": "Multi-agent design workflow with brand kits and critic loops." }
+  ]
+}
