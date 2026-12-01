@@ -67,6 +67,10 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 
 This repo is public. `.gitignore` keeps everything in `projects/` out except `aerolab` and `_template`. For a client, make a private repo and clone it into `projects/<client>/`; the studio treats it like any other project. Licensed fonts (`brand/fonts/`) are always ignored.
 
+## Roadmap
+
+See [BACKLOG.md](BACKLOG.md).
+
 ## Not built yet
 
 - Brand assets track: parametric templates per brand (see Ramp's "brand as software")

@@ -1,0 +1,46 @@
+# Backlog
+
+Ordered by impact. Size: S (hours), M (a day), L (several days).
+
+## Now: make the loop real and trustworthy
+
+Nothing below has run on a real job yet. These items make the first runs worth scoring.
+
+| # | Item | Why | Size |
+|---|---|---|---|
+| 1 | **Pilot run on a real Aerolab post** | The agent chain is untested end to end. Every other priority depends on what breaks here. | M |
+| 2 | **Brand fonts on the render machine** | Renders fall back to Inter, so every option is a little off-brand and critics score on a fake typeface. Load licensed fonts from a private path outside the repo (e.g. `~/.design-studio/fonts/<project>/`). | S |
+| 3 | **Score on the canvas** | Typing `a7 b9 c4` is friction, and friction means skipped scores, which means no calibration. Publish the canvas as an Artifact where you click a score and type a note per option, and the scores write back to `scores.json`. | M |
+| 4 | **Automatic checks before critics** | Text overflow, elements off canvas, colors outside tokens.json, contrast, font fallback. Cheap, deterministic, and it stops critics spending their 3 issues on bugs instead of design. | M |
+| 5 | **`scores.json` written by a script** | Today the orchestrator hand-writes JSON from critic output. Make `scripts/merge-scores.mjs` parse each critic's `a: 7` lines. One malformed file silently drops a round from the scoreboard. | S |
+| 6 | **Duplicate detection** | Five parallel explorers drift toward the same layout. Compare screenshots (perceptual hash) and re-run any option too similar to another before critique. | S |
+
+## Next: raise the ceiling toward 9s
+
+| # | Item | Why | Size |
+|---|---|---|---|
+| 7 | **Copy round before visuals** | On social, the headline is often what separates a 7 from a 9. A copy agent writes 8-10 headline options, you pick 2-3, and explorers design with those. | S |
+| 8 | **Imagery and illustration** | HTML-only work tops out around 7-8 for anything that needs images. Add a per-project asset library (photos, 3D, illustrations) and generation through Figma's image and vector tools. | L |
+| 9 | **Motion pass** | Social rewards motion. Add CSS animation to a picked option and export MP4/GIF with Playwright video capture. | M |
+| 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. | L |
+| 11 | **`/blend`** | Blends are common ("b's layout with d's type"). An explicit command that takes parts from named options beats a free-text note. | S |
+| 12 | **Image anchors for critics** | Critics read your notes but don't look at your 9s and 4s. Feed them the screenshots of your top and bottom options as visual anchors before scoring. | S |
+| 13 | **Critic tuning check** | Every 5 jobs, check the calibration miss. If it's over 1.5 points, rewrite the critic prompt that drifts most, using the biggest disagreements as examples. | M |
+| 14 | **Reference library per project** | Refero results are one-off. Keep a curated `refs/` per brand with tags and "what to steal" notes that carries across jobs. | M |
+
+## Later: scope and scale
+
+| # | Item | Why | Size |
+|---|---|---|---|
+| 15 | **Brand assets track ("brand as software")** | Parametric templates per brand: give one input, get a finished on-brand post. Build it after a few 9s exist to base templates on. Figma generative plugin or HTML templates. | L |
+| 16 | **Editable Figma export** | Current export is a code import or a flat PNG. Rebuild picked options as editable frames with auto-layout and variables. | L |
+| 17 | **Landing and app flows** | Multi-screen work, interaction states, responsive breakpoints. Needs flow-level critique, not just per-frame. | L |
+| 18 | **Client project setup** | One command that creates a private repo, clones it into `projects/<client>/` and runs brand extraction. | S |
+| 19 | **Studio-wide craft rules** | Some learnings are about craft, not brand ("never center a 3-line headline"). A studio-level taste file that every project reads, separate from each brand's taste.md. | S |
+| 20 | **Several people scoring** | Your designers score too, with calibration per person. Useful once the team uses it. | M |
+| 21 | **Cost and time per round** | Track tokens and minutes per round to tune how many options and loops are worth it. | S |
+| 22 | **Tests for the scripts** | render, canvas and compile with fixture data, run in CI. | S |
+
+## Open decisions
+
+- Is the Aerolab guideline text in `projects/aerolab/brand/source/` OK to keep public? If not, move the project to a private repo and rewrite git history.
