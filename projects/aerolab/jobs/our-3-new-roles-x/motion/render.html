@@ -25,7 +25,8 @@ let ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
 // ---------- pressure field (matches the static Figma background at t = 0) ----------
 function field(x, y, t) {
   const s = Math.sin(w * t), c1 = Math.sin(w * t + 1.1);
-  const cx = 1230 + 8 * s, cy = 430 + 5 * Math.sin(w * t + 0.6) - 5 * Math.sin(0.6);
+  const dA = Math.min(1, P.T / 8); // same drift speed whatever the loop length
+  const cx = 1230 + 8 * dA * s, cy = 430 + 5 * dA * (Math.sin(w * t + 0.6) - Math.sin(0.6));
   const depth = 1.0 + 0.008 * (c1 - Math.sin(1.1));
   const low = -depth * Math.exp(-(((x - cx) / (340 * (1 + 0.006 * (Math.sin(w * t + 2.0) - Math.sin(2.0))))) ** 2 + ((y - cy) / 300) ** 2));
   const high = 0.7 * Math.exp(-(((x + 120 + 4 * Math.sin(w * t + 2.4) - 4 * Math.sin(2.4)) / 520) ** 2 + ((y - 1050) / 420) ** 2));
@@ -179,7 +180,7 @@ function drawParticles(t) {
     }
   }
 }
-function lowCenter(t) { return [1230 + 8 * Math.sin(w * t), 430 + 5 * Math.sin(w * t + 0.6) - 5 * Math.sin(0.6)]; }
+function lowCenter(t) { const dA = Math.min(1, P.T / 8); return [1230 + 8 * dA * Math.sin(w * t), 430 + 5 * dA * (Math.sin(w * t + 0.6) - Math.sin(0.6))]; }
 
 // ---------- foreground: type layer, index layer, ladder arrows ----------
 let fgImg, idxImg, G;
@@ -257,9 +258,10 @@ function drawArrowRange(g, q, p, color, feather, noLead) {
       const C = g.wings[0][0], ext = 3.5 * hv;
       const end = wg => { const dx = wg[1][0] - C[0], dy = wg[1][1] - C[1], L = Math.hypot(dx, dy); const r = (L * hv + ext) / L; return [C[0] + dx * r, C[1] + dy * r]; };
       const A = end(g.wings[0]), B = end(g.wings[1]);
+      const ga = ctx.globalAlpha; ctx.globalAlpha = ga * Math.min(1, hi / 0.5); // head fades in over ~3-4 frames as it grows
       ctx.strokeStyle = color; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
       ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
-      ctx.lineCap = 'square';
+      ctx.lineCap = 'square'; ctx.globalAlpha = ga;
     }
   } else {
     const c = wi(q), f = 0.4, s0 = -f + c * (1 + f);   // front position along each arm, 0 = point, 1 = tip
@@ -311,7 +313,7 @@ function drawSeqArrow(a, t) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(bx, by, bw, bw);
   ctx.save(); ctx.translate(a.x, a.y); ctx.scale(a.s / 64, a.s / 64);
   ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
-  ctx.lineWidth = 7; drawArrowRange(g, 0, p, '#FCFCFC', false);
+  if (q > 0) { ctx.lineWidth = 7; drawArrowRange(g, 0, p, '#FCFCFC', false); }
   if (p - q > 0.001) { ctx.lineWidth = 7.8; drawArrowRange(g, q, p, '#FF5005', true, true); }
   ctx.restore();
   ctx = main;
