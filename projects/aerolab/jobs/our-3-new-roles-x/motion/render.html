@@ -307,41 +307,56 @@ function drawArrow(a, t) {
 // No partial strokes ever exist, so there are no stubs, nubs, pops or shaft/chevron overlaps.
 const mkLayer = () => { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; return [c, c.getContext('2d')]; };
 const [arrCv, actx] = mkLayer(), [whCv, wctx] = mkLayer();
-function glyph(c, g, color) {
-  c.strokeStyle = color; c.lineWidth = 7; c.lineCap = 'square'; c.lineJoin = 'miter';
-  c.beginPath(); c.moveTo(g.shaft[0][0], g.shaft[0][1]); c.lineTo(g.shaft[1][0], g.shaft[1][1]);
-  const [w0, w1] = g.wings; c.moveTo(w0[1][0], w0[1][1]); c.lineTo(w0[0][0], w0[0][1]); c.lineTo(w1[1][0], w1[1][1]);
-  c.stroke();
+// The glyph as three parts, each revealed by its own soft front, so every visible piece stays joined:
+// the shaft fills tail -> point, then both arms fill from the point outward to their tips.
+const [scCv, sctx] = mkLayer();
+const CAP = 3.5;
+function parts(g) {
+  const [s0, s1] = g.shaft, C = g.wings[0][0];
+  const unit = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; };
+  const ext = (a, b) => { const u = unit(a, b); return [[a[0] - u[0] * CAP, a[1] - u[1] * CAP], [b[0] + u[0] * CAP, b[1] + u[1] * CAP]]; };
+  return [
+    { seg: [s0, s1], axis: ext(s0, s1), prog: u => Math.min(1, u / 0.8) },
+    ...g.wings.map(w => ({ seg: [C, w[1]], axis: ext(C, w[1]), prog: u => clamp01((u - 0.76) / 0.24) })),
+  ];
 }
-function drawSeqArrow(a, t) {
-  const g = GEO[a.dir], { p, q, fade } = seqState(a.k, t);
-  if (p <= 0.001 || fade <= 0.001) return;
-  const pad = 14, bx = a.x - pad, by = a.y - pad, bw = a.s + 2 * pad, sc = a.s / 64;
-  const prep = c => { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(bx, by, bw, bw); c.save(); c.translate(a.x, a.y); c.scale(sc, sc); };
-  // orange: revealed behind the draw front p, removed behind the white front q
-  prep(actx); glyph(actx, g, '#FF5005');
-  frontMaskAxis(actx, a.dir, p, true);
-  if (q > 0) frontMaskAxis(actx, a.dir, q, false);
-  actx.restore();
-  let hasWhite = q > 0;
-  if (hasWhite) { prep(wctx); glyph(wctx, g, '#FCFCFC'); frontMaskAxis(wctx, a.dir, q, true); wctx.restore(); }
-  ctx.save(); ctx.globalAlpha = fade;
-  if (hasWhite) ctx.drawImage(whCv, bx * dpr, by * dpr, bw * dpr, bw * dpr, bx, by, bw, bw);
-  ctx.drawImage(arrCv, bx * dpr, by * dpr, bw * dpr, bw * dpr, bx, by, bw, bw);
-  ctx.restore();
-}
-// Axis from the tail to the tip for each direction, in the 64-unit space.
-function frontMaskAxis(c, dirName, u, keepBehind) {
-  // SE: tail (9,9) -> tip (56.5,56.5); NE: tail (9,55) -> tip (56.5,7.5)
-  const tail = dirName === 'SE' ? [5.5, 5.5] : [5.5, 58.5], tip = dirName === 'SE' ? [57, 57] : [57, 7];
-  const L = Math.hypot(tip[0] - tail[0], tip[1] - tail[1]), dx = (tip[0] - tail[0]) / L, dy = (tip[1] - tail[1]) / L;
-  const F = 6, pos = -F + u * (L + 2 * F);          // front travels from just before the tail to just past the tip
-  const ax = tail[0] + dx * (pos - F / 2), ay = tail[1] + dy * (pos - F / 2), bx2 = tail[0] + dx * (pos + F / 2), by2 = tail[1] + dy * (pos + F / 2);
-  const gr = c.createLinearGradient(ax, ay, bx2, by2);
+function maskAlong(c, axis, u, keepBehind) {
+  const [A, B] = axis, L = Math.hypot(B[0] - A[0], B[1] - A[1]), dx = (B[0] - A[0]) / L, dy = (B[1] - A[1]) / L;
+  const F = 6, pos = -F + u * (L + 2 * F);
+  const gr = c.createLinearGradient(A[0] + dx * (pos - F / 2), A[1] + dy * (pos - F / 2), A[0] + dx * (pos + F / 2), A[1] + dy * (pos + F / 2));
   gr.addColorStop(0, keepBehind ? 'rgba(0,0,0,1)' : 'rgba(0,0,0,0)');
   gr.addColorStop(1, keepBehind ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)');
   c.globalCompositeOperation = 'destination-in'; c.fillStyle = gr; c.fillRect(-20, -20, 104, 104);
   c.globalCompositeOperation = 'source-over';
+}
+// draw the glyph onto layer c (already transformed), keeping only what's between the fronts
+function revealGlyph(c, a, g, color, uShow, uHide, box) {
+  for (const pt of parts(g)) {
+    const show = pt.prog(uShow), hide = uHide == null ? 0 : pt.prog(uHide);
+    if (show <= 0 || hide >= 1) continue;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(box.x, box.y, box.w, box.w);
+    sctx.save(); sctx.translate(a.x, a.y); sctx.scale(a.s / 64, a.s / 64);
+    sctx.strokeStyle = color; sctx.lineWidth = 7; sctx.lineCap = 'square';
+    sctx.beginPath(); sctx.moveTo(pt.seg[0][0], pt.seg[0][1]); sctx.lineTo(pt.seg[1][0], pt.seg[1][1]); sctx.stroke();
+    if (show < 1) maskAlong(sctx, pt.axis, show, true);
+    if (hide > 0) maskAlong(sctx, pt.axis, hide, false);
+    sctx.restore();
+    c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.drawImage(scCv, box.x * dpr, box.y * dpr, box.w * dpr, box.w * dpr, box.x, box.y, box.w, box.w);
+    c.restore();
+  }
+}
+function drawSeqArrow(a, t) {
+  const g = GEO[a.dir], { p, q, fade } = seqState(a.k, t);
+  if (p <= 0.001 || fade <= 0.001) return;
+  const pad = 14, box = { x: a.x - pad, y: a.y - pad, w: a.s + 2 * pad };
+  for (const c of [actx, wctx]) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(box.x, box.y, box.w, box.w); }
+  revealGlyph(actx, a, g, '#FF5005', p, q > 0 ? q : null, box);   // orange: shown behind p, removed behind q
+  if (q > 0) revealGlyph(wctx, a, g, '#FCFCFC', q, null, box);    // white: shown behind q
+  ctx.save(); ctx.globalAlpha = fade;
+  if (q > 0) ctx.drawImage(whCv, box.x * dpr, box.y * dpr, box.w * dpr, box.w * dpr, box.x, box.y, box.w, box.w);
+  ctx.drawImage(arrCv, box.x * dpr, box.y * dpr, box.w * dpr, box.w * dpr, box.x, box.y, box.w, box.w);
+  ctx.restore();
 }
 const tintCv = document.createElement('canvas'); tintCv.width = W * dpr; tintCv.height = H * dpr;
 const tctx = tintCv.getContext('2d');
