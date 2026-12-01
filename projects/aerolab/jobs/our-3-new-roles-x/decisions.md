@@ -30,3 +30,8 @@ Human score: pending
 Client: "ya casi estamos ready". No bounce/lean; ease-out only; staggered appearance (~0.5s apart, overlapping); staggered fade; fix brighter overlap at shaft/chevron joint while fading; loop must start at the beginning, not mid-sequence.
 Applied: easeOutQuart draw-on 0.9s, easeOutCubic to-white 0.7s and fade 0.6s; starts 0.25/0.75/1.25s; fades 4.75/5.0/5.25s; each arrow composited on its own layer before fading; startAt 0; loop 6.8s.
 Note: the poster-frame offset was my idea and the client found it weird. Don't change loop start without asking.
+
+## 2026-12-01, round 4 result
+Picked: r4v5 (critic 9.0). Path 8.6 -> 8.8 -> 8.9 -> 8.9 -> 9.0.
+Key lesson: growing strokes piece by piece always leaves artefacts (stubs, nubs, pops, overlaps). Reveal the final glyph with soft fronts instead, ordered so every visible piece is joined: shaft tail -> point, then head tip-first.
+Human score: pending
