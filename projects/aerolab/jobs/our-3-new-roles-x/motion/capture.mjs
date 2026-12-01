@@ -13,7 +13,8 @@ const args = process.argv.slice(2);
 const [layout = 'ladder04', fpsArg = '30', out = `out-${layout}.mp4`] = args.filter(a => !a.startsWith('--') && !a.startsWith('{'));
 const opt = (name, d) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : d; };
 const fps = Number(fpsArg), scale = Number(opt('scale', '2'));
-const config = { layout, ...JSON.parse(opt('config', '{}')) };
+const geomAll = JSON.parse(fs.readFileSync(new URL('./geom.json', import.meta.url), 'utf8'));
+const config = { layout, ...(geomAll[layout]?.T ? { T: geomAll[layout].T } : {}), ...JSON.parse(opt('config', '{}')) };
 const T = config.T || 8;
 const onlyFrames = opt('frames', null)?.split(',').map(Number);
 

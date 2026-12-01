@@ -220,20 +220,22 @@
   ],
   "seq": {
    "01": {
-    "in": 0.35,
-    "toWhite": 1.55
+    "in": 0.25,
+    "toWhite": 1.25,
+    "out": 4.75
    },
    "02": {
-    "in": 1.72,
-    "toWhite": 2.98
+    "in": 0.75,
+    "toWhite": 1.75,
+    "out": 5.0
    },
    "03": {
-    "in": 3.14,
-    "toWhite": 4.42
+    "in": 1.25,
+    "toWhite": 2.25,
+    "out": 5.25
    }
   },
-  "startAt": 5.3,
-  "fadeOut": 7.15,
-  "fadeDur": 0.7
+  "startAt": 0,
+  "T": 6.8
  }
 }

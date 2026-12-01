@@ -25,3 +25,8 @@ Declined critic asks: move the low away from the type (client likes the backgrou
 Lesson for the critic: inspect glyph geometry at 4-8x (tips, caps, chip heights, arrow scale vs cap height), not only motion.
 Poster frame: the file starts at the full white ladder so X's preview shows the whole message.
 Human score: pending
+
+## 2026-12-01, round 4 feedback (on r3v3)
+Client: "ya casi estamos ready". No bounce/lean; ease-out only; staggered appearance (~0.5s apart, overlapping); staggered fade; fix brighter overlap at shaft/chevron joint while fading; loop must start at the beginning, not mid-sequence.
+Applied: easeOutQuart draw-on 0.9s, easeOutCubic to-white 0.7s and fade 0.6s; starts 0.25/0.75/1.25s; fades 4.75/5.0/5.25s; each arrow composited on its own layer before fading; startAt 0; loop 6.8s.
+Note: the poster-frame offset was my idea and the client found it weird. Don't change loop start without asking.
