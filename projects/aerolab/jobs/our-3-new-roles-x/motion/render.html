@@ -12,8 +12,8 @@ const P = Object.assign({
   layout: 'ladder04', T: 8,
   isoStep: 8, isoAlphaHigh: 0.10, isoAlphaLow: 0.18,
   seedSpacing: 112, life: 3.4, lifeJitter: 0.8, fadeIn: 0.8, fadeOut: 1.0,
-  arrowAlpha: 0.36, speedRef: 30, inflow: 22, eyeR: [55, 125], trail: 0.32, typeDim: 0.55,
-  lean: 4, beatOrder: ['01', '02', '03'], beatFirst: -1.333,
+  arrowAlpha: 0.36, speedRef: 30, inflow: 26, eyeR: [55, 125], trail: 0.45, trailAlpha: 0.42, typeDim: 0.55, typeClear: [30, 72],
+  lean: 4, beatOrder: ['01', '02', '03'], beatTimes: { '01': -1.30, '02': 1.25, '03': 4.05 },
 }, window.CONFIG || {});
 const TAU = Math.PI * 2, w = TAU / P.T;
 const cv = document.getElementById('c');
@@ -29,7 +29,7 @@ function field(x, y, t) {
   const low = -depth * Math.exp(-(((x - cx) / (340 * (1 + 0.006 * (Math.sin(w * t + 2.0) - Math.sin(2.0))))) ** 2 + ((y - cy) / 300) ** 2));
   const high = 0.7 * Math.exp(-(((x + 120 + 4 * Math.sin(w * t + 2.4) - 4 * Math.sin(2.4)) / 520) ** 2 + ((y - 1050) / 420) ** 2));
   const ridge = 0.25 * Math.exp(-(((x - 520 - 3 * Math.sin(w * t + 0.7) + 3 * Math.sin(0.7)) / 260) ** 2 + ((y + 80) / 260) ** 2));
-  const ph = 0.06 * Math.sin(w * t), ph2 = 0.045 * Math.sin(w * t + 1.7) - 0.045 * Math.sin(1.7);
+  const ph = 0.06 * Math.sin(w * t) + 0.025 * (Math.sin(2 * w * t + 0.4) - Math.sin(0.4)), ph2 = 0.045 * Math.sin(w * t + 1.7) - 0.045 * Math.sin(1.7);
   const wave = 0.035 * Math.sin(x / 170 + y / 240 + ph) + 0.02 * Math.cos(x / 90 - y / 130 - ph2);
   return low + high + ridge + wave + (x / W) * 0.18;
 }
@@ -108,7 +108,8 @@ for (let gy = 0, k = 0; gy < Math.ceil(H / P.seedSpacing) + 1; gy++) for (let gx
   const x = (gx + 0.15 + 0.7 * hash(k)) * P.seedSpacing - P.seedSpacing * 0.3;
   const y = (gy + 0.15 + 0.7 * hash(k + 91)) * P.seedSpacing - P.seedSpacing * 0.3;
   if (x < 20 || x > W - 20 || y < 20 || y > H - 20) continue;
-  seeds.push({ x, y, b: hash(k + 7) * P.T, L: P.life + (hash(k + 13) - 0.5) * P.lifeJitter });
+  const n = seeds.length, gr = 0.6180339887498949;
+  seeds.push({ x, y, b: ((n * gr + 0.37) % 1) * P.T, L: P.life + ((((n * 0.7548776662 + 0.11) % 1)) - 0.5) * P.lifeJitter });
 }
 const masks = []; // text boxes from geom
 function maskAt(x, y) {
@@ -116,7 +117,7 @@ function maskAt(x, y) {
   for (const r of masks) {
     const dx = Math.max(r.x - x, 0, x - (r.x + r.w)), dy = Math.max(r.y - y, 0, y - (r.y + r.h));
     const d = Math.hypot(dx, dy);
-    m = Math.min(m, smooth(14, 40, d));
+    m = Math.min(m, smooth(P.typeClear[0], P.typeClear[1], d));
   }
   return m;
 }
@@ -157,7 +158,7 @@ function drawParticles(t) {
       if (!trail[j]) break;
       const [qx, qy] = trail[j];
       const back = Math.hypot(qx - x, qy - y); if (back <= half) continue;
-      ctx.strokeStyle = `rgba(252,252,252,${(alpha * 0.28 * (1 - (j - 1) / nTrail)).toFixed(3)})`; ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(252,252,252,${(alpha * P.trailAlpha * (1 - (j - 1) / nTrail)).toFixed(3)})`; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke(); px = qx; py = qy;
     }
   }
@@ -182,21 +183,22 @@ const LAB_W = toOklab(WHITE), LAB_O = toOklab(ORANGE);
 function mixColor(k) { const c = fromOklab(LAB_W.map((v, i) => v + (LAB_O[i] - v) * k)); return `rgb(${c[0]},${c[1]},${c[2]})`; }
 const easeOutCubic = x => 1 - (1 - x) ** 3;
 const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
-function beatTimes() { const step = P.T / P.beatOrder.length; const m = {}; P.beatOrder.forEach((k, i) => m[k] = P.beatFirst + i * step); return m; }
+function beatTimes() { return P.beatTimes; }
+function holdOf(k) { const o = P.beatOrder, i = o.indexOf(k), nx = o[(i + 1) % o.length]; return ((P.beatTimes[nx] - P.beatTimes[k]) % P.T + P.T) % P.T; }
 const easeOutExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
 function phase(k, t) { // tau since this arrow's beat, wrapped
   const b = beatTimes()[k]; return ((t - b) % P.T + P.T) % P.T;
 }
 // Orange segment [q, p] along the arrow: p draws on at the beat, q wipes it off (forward) at the next beat
 function orangeRange(k, t) {
-  const tau = phase(k, t), step = P.T / P.beatOrder.length;
+  const tau = phase(k, t), step = holdOf(k);
   const p = easeOutExpo(Math.min(1, Math.max(0, tau - 0.22) / 0.6)); // arrives after the previous one starts clearing
   const q = tau > step ? easeInOut(Math.min(1, (tau - step) / 0.45)) : 0;
   return [q, p];
 }
 function activeAmount(k, t) { const [q, p] = orangeRange(k, t); return Math.max(0, p - q); }
 function lean(k, t) { // settle 4px forward while active (cubic-bezier .2,.8,.2,1 feel), ease back on hand-off
-  const tau = phase(k, t), step = P.T / P.beatOrder.length;
+  const tau = phase(k, t), step = holdOf(k);
   const inn = 1 - Math.pow(1 - Math.min(1, tau / 0.7), 4);
   const out = tau > step ? easeInOut(Math.min(1, (tau - step) / 0.7)) : 0;
   return P.lean * Math.max(0, inn - out);
@@ -208,12 +210,29 @@ const GEO = {
 };
 const lerp = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 function strokeSeg(a, b, u0, u1) { if (u1 <= u0) return; const s0 = lerp(a, b, u0), s1 = lerp(a, b, u1); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); }
-function drawArrowRange(g, q, p) { // map [q,p] over shaft (first 60%) then wings (last 40%)
-  const SPLIT = 0.6, sh = u => Math.min(1, u / SPLIT), wi = u => Math.max(0, (u - SPLIT) / (1 - SPLIT));
-  ctx.beginPath();
-  strokeSeg(g.shaft[0], g.shaft[1], sh(q), sh(p));
-  for (const wg of g.wings) strokeSeg(wg[0], wg[1], wi(q), wi(p));
-  ctx.stroke();
+function drawArrowRange(g, q, p, color, feather) {
+  // [q,p] over shaft (first 60%) then wings (last 40%). Wings grow out from the point and clear back into it,
+  // so the colour arrives through the shaft and leaves through the tip.
+  const SPLIT = 0.6, sh = u => Math.min(1, Math.max(0, u / SPLIT)), wi = u => Math.max(0, (u - SPLIT) / (1 - SPLIT));
+  const a = sh(q), b = sh(p);
+  if (b > a) {
+    const [s0, s1] = [lerp(g.shaft[0], g.shaft[1], a), lerp(g.shaft[0], g.shaft[1], b)];
+    if (feather) {
+      const gr = ctx.createLinearGradient(s0[0], s0[1], s1[0], s1[1]);
+      const len = b - a, f = Math.min(0.5, 0.11 / Math.max(len, 1e-3));
+      const lead = p < 1 ? f : 0, trail = q > 0 ? f : 0;
+      gr.addColorStop(0, q > 0 ? color + '00' : color); gr.addColorStop(Math.min(1, trail), color);
+      gr.addColorStop(Math.max(0, 1 - lead), color); gr.addColorStop(1, p < 1 ? color + '00' : color);
+      ctx.strokeStyle = gr;
+    } else ctx.strokeStyle = color;
+    ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke();
+  }
+  const grow = wi(p), clear = wi(q), hi = Math.min(grow, 1 - clear);
+  if (hi > 0.001) {
+    ctx.strokeStyle = color; ctx.beginPath();
+    for (const wg of g.wings) strokeSeg(wg[0], wg[1], 0, hi);
+    ctx.stroke();
+  }
 }
 function drawArrow(a, t) {
   const g = GEO[a.dir], n = lean(a.k, t);
@@ -221,9 +240,9 @@ function drawArrow(a, t) {
   const sc = a.s / 64;
   ctx.save(); ctx.translate(a.x + d[0] * n, a.y + d[1] * n); ctx.scale(sc, sc);
   ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
-  ctx.strokeStyle = '#FCFCFC'; ctx.lineWidth = 7; drawArrowRange(g, 0, 1);
+  ctx.lineWidth = 7; drawArrowRange(g, 0, 1, '#FCFCFC', false);
   const [q, p] = orangeRange(a.k, t);
-  if (p - q > 0.001) { ctx.strokeStyle = '#FF5005'; ctx.lineWidth = 7.8; drawArrowRange(g, q, p); }
+  if (p - q > 0.001) { ctx.lineWidth = 7.8; drawArrowRange(g, q, p, '#FF5005', true); }
   ctx.restore();
 }
 function drawIndexes(t) {
