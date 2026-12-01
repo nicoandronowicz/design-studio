@@ -236,13 +236,28 @@ function drawArrowRange(g, q, p, color, feather) {
     } else ctx.strokeStyle = color;
     ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke();
   }
-  // The head never shows partial orange: it grows out of the point on the way in, and on the way out
-  // it stays fully orange until the shaft wipe reaches it, then turns white in one frame (no salmon blends).
-  const hi = q > 0 ? (sh(q) < 1 ? wi(p) : 0) : wi(p);
-  if (hi > 0.001) {
-    ctx.strokeStyle = color; ctx.beginPath();
-    for (const wg of g.wings) strokeSeg(wg[0], wg[1], 0, hi);
-    ctx.stroke();
+  // Head: grows out of the point on the way in. On the way out, once the shaft is clear, the same feathered
+  // front continues from the point out along both arms and leaves past the tips (nothing static, no one-frame flip).
+  if (q <= 0 || sh(q) < 1) {
+    const hi = wi(p);
+    if (hi > 0.001) { ctx.strokeStyle = color; ctx.beginPath(); for (const wg of g.wings) strokeSeg(wg[0], wg[1], 0, hi); ctx.stroke(); }
+  } else {
+    const c = wi(q), f = 0.4, s0 = -f + c * (1 + f);   // front position along each arm, 0 = point, 1 = tip
+    if (s0 < 1) {
+      const rgba = a => `rgba(255,80,5,${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+      const lo = Math.max(0, s0);
+      for (const wg of g.wings) {
+        const A = lerp(wg[0], wg[1], lo), B = wg[1];
+        const gr = ctx.createLinearGradient(A[0], A[1], B[0], B[1]);
+        const span = 1 - lo, at = u => (u - s0) / f;           // alpha ramps 0 -> 1 behind the front
+        gr.addColorStop(0, rgba(at(lo)));
+        if (s0 + f < 1) gr.addColorStop((s0 + f - lo) / span, rgba(1));
+        gr.addColorStop(1, rgba(at(1)));
+        ctx.strokeStyle = gr; ctx.lineCap = lo > 0 ? 'butt' : 'square';
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      ctx.lineCap = 'square';
+    }
   }
 }
 function drawArrow(a, t) {
