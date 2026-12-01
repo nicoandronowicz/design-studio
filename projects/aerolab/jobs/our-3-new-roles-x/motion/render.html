@@ -12,8 +12,8 @@ const P = Object.assign({
   layout: 'ladder04', T: 8,
   isoStep: 8, isoAlphaHigh: 0.10, isoAlphaLow: 0.18,
   seedSpacing: 112, life: 3.4, lifeJitter: 0.8, fadeIn: 0.8, fadeOut: 1.0,
-  arrowAlpha: 0.36, speedRef: 30, inflow: 26, eyeR: [55, 125], trail: 0.45, trailAlpha: 0.42, typeDim: 0.55, typeClear: [30, 72],
-  lean: 4, beatOrder: ['01', '02', '03'], beatTimes: { '01': -1.30, '02': 1.25, '03': 4.05 },
+  arrowAlpha: 0.36, speedRef: 32, inflow: 26, eyeR: [55, 125], trail: 0.9, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
+  lean: 3, beatOrder: ['01', '02', '03'], beatTimes: { '01': -1.30, '02': 1.25, '03': 4.05 },
 }, window.CONFIG || {});
 const TAU = Math.PI * 2, w = TAU / P.T;
 const cv = document.getElementById('c');
@@ -48,8 +48,9 @@ function wind(x, y, t) {
   const sp = m / gRef;                     // 0..1 relative speed
   const ca = Math.cos(inflow), sa = Math.sin(inflow);
   const ux = (vx / m) * ca + ix * sa, uy = (vy / m) * ca + iy * sa;
-  const v = (0.3 + 0.7 * sp) * P.speedRef;
-  return [ux * v, uy * v, sp];
+  const spn = Math.min(1, sp / 0.45) ** 0.85;          // ~8 px/s at the edges, ~30 px/s where rings are tight
+  const v = (0.27 + 0.73 * spn) * P.speedRef;
+  return [ux * v, uy * v, spn];
 }
 
 // ---------- isobars ----------
@@ -109,7 +110,7 @@ for (let gy = 0, k = 0; gy < Math.ceil(H / P.seedSpacing) + 1; gy++) for (let gx
   const y = (gy + 0.15 + 0.7 * hash(k + 91)) * P.seedSpacing - P.seedSpacing * 0.3;
   if (x < 20 || x > W - 20 || y < 20 || y > H - 20) continue;
   const n = seeds.length, gr = 0.6180339887498949;
-  seeds.push({ x, y, b: ((n * gr + 0.37) % 1) * P.T, L: P.life + ((((n * 0.7548776662 + 0.11) % 1)) - 0.5) * P.lifeJitter });
+  seeds.push({ x, y, len: 0.85 + 0.3 * hash(k + 31), op: 0.9 + 0.2 * hash(k + 57), b: ((n * gr + 0.37) % 1) * P.T, L: P.life + ((((n * 0.7548776662 + 0.11) % 1)) - 0.5) * P.lifeJitter });
 }
 const masks = []; // text boxes from geom
 function maskAt(x, y) {
@@ -129,7 +130,7 @@ function drawParticles(t) {
     if (age > s.L) continue;
     // integrate from birth along the time-varying flow (RK2, 1/60s)
     let x = s.x, y = s.y, tt = t - age; const dt = 1 / 60; let v = wind(x, y, tt);
-    const trail = []; const nTrail = 3, tStep = P.trail / nTrail;
+    const trail = []; const nTrail = 4, tStep = P.trail / nTrail;
     for (let a = 0; a < age; a += dt) {
       const h = Math.min(dt, age - a);
       const k1 = wind(x, y, tt), k2 = wind(x + k1[0] * h / 2, y + k1[1] * h / 2, tt + h / 2);
@@ -138,12 +139,12 @@ function drawParticles(t) {
       for (let j = 1; j <= nTrail; j++) if (!trail[j] && back <= j * tStep && back > j * tStep - h) trail[j] = [x, y];
     }
     const sp = v[2];
-    let alpha = P.arrowAlpha * smooth(0, P.fadeIn, age) * smooth(0, P.fadeOut, s.L - age) * (0.7 + 0.3 * Math.min(1, sp * 1.6));
+    let alpha = s.op * P.arrowAlpha * smooth(0, P.fadeIn, age) * smooth(0, P.fadeOut, s.L - age) * (0.7 + 0.3 * Math.min(1, sp * 1.6));
     alpha *= maskAt(x, y);
     const lc = lowCenter(t); alpha *= smooth(P.eyeR[0], P.eyeR[1], Math.hypot(x - lc[0], y - lc[1]));
     if (alpha < 0.004) continue;
     const ang = Math.atan2(v[1], v[0]);
-    const half = 7 + 3 * Math.min(1, sp * 1.6); // stronger wind, slightly longer glyph
+    const half = (7 + 3 * sp) * s.len; // stronger wind, slightly longer glyph; +-15% per seed
     const ux = Math.cos(ang), uy = Math.sin(ang);
     const hx = x + ux * half, hy = y + uy * half, bx = x - ux * half, by = y - uy * half;
     ctx.strokeStyle = `rgba(252,252,252,${alpha.toFixed(3)})`; ctx.lineWidth = 1.25;
@@ -152,14 +153,19 @@ function drawParticles(t) {
     ctx.moveTo(hx - hl * Math.cos(ang - 0.6), hy - hl * Math.sin(ang - 0.6)); ctx.lineTo(hx, hy);
     ctx.lineTo(hx - hl * Math.cos(ang + 0.6), hy - hl * Math.sin(ang + 0.6));
     ctx.stroke();
-    // faint trail: the path it just travelled, fading out behind the glyph
-    let px = bx, py = by;
+    // trail: the path it just travelled, tapering from the glyph tail; per-seed variation so they don't look stamped
+    let px = bx, py = by, drawn = 0;
+    ctx.lineWidth = 1;
     for (let j = 1; j <= nTrail; j++) {
       if (!trail[j]) break;
       const [qx, qy] = trail[j];
-      const back = Math.hypot(qx - x, qy - y); if (back <= half) continue;
-      ctx.strokeStyle = `rgba(252,252,252,${(alpha * P.trailAlpha * (1 - (j - 1) / nTrail)).toFixed(3)})`; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke(); px = qx; py = qy;
+      if (Math.hypot(qx - x, qy - y) <= half + 0.5) continue; // still under the glyph
+      const k0 = drawn / nTrail, k1 = (drawn + 1) / nTrail;
+      const g = ctx.createLinearGradient(px, py, qx, qy);
+      g.addColorStop(0, `rgba(252,252,252,${(alpha * P.trailAlpha * (1 - k0)).toFixed(3)})`);
+      g.addColorStop(1, `rgba(252,252,252,${(alpha * P.trailAlpha * (1 - k1)).toFixed(3)})`);
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
+      px = qx; py = qy; drawn++;
     }
   }
 }
@@ -197,11 +203,14 @@ function orangeRange(k, t) {
   return [q, p];
 }
 function activeAmount(k, t) { const [q, p] = orangeRange(k, t); return Math.max(0, p - q); }
-function lean(k, t) { // settle 4px forward while active (cubic-bezier .2,.8,.2,1 feel), ease back on hand-off
-  const tau = phase(k, t), step = holdOf(k);
-  const inn = 1 - Math.pow(1 - Math.min(1, tau / 0.7), 4);
-  const out = tau > step ? easeInOut(Math.min(1, (tau - step) / 0.7)) : 0;
-  return P.lean * Math.max(0, inn - out);
+function lean(k, t) { // a 3px push as the colour arrives, then back onto the grid (no held offset)
+  const tau = phase(k, t) - 0.22;
+  if (tau < 0 || tau > 1.4) return 0;
+  const up = 0.32;
+  if (tau < up) return P.lean * (1 - (1 - tau / up) ** 3);
+  const u = Math.min(1, (tau - up) / 0.75);
+  const back = 1 - (3 * u * u - 2 * u * u * u); // smoothstep return to the grid
+  return P.lean * back;
 }
 // Arrow geometry in the 64-unit component space: shaft, then two wings growing from the tip
 const GEO = {
@@ -229,9 +238,10 @@ function drawArrowRange(g, q, p, color, feather) {
   }
   const grow = wi(p), clear = wi(q), hi = Math.min(grow, 1 - clear);
   if (hi > 0.001) {
+    const ga = ctx.globalAlpha; ctx.globalAlpha = ga * Math.min(1, hi / 0.15);
     ctx.strokeStyle = color; ctx.beginPath();
     for (const wg of g.wings) strokeSeg(wg[0], wg[1], 0, hi);
-    ctx.stroke();
+    ctx.stroke(); ctx.globalAlpha = ga;
   }
 }
 function drawArrow(a, t) {
@@ -245,12 +255,20 @@ function drawArrow(a, t) {
   if (p - q > 0.001) { ctx.lineWidth = 7.8; drawArrowRange(g, q, p, '#FF5005', true); }
   ctx.restore();
 }
+const tintCv = document.createElement('canvas'); tintCv.width = W * dpr; tintCv.height = H * dpr;
+const tctx = tintCv.getContext('2d');
 function drawIndexes(t) {
   for (const ix of G.indexes) {
-    const k = activeAmount(ix.k, t);
+    const k = activeAmount(ix.k, t - 0.08);
+    // white index layer, isolated to this index, then tinted toward orange
+    tctx.setTransform(dpr, 0, 0, dpr, 0, 0); tctx.clearRect(ix.x - 4, ix.y - 4, ix.w + 8, ix.h + 8);
+    tctx.save(); tctx.beginPath(); tctx.rect(ix.x - 2, ix.y - 2, ix.w + 4, ix.h + 4); tctx.clip();
+    tctx.drawImage(idxImg, 0, 0, W, H);
+    tctx.globalCompositeOperation = 'source-atop'; tctx.fillStyle = `rgba(255,80,5,${(0.6 * k).toFixed(3)})`;
+    tctx.fillRect(ix.x - 2, ix.y - 2, ix.w + 4, ix.h + 4); tctx.restore();
     ctx.save(); ctx.globalAlpha = 0.6 + 0.4 * k;
-    ctx.beginPath(); ctx.rect(ix.x - 2, ix.y - 2, ix.w + 4, ix.h + 4); ctx.clip();
-    ctx.drawImage(idxImg, 0, 0, W, H); ctx.restore();
+    ctx.drawImage(tintCv, (ix.x - 4) * dpr, (ix.y - 4) * dpr, (ix.w + 8) * dpr, (ix.h + 8) * dpr, ix.x - 4, ix.y - 4, ix.w + 8, ix.h + 8);
+    ctx.restore();
   }
 }
 
