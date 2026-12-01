@@ -17,3 +17,7 @@ projects/*
 
 node_modules/
 .DS_Store
+
+# Motion review renders and videos are rebuildable
+**/motion/review/
+*.mp4

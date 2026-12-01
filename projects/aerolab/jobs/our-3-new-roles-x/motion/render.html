@@ -1,0 +1,256 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pressure loop</title>
+<style>html,body{margin:0;background:#2A2823}canvas{display:block}</style>
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-contour.min.js"></script>
+</head><body><canvas id="c" width="1600" height="900"></canvas>
+<script>
+// Deterministic frame renderer. Everything is a pure function of t, periodic in T,
+// so frame(T) === frame(0) and the loop has no seam.
+const W = 1600, H = 900;
+const P = Object.assign({
+  layout: 'ladder04', T: 8,
+  isoStep: 8, isoAlphaHigh: 0.10, isoAlphaLow: 0.18,
+  seedSpacing: 112, life: 3.4, lifeJitter: 0.8, fadeIn: 0.8, fadeOut: 1.0,
+  arrowAlpha: 0.36, speedRef: 30, inflow: 22, eyeR: [55, 125], trail: 0.32, typeDim: 0.55,
+  lean: 4, beatOrder: ['01', '02', '03'], beatFirst: -1.333,
+}, window.CONFIG || {});
+const TAU = Math.PI * 2, w = TAU / P.T;
+const cv = document.getElementById('c');
+const dpr = window.devicePixelRatio || 1;
+cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+let ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+
+// ---------- pressure field (matches the static Figma background at t = 0) ----------
+function field(x, y, t) {
+  const s = Math.sin(w * t), c1 = Math.sin(w * t + 1.1);
+  const cx = 1230 + 4 * s, cy = 430 + 3 * Math.sin(w * t + 0.6) - 3 * Math.sin(0.6);
+  const depth = 1.0 + 0.008 * (c1 - Math.sin(1.1));
+  const low = -depth * Math.exp(-(((x - cx) / (340 * (1 + 0.006 * (Math.sin(w * t + 2.0) - Math.sin(2.0))))) ** 2 + ((y - cy) / 300) ** 2));
+  const high = 0.7 * Math.exp(-(((x + 120 + 4 * Math.sin(w * t + 2.4) - 4 * Math.sin(2.4)) / 520) ** 2 + ((y - 1050) / 420) ** 2));
+  const ridge = 0.25 * Math.exp(-(((x - 520 - 3 * Math.sin(w * t + 0.7) + 3 * Math.sin(0.7)) / 260) ** 2 + ((y + 80) / 260) ** 2));
+  const ph = 0.06 * Math.sin(w * t), ph2 = 0.045 * Math.sin(w * t + 1.7) - 0.045 * Math.sin(1.7);
+  const wave = 0.035 * Math.sin(x / 170 + y / 240 + ph) + 0.02 * Math.cos(x / 90 - y / 130 - ph2);
+  return low + high + ridge + wave + (x / W) * 0.18;
+}
+function grad(x, y, t) { const e = 1.5; return [(field(x + e, y, t) - field(x - e, y, t)) / (2 * e), (field(x, y + e, t) - field(x, y - e, t)) / (2 * e)]; }
+
+// Southern-hemisphere geostrophic wind (clockwise around lows on screen), with surface friction
+// turning it a few degrees across the isobars toward low pressure.
+const inflow = P.inflow * Math.PI / 180;
+let gRef = 0;
+for (let i = 0; i < 400; i++) { const g = grad(40 + (i % 20) * 80, 40 + Math.floor(i / 20) * 42, 0); gRef = Math.max(gRef, Math.hypot(g[0], g[1])); }
+function wind(x, y, t) {
+  const [gx, gy] = grad(x, y, t);
+  const m = Math.hypot(gx, gy) || 1e-9;
+  const vx = -gy, vy = gx;                 // tangent: clockwise around the low on screen
+  const ix = -gx / m, iy = -gy / m;        // toward low pressure
+  const sp = m / gRef;                     // 0..1 relative speed
+  const ca = Math.cos(inflow), sa = Math.sin(inflow);
+  const ux = (vx / m) * ca + ix * sa, uy = (vy / m) * ca + iy * sa;
+  const v = (0.3 + 0.7 * sp) * P.speedRef;
+  return [ux * v, uy * v, sp];
+}
+
+// ---------- isobars ----------
+const gw = Math.ceil(W / P.isoStep) + 1, gh = Math.ceil(H / P.isoStep) + 1;
+const vals = new Float64Array(gw * gh);
+let levels;
+(function () { // fixed thresholds from t = 0 so contours never pop between frames
+  let mn = Infinity, mx = -Infinity;
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const v = field(i * P.isoStep, j * P.isoStep, 0); mn = Math.min(mn, v); mx = Math.max(mx, v); }
+  levels = []; for (let v = mn + 0.06; v < mx; v += 0.085) levels.push(v);
+})();
+function smoothPath(pts, closed) {
+  ctx.beginPath();
+  if (closed) {
+    const n = pts.length; const m0 = mid(pts[n - 1], pts[0]); ctx.moveTo(m0[0], m0[1]);
+    for (let i = 0; i < n; i++) { const p = pts[i], m = mid(p, pts[(i + 1) % n]); ctx.quadraticCurveTo(p[0], p[1], m[0], m[1]); }
+  } else {
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) { const m = mid(pts[i], pts[i + 1]); ctx.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); }
+    const l = pts[pts.length - 1]; ctx.lineTo(l[0], l[1]);
+  }
+}
+function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+const isoCv = document.createElement('canvas'); isoCv.width = W * dpr; isoCv.height = H * dpr;
+const ictx = isoCv.getContext('2d');
+function drawIsobars(t) {
+  const main = ctx; ctx = ictx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) vals[j * gw + i] = field(i * P.isoStep, j * P.isoStep, t);
+  const polys = d3.contours().size([gw, gh]).thresholds(levels)(vals);
+  ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  polys.forEach((poly, li) => {
+    const a = P.isoAlphaHigh + (P.isoAlphaLow - P.isoAlphaHigh) * (1 - li / (levels.length - 1));
+    ctx.strokeStyle = `rgba(252,252,252,${a.toFixed(3)})`;
+    for (const rings of poly.coordinates) for (const ring of rings) {
+      const pts = ring.map(([x, y]) => [x * P.isoStep, y * P.isoStep]);
+      const inside = p => p[0] > 1 && p[0] < W - 1 && p[1] > 1 && p[1] < H - 1;
+      // Split at the frame border so open isolines don't trace the edge
+      const segs = []; let cur = [];
+      for (const p of pts) { if (inside(p)) cur.push(p); else { if (cur.length > 2) segs.push(cur); cur = []; } }
+      if (cur.length > 2) segs.push(cur);
+      const closed = segs.length === 1 && segs[0].length === pts.length;
+      for (const s of segs) { smoothPath(s, closed); ctx.stroke(); }
+    }
+  });
+  ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.filter = 'blur(22px)';
+  ctx.fillStyle = `rgba(0,0,0,${P.typeDim})`;
+  for (const r of masks) ctx.fillRect(r.x - 12, r.y - 8, r.w + 24, r.h + 16);
+  ctx.restore();
+  ctx = main; ctx.drawImage(isoCv, 0, 0, W, H);
+}
+
+// ---------- wind particles ----------
+function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+const seeds = [];
+for (let gy = 0, k = 0; gy < Math.ceil(H / P.seedSpacing) + 1; gy++) for (let gx = 0; gx < Math.ceil(W / P.seedSpacing) + 1; gx++, k++) {
+  const x = (gx + 0.15 + 0.7 * hash(k)) * P.seedSpacing - P.seedSpacing * 0.3;
+  const y = (gy + 0.15 + 0.7 * hash(k + 91)) * P.seedSpacing - P.seedSpacing * 0.3;
+  if (x < 20 || x > W - 20 || y < 20 || y > H - 20) continue;
+  seeds.push({ x, y, b: hash(k + 7) * P.T, L: P.life + (hash(k + 13) - 0.5) * P.lifeJitter });
+}
+const masks = []; // text boxes from geom
+function maskAt(x, y) {
+  let m = 1;
+  for (const r of masks) {
+    const dx = Math.max(r.x - x, 0, x - (r.x + r.w)), dy = Math.max(r.y - y, 0, y - (r.y + r.h));
+    const d = Math.hypot(dx, dy);
+    m = Math.min(m, smooth(14, 40, d));
+  }
+  return m;
+}
+function smooth(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function drawParticles(t) {
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const s of seeds) {
+    const age = ((t - s.b) % P.T + P.T) % P.T;
+    if (age > s.L) continue;
+    // integrate from birth along the time-varying flow (RK2, 1/60s)
+    let x = s.x, y = s.y, tt = t - age; const dt = 1 / 60; let v = wind(x, y, tt);
+    const trail = []; const nTrail = 3, tStep = P.trail / nTrail;
+    for (let a = 0; a < age; a += dt) {
+      const h = Math.min(dt, age - a);
+      const k1 = wind(x, y, tt), k2 = wind(x + k1[0] * h / 2, y + k1[1] * h / 2, tt + h / 2);
+      x += k2[0] * h; y += k2[1] * h; tt += h; v = k2;
+      const back = age - (a + h);
+      for (let j = 1; j <= nTrail; j++) if (!trail[j] && back <= j * tStep && back > j * tStep - h) trail[j] = [x, y];
+    }
+    const sp = v[2];
+    let alpha = P.arrowAlpha * smooth(0, P.fadeIn, age) * smooth(0, P.fadeOut, s.L - age) * (0.7 + 0.3 * Math.min(1, sp * 1.6));
+    alpha *= maskAt(x, y);
+    const lc = lowCenter(t); alpha *= smooth(P.eyeR[0], P.eyeR[1], Math.hypot(x - lc[0], y - lc[1]));
+    if (alpha < 0.004) continue;
+    const ang = Math.atan2(v[1], v[0]);
+    const half = 7 + 3 * Math.min(1, sp * 1.6); // stronger wind, slightly longer glyph
+    const ux = Math.cos(ang), uy = Math.sin(ang);
+    const hx = x + ux * half, hy = y + uy * half, bx = x - ux * half, by = y - uy * half;
+    ctx.strokeStyle = `rgba(252,252,252,${alpha.toFixed(3)})`; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(hx, hy);
+    const hl = 5;
+    ctx.moveTo(hx - hl * Math.cos(ang - 0.6), hy - hl * Math.sin(ang - 0.6)); ctx.lineTo(hx, hy);
+    ctx.lineTo(hx - hl * Math.cos(ang + 0.6), hy - hl * Math.sin(ang + 0.6));
+    ctx.stroke();
+    // faint trail: the path it just travelled, fading out behind the glyph
+    let px = bx, py = by;
+    for (let j = 1; j <= nTrail; j++) {
+      if (!trail[j]) break;
+      const [qx, qy] = trail[j];
+      const back = Math.hypot(qx - x, qy - y); if (back <= half) continue;
+      ctx.strokeStyle = `rgba(252,252,252,${(alpha * 0.28 * (1 - (j - 1) / nTrail)).toFixed(3)})`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke(); px = qx; py = qy;
+    }
+  }
+}
+function lowCenter(t) { return [1230 + 4 * Math.sin(w * t), 430 + 3 * Math.sin(w * t + 0.6) - 3 * Math.sin(0.6)]; }
+
+// ---------- foreground: type layer, index layer, ladder arrows ----------
+let fgImg, idxImg, G;
+const ORANGE = [255, 80, 5], WHITE = [252, 252, 252];
+function srgbToLin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }
+function linToSrgb(c) { return 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055); }
+function toOklab([r, g, b]) {
+  r = srgbToLin(r); g = srgbToLin(g); b = srgbToLin(b);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+function fromOklab([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  return [linToSrgb(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), linToSrgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), linToSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)].map(v => Math.round(Math.min(255, Math.max(0, v))));
+}
+const LAB_W = toOklab(WHITE), LAB_O = toOklab(ORANGE);
+function mixColor(k) { const c = fromOklab(LAB_W.map((v, i) => v + (LAB_O[i] - v) * k)); return `rgb(${c[0]},${c[1]},${c[2]})`; }
+const easeOutCubic = x => 1 - (1 - x) ** 3;
+const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+function beatTimes() { const step = P.T / P.beatOrder.length; const m = {}; P.beatOrder.forEach((k, i) => m[k] = P.beatFirst + i * step); return m; }
+const easeOutExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+function phase(k, t) { // tau since this arrow's beat, wrapped
+  const b = beatTimes()[k]; return ((t - b) % P.T + P.T) % P.T;
+}
+// Orange segment [q, p] along the arrow: p draws on at the beat, q wipes it off (forward) at the next beat
+function orangeRange(k, t) {
+  const tau = phase(k, t), step = P.T / P.beatOrder.length;
+  const p = easeOutExpo(Math.min(1, Math.max(0, tau - 0.22) / 0.6)); // arrives after the previous one starts clearing
+  const q = tau > step ? easeInOut(Math.min(1, (tau - step) / 0.45)) : 0;
+  return [q, p];
+}
+function activeAmount(k, t) { const [q, p] = orangeRange(k, t); return Math.max(0, p - q); }
+function lean(k, t) { // settle 4px forward while active (cubic-bezier .2,.8,.2,1 feel), ease back on hand-off
+  const tau = phase(k, t), step = P.T / P.beatOrder.length;
+  const inn = 1 - Math.pow(1 - Math.min(1, tau / 0.7), 4);
+  const out = tau > step ? easeInOut(Math.min(1, (tau - step) / 0.7)) : 0;
+  return P.lean * Math.max(0, inn - out);
+}
+// Arrow geometry in the 64-unit component space: shaft, then two wings growing from the tip
+const GEO = {
+  SE: { shaft: [[9, 9], [53, 53]], wings: [[[53, 53], [53, 20]], [[53, 53], [20, 53]]] },
+  NE: { shaft: [[9, 55], [53, 11]], wings: [[[53, 11], [20, 11]], [[53, 11], [53, 44]]] },
+};
+const lerp = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+function strokeSeg(a, b, u0, u1) { if (u1 <= u0) return; const s0 = lerp(a, b, u0), s1 = lerp(a, b, u1); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); }
+function drawArrowRange(g, q, p) { // map [q,p] over shaft (first 60%) then wings (last 40%)
+  const SPLIT = 0.6, sh = u => Math.min(1, u / SPLIT), wi = u => Math.max(0, (u - SPLIT) / (1 - SPLIT));
+  ctx.beginPath();
+  strokeSeg(g.shaft[0], g.shaft[1], sh(q), sh(p));
+  for (const wg of g.wings) strokeSeg(wg[0], wg[1], wi(q), wi(p));
+  ctx.stroke();
+}
+function drawArrow(a, t) {
+  const g = GEO[a.dir], n = lean(a.k, t);
+  const d = a.dir === 'SE' ? [Math.SQRT1_2, Math.SQRT1_2] : [Math.SQRT1_2, -Math.SQRT1_2];
+  const sc = a.s / 64;
+  ctx.save(); ctx.translate(a.x + d[0] * n, a.y + d[1] * n); ctx.scale(sc, sc);
+  ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+  ctx.strokeStyle = '#FCFCFC'; ctx.lineWidth = 7; drawArrowRange(g, 0, 1);
+  const [q, p] = orangeRange(a.k, t);
+  if (p - q > 0.001) { ctx.strokeStyle = '#FF5005'; ctx.lineWidth = 7.8; drawArrowRange(g, q, p); }
+  ctx.restore();
+}
+function drawIndexes(t) {
+  for (const ix of G.indexes) {
+    const k = activeAmount(ix.k, t);
+    ctx.save(); ctx.globalAlpha = 0.6 + 0.4 * k;
+    ctx.beginPath(); ctx.rect(ix.x - 2, ix.y - 2, ix.w + 4, ix.h + 4); ctx.clip();
+    ctx.drawImage(idxImg, 0, 0, W, H); ctx.restore();
+  }
+}
+
+window.renderFrame = function (t) {
+  t = ((t % P.T) + P.T) % P.T;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#2A2823'; ctx.fillRect(0, 0, W, H);
+  drawIsobars(t);
+  drawParticles(t);
+  ctx.drawImage(fgImg, 0, 0, W, H);
+  drawIndexes(t);
+  for (const a of G.arrows) drawArrow(a, t);
+  return true;
+};
+window.ready = (async () => {
+  G = (await (await fetch('geom.json')).json())[P.layout];
+  masks.push(...G.mask);
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  fgImg = await load(`assets/${P.layout}_fg.png`); idxImg = await load(`assets/${P.layout}_idx.png`);
+  return true;
+})();
+</script></body></html>

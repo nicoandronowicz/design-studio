@@ -1,0 +1,9 @@
+{
+  "job": "our-3-new-roles-x", "round": 1, "date": "2026-12-01", "mode": "explore",
+  "options": {
+    "a": { "direction": "Ladder 04 + Figma motion intro/outro", "idea": "Words step in as a wave, exit together, bg zoom",
+           "human": { "score": 6.5, "note": "At best a 6-7. Prefer a loop with no intro/outro: text and arrows already there, play with the arrows. Background must look like a working pressure map, arrows following the flow, subtle." }, "status": "rejected" },
+    "b": { "direction": "Ladder 01 + Figma motion intro/outro", "idea": "Same choreography on the zigzag layout",
+           "human": { "score": 6.5, "note": "Same as a." }, "status": "rejected" }
+  }
+}
