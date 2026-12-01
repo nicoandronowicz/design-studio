@@ -1,0 +1,9 @@
+{
+  "job": "our-3-new-roles-x", "round": 3, "date": "2026-12-01", "mode": "polish",
+  "note": "Ladder 01 only. Critic recalibrated to the client's bar after the client scored r2 v7 an 8 (critic had 9.0). Motion criteria mapped: copy = subtlety, originality = physical believability.",
+  "options": {
+    "r3v1": { "direction": "Ladder 01 sequence", "idea": "Cap-height arrows, tip fix, equal chips, orange-to-white sequence", "critic": { "brand": 8, "hierarchy": 7.5, "copy": 8, "originality": 7, "craft": 7.5 }, "critic_avg": 7.8, "critic_top_issue": "1.45s empty stage; wind invisible; square nub at head start; dark rim", "status": "rejected" },
+    "r3v2": { "direction": "Ladder 01 sequence", "idea": "Short empty beat, mitred head growth, area downscale, chip fills", "critic": { "brand": 8.5, "hierarchy": 8, "copy": 8.5, "originality": 7.5, "craft": 8.5 }, "critic_avg": 8.4, "critic_top_issue": "First head frame still a square; fade reads short", "status": "rejected" },
+    "r3v3": { "direction": "Ladder 01 sequence", "idea": "Chevron-first head, sine fade, longer trails, denser open-side wind", "critic": { "brand": 9, "hierarchy": 9, "copy": 9, "originality": 8, "craft": 9 }, "critic_avg": 9.0, "critic_top_issue": "Wind arrows near-invisible at phone size (by design; first lever: +25% speed)", "status": "picked" }
+  }
+}

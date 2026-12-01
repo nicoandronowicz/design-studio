@@ -18,3 +18,10 @@ Human score: pending
 ## 2026-12-01, round 2 feedback
 Human: Ladder 01 v7 = 8 (critic said 9.0). Gap +1.0: critic missed glyph-level bugs (arrow tip overflow, arrow scale vs type, chip sizes) and the client's priority (the arrow sequence is "the most important thing to see").
 Going forward: Ladder 01 only. Arrow box = capital letter box; arrows intro orange -> white one by one, hold, fade, loop.
+
+## 2026-12-01, round 3 (Ladder 01 only)
+Picked: r3v3 (critic 9.0 on the client-calibrated bar). Path 7.8 -> 8.4 -> 9.0.
+Declined critic asks: move the low away from the type (client likes the background, must match Figma); brighter wind (client asked for subtler).
+Lesson for the critic: inspect glyph geometry at 4-8x (tips, caps, chip heights, arrow scale vs cap height), not only motion.
+Poster frame: the file starts at the full white ladder so X's preview shows the whole message.
+Human score: pending
