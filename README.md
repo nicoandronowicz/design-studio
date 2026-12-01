@@ -4,7 +4,7 @@ A Claude Code plugin that runs design work as a chain of agents. A brief goes in
 
 ## How it works
 
-![Workflow: Project, Brief, Explore, Critique, Pick, Export](docs/workflow.svg)
+![Workflow: Project, Brief, Explore, Critique, Pick, Export](docs/workflow-steps.svg)
 
 | Step | Command | What happens | You get |
 |---|---|---|---|
