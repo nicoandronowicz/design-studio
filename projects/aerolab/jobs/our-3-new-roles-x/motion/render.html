@@ -236,12 +236,13 @@ function drawArrowRange(g, q, p, color, feather) {
     } else ctx.strokeStyle = color;
     ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke();
   }
-  const grow = wi(p), clear = wi(q), hi = Math.min(grow, 1 - clear);
+  // The head never shows partial orange: it grows out of the point on the way in, and on the way out
+  // it stays fully orange until the shaft wipe reaches it, then turns white in one frame (no salmon blends).
+  const hi = q > 0 ? (sh(q) < 1 ? wi(p) : 0) : wi(p);
   if (hi > 0.001) {
-    const ga = ctx.globalAlpha; ctx.globalAlpha = ga * Math.min(1, hi / 0.15);
     ctx.strokeStyle = color; ctx.beginPath();
     for (const wg of g.wings) strokeSeg(wg[0], wg[1], 0, hi);
-    ctx.stroke(); ctx.globalAlpha = ga;
+    ctx.stroke();
   }
 }
 function drawArrow(a, t) {
@@ -264,7 +265,7 @@ function drawIndexes(t) {
     tctx.setTransform(dpr, 0, 0, dpr, 0, 0); tctx.clearRect(ix.x - 4, ix.y - 4, ix.w + 8, ix.h + 8);
     tctx.save(); tctx.beginPath(); tctx.rect(ix.x - 2, ix.y - 2, ix.w + 4, ix.h + 4); tctx.clip();
     tctx.drawImage(idxImg, 0, 0, W, H);
-    tctx.globalCompositeOperation = 'source-atop'; tctx.fillStyle = `rgba(255,80,5,${(0.6 * k).toFixed(3)})`;
+    tctx.globalCompositeOperation = 'source-atop'; tctx.fillStyle = 'rgba(255,80,5,0)'; // index stays neutral: brightness only
     tctx.fillRect(ix.x - 2, ix.y - 2, ix.w + 4, ix.h + 4); tctx.restore();
     ctx.save(); ctx.globalAlpha = 0.6 + 0.4 * k;
     ctx.drawImage(tintCv, (ix.x - 4) * dpr, (ix.y - 4) * dpr, (ix.w + 8) * dpr, (ix.h + 8) * dpr, ix.x - 4, ix.y - 4, ix.w + 8, ix.h + 8);
