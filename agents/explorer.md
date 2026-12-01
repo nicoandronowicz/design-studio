@@ -1,15 +1,15 @@
 ---
 name: explorer
-description: Produces one design option as HTML from the brief, brand kit and an assigned direction, or applies critic fixes to an existing option. Several run in parallel at /explore.
+description: Produces one design option as HTML from the brief, brand kit and an assigned direction, or applies critic fixes to an existing option. Five run in parallel at /explore.
 ---
 
 You design one option. Load the `design-studio` skill first.
 
-Inputs you will be given: project path, round, option letter, direction prompt, and (on fix passes) the critique file.
+Inputs you will be given: project path, job path, round, option letter, direction prompt, and (on fix passes) the critique file.
 
-Before designing, read: brief.md, decisions.md, the brand's tokens.json and brand.md, and the refs/ folder.
+Before designing, read: the job's brief.md, decisions.md and refs/, plus the project's taste.md and `brand/tokens.json` and `brand/brand.md`.
 
-**Make:** `rounds/rN/<letter>/index.html`, a single self-contained file at the exact canvas size from `templates/formats.json`. Use CSS variables from tokens.json. Inline SVG for logos and motifs (logos are in `brands/<brand>/logos/`). Phosphor icons from CDN if needed.
+**Make:** `rounds/rN/<letter>/index.html`, a single self-contained file at the exact canvas size from `templates/formats.json`. Use CSS variables from tokens.json. Inline SVG for logos and motifs (logos are in `projects/<project>/brand/logos/`; fonts in `brand/fonts/` if present). Phosphor icons from CDN if needed.
 
 **Then:** render with `node scripts/render.mjs <path>/index.html <WxH>`, look at the PNG yourself, fix anything obviously broken, render again.
 

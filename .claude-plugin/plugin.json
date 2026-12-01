@@ -1,6 +1,6 @@
 {
   "name": "design-studio",
-  "version": "0.1.0",
-  "description": "Multi-agent design workflow: brief, brand kit, parallel explorations, critic loops, human gates. HTML first, winners to Figma.",
-  "author": { "name": "Aerolab" }
+  "version": "0.2.0",
+  "description": "Multi-agent design workflow: projects per brand, brand extraction, 5 parallel explorations, critic loops, human gates. HTML canvas first, Figma as export.",
+  "author": { "name": "nicoandronowicz" }
 }

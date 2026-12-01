@@ -1,41 +1,46 @@
 # design-studio
 
-A Claude Code plugin that runs design work as a chain of agents: brief, brand kit, three parallel explorations, four parallel critics, up to two fix loops, then a stop for a human pick. Explorations are HTML; winners go to Figma, one page per round.
+A Claude Code plugin that runs design work as a chain of agents. A brief goes in. Five explorers work in parallel. Four critics score them. Explorers fix the top issues. Then it stops and shows you a canvas to pick from. Each brand is a **project** with its own brand kit, jobs and taste log.
 
 ## Install
 
 ```
-/plugin marketplace add <owner>/aerolab-design-studio
-/plugin install design-studio@aerolab-design
+/plugin marketplace add nicoandronowicz/design-studio
+/plugin install design-studio@design-studio
 ```
 
-Recommended alongside: Refero MCP, Figma MCP (remote), and the `no-ai-slop`, `ai-minimalism`, `humanizer` skills.
+Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`, `ai-minimalism` and `humanizer` skills.
 
 ## Flow
 
 ```
-/brief  "Aerolab IG post announcing X"      -> work/<slug>/brief.md + refs      [gate]
-/brand  <client> <figma|pdf|site>           -> brands/<client>/ kit + sheet      [gate, new brands only]
-/explore <slug>                             -> rounds/r1/{a,b,c} + critique.md   [gate]
-/pick   <slug> b "why"                      -> decisions.md + Figma page
-/explore <slug> "push b, try darker"        -> rounds/r2 ...
+/project aerolab                          switch to (or create + extract) a brand
+/brief  "IG post: we're hiring designers" -> jobs/<slug>/brief.md + refs         [gate]
+/explore <slug>                           -> 5 options, critique, canvas.html   [gate]
+/pick   <slug> b "why"                    -> decisions.md, taste.md
+/explore <slug> "push b, blend d's type" --n 3
+/export <slug> r2/b figma                 -> png | pdf | figma | code
 ```
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `skills/design-studio/` | The process: folders, phases, loop rules, rubric, gates |
-| `skills/brand-kit/` | How to find or extract a brand into the fixed schema |
-| `agents/` | researcher, brand-keeper, explorer, 4 critics (brand, layout, copy, craft) |
-| `commands/` | /brief /brand /explore /pick |
-| `brands/aerolab/` | Reference brand kit. Copy its shape for clients |
+| `skills/design-studio/` | The process: projects, phases, loop rules, directions, rubric, gates |
+| `skills/brand-extract/` | How to find or extract any brand into the fixed kit shape |
+| `agents/` | researcher, brand-keeper, explorer, critics (brand, layout, copy, craft) |
+| `commands/` | /project /brief /explore /pick /export |
+| `scripts/render.mjs` | HTML to PNG (Playwright) |
+| `scripts/canvas.mjs` | Builds a round's side-by-side board; `--inline` for a self-contained file |
 | `templates/` | brief, decisions log, canvas formats |
-| `scripts/render.mjs` | HTML to PNG with Playwright |
-| `work/` | Projects. One folder per job |
+| `projects/aerolab/` | The Aerolab project: brand kit, taste log, jobs |
+| `projects/_template/` | Empty shape for a new brand |
+
+## Client projects
+
+This repo is public. `.gitignore` keeps everything in `projects/` out except `aerolab` and `_template`. For a client, make a private repo and clone it into `projects/<client>/`; the studio treats it like any other project. Licensed fonts (`brand/fonts/`) are always ignored.
 
 ## Not built yet
 
-- `/refine`, `/build`, `/polish` phases (same loop, different brief to explorers)
-- Brand assets track: parametric templates per brand (Figma generative plugin or HTML templates), see Ramp's "brand as software"
-- ABC Repro font files in `brands/aerolab/fonts/` (renders currently fall back to Inter)
+- Brand assets track: parametric templates per brand (see Ramp's "brand as software")
+- Motion pass for explorers

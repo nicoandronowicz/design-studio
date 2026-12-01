@@ -1,78 +1,87 @@
 ---
 name: design-studio
-description: The design workflow process. Load whenever running /brief, /brand, /explore, /pick or any multi-agent design task (social posts, slides, landings, dashboards). Defines the project folder, phases, loop rules, rubric and human gates.
+description: The design workflow process. Load for any /project, /brief, /explore, /pick, /export command or multi-agent design task (social posts, slides, landings, dashboards). Defines projects, jobs, phases, loop rules, rubric and human gates.
 ---
 
 # Design Studio
 
-A chain of agents that explores, critiques and refines design work, stopping at fixed gates for a human pick. The first output is ~40% done. Two or three critic loops get it to 70-80%. The human closes the rest.
+A chain of agents that explores, critiques and refines design work, stopping at fixed gates for a human pick. The first output is about 40% done. Two or three critic loops get it to 70-80%. The human closes the rest.
 
-## Project folder (the state)
+## Studio vs projects
 
-Every job lives in `work/<project-slug>/`. Agents read and write only here. Nothing important lives only in chat.
+The **studio** is the process: skills, agents, commands, scripts. It is brand-agnostic.
+A **project** is one brand: its kit, its jobs, and its accumulated taste. Each project lives in `projects/<project>/`.
 
 ```
-work/<slug>/
-  brief.md            # what, for whom, content, constraints, format
-  brand -> ../../brands/<brand>   # which kit applies (path noted in brief.md)
-  refs/               # Refero screenshots + notes, one md per reference
-  rounds/
-    r1/
-      a/ index.html  shot.png  rationale.md
-      b/ ...
-      c/ ...
-      critique.md     # merged critic output with scores
-    r2/ ...
-  decisions.md        # every human pick and why. Append-only. Read before every round.
+projects/<project>/
+  project.md          # who the brand is for, channels, default formats, links (Figma, site, drive)
+  taste.md            # learnings across ALL jobs of this brand. Agents read it every round.
+  brand/              # the brand kit (see brand-extract skill)
+    tokens.json  brand.md  sheet.html  logos/  refs/  source/  fonts/  STATUS
+  jobs/<job-slug>/
+    brief.md
+    refs/             # Refero references, one md per reference
+    rounds/rN/
+      a/ b/ c/ d/ e/  # each: index.html  shot.png  rationale.md
+      critique.md     # merged critic scores and issues
+      canvas.html     # all options side by side, for the human
+    decisions.md      # every pick and why. Append-only.
+    export/           # final files and Figma links
 ```
+
+`projects/_template/` is the empty shape for a new brand.
+
+**Active project:** stored in `.studio/active` (one line, the project name). Every command uses it unless told otherwise. `/project <name>` switches it.
 
 ## Phases and gates
 
 | Phase | Command | Agents | Ends with |
 |---|---|---|---|
-| Brief | `/brief` | researcher | GATE: human approves brief.md |
-| Brand | `/brand` | brand-keeper | GATE: human approves brand sheet (only for new brands) |
-| Explore | `/explore` | explorer x3 parallel, then critics x4 parallel, then explorer fix pass | GATE: human picks, blends or asks for more |
-| Pick | `/pick` | none (writes decisions.md, pushes winner to Figma) | next round or build |
+| Project | `/project <name>` | brand-keeper (only if the kit is missing) | GATE: approve brand sheet |
+| Brief | `/brief` | researcher | GATE: approve brief.md |
+| Explore | `/explore` | explorer x5 parallel, critics x4 parallel, fix loops | GATE: canvas, pick / blend / another round |
+| Pick | `/pick` | none | decisions.md + taste.md updated |
+| Export | `/export` | none | Figma page, PNG/PDF set, or code handoff |
 
-Later phases (refine, build, polish) reuse the same loop with a different brief to explorers. Not built yet.
+Refine, build and polish are more `/explore` rounds with narrower notes ("push b, polish type, add motion"). Round 2+ can run fewer than 5 options when the direction is set.
 
 ## Loop rules
 
-1. **Divergence first.** The three explorers get *different* direction prompts (see below). If two outputs look alike, the round failed: say so at the gate.
-2. **Auto-loop max 2 times** per round: explore, critique, fix, critique, fix. Then stop and show the human. Never loop past a gate on your own.
-3. **Read decisions.md before generating.** Rejected directions stay rejected unless the human reopens them.
-4. **Critics score, explorers fix.** Critics never edit files. Explorers apply only the top 3 issues per critic, to avoid averaging the design into mush.
-5. **Kill rule.** If a direction scores under 2.5 average after the first critique, drop it and say why instead of polishing it.
+1. **Divergence first.** Round 1 runs 5 explorers on 5 different directions. If two options look alike, say so at the gate and count it as a miss.
+2. **Auto-loop max 2 times** per round (explore, critique, fix, critique, fix). Then stop at the gate. Never pass a gate alone.
+3. **Read before generating:** job decisions.md and project taste.md. Rejected directions stay rejected unless the human reopens them.
+4. **Critics score, explorers fix.** Critics never edit. Explorers apply only the top 3 issues per critic.
+5. **Kill rule.** Average under 2.5 after the first critique: drop the option, say why, do not polish it.
 
-## Direction prompts for explorers (round 1)
+## Directions (round 1, one per explorer)
 
-Assign one each. Rotate or replace based on decisions.md.
-- **A: Faithful.** Strongest version of the brand as documented. Typographic, restrained.
-- **B: Editorial.** One big idea, oversized type or image, heavy negative space, unexpected crop.
-- **C: System.** Built from the brand's graphic system (patterns, grid, data, mono labels). Feels generated by rules, not drawn.
+- **A: Faithful.** The strongest version of the brand as documented. Typographic, restrained.
+- **B: Editorial.** One big idea. Oversized type or image, heavy negative space, unexpected crop.
+- **C: System.** Built from the brand's graphic system (patterns, grid, data, mono labels). Feels generated by rules.
+- **D: Reference steal.** Take the single best Refero reference in refs/ and translate its structural idea into this brand. Name the reference.
+- **E: Wildcard.** Break one brand convention on purpose (scale, color ratio, layout, medium) and justify it in rationale.md. The option most likely to be wrong and most likely to be surprising.
 
-## Rubric (critics score 1-5 each)
+Later rounds: directions come from the human's pick and notes, for example 3 variations of B plus 2 blends of B and D.
+
+## Rubric (critics score 1-5)
 
 | Criterion | 5 looks like |
 |---|---|
-| Brand fidelity | Tokens exact, motifs used per rules, voice matches |
-| Hierarchy | One clear entry point, read order obvious in 2 seconds |
-| Copy economy | Nothing can be cut. No filler subtitles, no fake metadata, no "AI" decoration |
-| Originality | Would not be mistaken for a template or a generic AI output |
-| Craft | Optical alignment, spacing rhythm, type details, icon consistency |
+| Brand fidelity | Exact tokens, motifs per rules, voice matches |
+| Hierarchy | One entry point, read order obvious in 2 seconds |
+| Copy economy | Nothing left to cut. No filler subtitles, fake metadata or decorative "AI" text |
+| Originality | Would not be mistaken for a template or generic AI output |
+| Craft | Optical alignment, spacing rhythm, type detail, icon consistency |
 
-## What to show at a gate
+## Review medium: HTML + canvas
 
-One message, short:
-- A grid of the screenshots (paths) with one line per option: the idea, the average score, the main weakness.
-- Your recommendation and why.
-- The question: pick / blend (which parts) / another round (what to push).
+Work is HTML/CSS, one self-contained file per option, at the exact canvas size from `templates/formats.json`.
+- Render each with `node scripts/render.mjs <index.html> <WxH>`.
+- Build the round's board with `node scripts/canvas.mjs <rounds/rN>`. It writes `canvas.html` with all options, scores and ideas, and opens it in the browser when running on a desktop.
+- In a cloud session with no browser, publish `canvas.html` as an Artifact (built with `--inline`) and give the human the link.
 
-## Output medium
+Figma is an export target only, used at `/export`.
 
-HTML + CSS, one file per option, rendered to PNG with `scripts/render.mjs`. Winners go to Figma only at `/pick`, one Figma page per round.
+## Gate message
 
-## Formats
-
-See `templates/formats.json` for canvas sizes (social, slides, landing sections).
+Short. Link or path to canvas.html, one line per option (idea, average score, main weakness), your recommendation and why, then: pick / blend (which parts) / another round (what to push).

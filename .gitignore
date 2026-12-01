@@ -1,0 +1,19 @@
+# Active project is per machine
+.studio/
+
+# Licensed fonts never go in a public repo
+**/brand/fonts/
+
+# Client projects stay private: only Aerolab and the template are public.
+# Keep each client project as its own private repo cloned into projects/<client>/.
+projects/*
+!projects/aerolab/
+!projects/_template/
+
+# Renders and exports are rebuildable
+**/rounds/**/shot*.png
+**/rounds/**/canvas.html
+**/export/
+
+node_modules/
+.DS_Store

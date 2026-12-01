@@ -1,8 +1,8 @@
 ---
-description: Record the human's pick for a round and push the winner to Figma.
-argument-hint: <project slug> <option or blend> <why>
+description: Record the human's pick for a round and update the project's taste log.
+argument-hint: <job slug> <option or blend> <why>
 ---
 
-1. Append to `work/<slug>/decisions.md`: date, round, chosen, rejected, and the human's reason in their words. Also note what to carry forward and what never to do again.
-2. Push the chosen option(s) to Figma. Load the `figma-use` skill first. If the project has no Figma file yet, create one and save its URL in brief.md. Add a page named `rN - <idea>` and place the winner there (prefer a code-to-design import of the HTML; if that fails, upload the PNG as an image frame and say so).
-3. Ask: another round on this direction, or move to build.
+1. Append to the job's `decisions.md`: date, round, picked, rejected, the human's reason in their words, what to carry forward, what never to do again.
+2. If the reason says something about the brand in general (not just this job), add one line to the project's `taste.md` under Likes or Dislikes with the job slug and date. Show the line you added.
+3. Ask: another round (what to push), or `/export`.

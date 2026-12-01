@@ -1,11 +1,11 @@
 ---
-description: Start a design job. Creates work/<slug>/ and a brief with references.
-argument-hint: <what you want to design, brand, format>
+description: Start a design job in the active project. Creates jobs/<slug>/ with a brief and references.
+argument-hint: <what you want to design and the format>
 ---
 
-Load the `design-studio` skill.
+Load the `design-studio` skill. Project = `.studio/active`. If none is set, ask which project.
 
-1. Pick a short slug from: $ARGUMENTS. Create `work/<slug>/` with `refs/`, `rounds/` and an empty `decisions.md` from `templates/decisions.md`.
-2. If the brand is unclear, ask. If the brand has no approved kit in `brands/`, tell the human `/brand <name>` comes next.
-3. Spawn the `researcher` agent with the request and the project path.
+1. Pick a short slug from: $ARGUMENTS. Create `projects/<project>/jobs/<slug>/` with `refs/`, `rounds/`, `export/` and `decisions.md` from `templates/decisions.md`.
+2. If the brand kit STATUS is not approved, say so before going further.
+3. Spawn the `researcher` agent with the request, the job path and the project path.
 4. GATE: show brief.md (short) and the open questions. Wait for approval or edits.

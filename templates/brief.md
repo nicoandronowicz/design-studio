@@ -1,6 +1,6 @@
 # Brief: <name>
 
-- **Brand:** <brand> (kit: brands/<brand>, status: )
+- **Project:** <project> (kit: projects/<project>/brand, status: )
 - **Format:** <key from templates/formats.json>
 - **Audience:**
 - **Goal (one sentence):**
