@@ -5,38 +5,33 @@ A Claude Code plugin that runs design work as a chain of agents. A brief goes in
 ## How it works
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#2A2823","primaryTextColor":"#FCFCFC","primaryBorderColor":"#2A2823","lineColor":"#FF5005","edgeLabelBackground":"#2A2823","clusterBkg":"#2A2823","clusterBorder":"#2A2823","fontFamily":"-apple-system, Segoe UI, Helvetica, Arial, sans-serif","fontSize":"15px"},"flowchart":{"curve":"basis","nodeSpacing":24,"rankSpacing":28,"padding":12}}}%%
+%%{init: {"flowchart":{"curve":"basis","nodeSpacing":24,"rankSpacing":28,"padding":12}}}%%
 flowchart LR
-    subgraph BG[" "]
-        direction LR
-        P["`**01 Project**
-        Pick a brand or
-        extract a new one`"]
-        B["`**02 Brief**
-        Content, goal
-        and references`"]
-        E["`**03 Explore**
-        5 directions
-        in parallel`"]
-        C["`**04 Critique**
-        4 critics score 1-10,
-        explorers fix`"]
-        K["`**05 Pick**
-        You score, choose
-        and say why`"]
-        X["`**06 Export**
-        PNG, PDF,
-        Figma or code`"]
-        P --- B --- E --- C --- K --- X
-        K -. "Repeat until it scores 9+" .-> E
-    end
-    classDef step fill:#2A2823,stroke:#2A2823,color:#FCFCFC,text-align:left
-    classDef loop fill:#2A2823,stroke:#2A2823,color:#FCFCFC,text-align:left
-    class P,B,X step
-    class E,C,K loop
-    linkStyle 0,1,4 stroke:#4A4740,stroke-width:1px
+    P["`**01 Project**
+    Pick a brand or
+    extract a new one`"]
+    B["`**02 Brief**
+    Content, goal
+    and references`"]
+    E["`**03 Explore**
+    5 directions
+    in parallel`"]
+    C["`**04 Critique**
+    4 critics score 1-10,
+    explorers fix`"]
+    K["`**05 Pick**
+    You score, choose
+    and say why`"]
+    X["`**06 Export**
+    PNG, PDF,
+    Figma or code`"]
+    P --- B --- E --- C --- K --- X
+    K -. "Repeat until it scores 9+" .-> E
+    classDef step fill:transparent,stroke:transparent,text-align:left
+    class P,B,E,C,K,X step
+    linkStyle 0,1,4 stroke:#8C897F,stroke-width:1px
     linkStyle 2,3 stroke:#FF5005,stroke-width:1px
-    linkStyle 5 stroke:#FF5005,stroke-width:1.5px,color:#FCFCFC
+    linkStyle 5 stroke:#FF5005,stroke-width:1.5px
 ```
 
 | Step | Command | What happens | You get |
