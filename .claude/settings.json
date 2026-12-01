@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "design-studio": {
+      "source": { "source": "directory", "path": "." }
+    }
+  },
+  "enabledPlugins": {
+    "design-studio@design-studio": true
+  }
+}
