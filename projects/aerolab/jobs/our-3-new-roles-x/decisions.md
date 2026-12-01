@@ -14,3 +14,7 @@ What moved the score: real flow simulation instead of fake zoom; a perfect seam 
 Carry forward: renderer in motion/ is reusable for any Aerolab pressure-map loop.
 Never again: colour crossfades between white and orange; held offsets on emphasised elements; decorative hPa/"L" labels (declined, minimal text).
 Human score: pending
+
+## 2026-12-01, round 2 feedback
+Human: Ladder 01 v7 = 8 (critic said 9.0). Gap +1.0: critic missed glyph-level bugs (arrow tip overflow, arrow scale vs type, chip sizes) and the client's priority (the arrow sequence is "the most important thing to see").
+Going forward: Ladder 01 only. Arrow box = capital letter box; arrows intro orange -> white one by one, hold, fade, loop.
