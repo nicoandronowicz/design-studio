@@ -15,7 +15,9 @@ A **project** is one brand: its kit, its jobs, and its accumulated taste. Each p
 ```
 projects/<project>/
   project.md          # who the brand is for, channels, default formats, links (Figma, site, drive)
-  taste.md            # learnings across ALL jobs of this brand. Agents read it every round.
+  taste.md            # distilled rules from your feedback. Agents read it every round.
+  scoreboard.md       # generated: every option by score band + calibration
+  feedback.md         # generated: every note you gave, by job
   brand/              # the brand kit (see brand-extract skill)
     tokens.json  brand.md  sheet.html  logos/  refs/  source/  fonts/  STATUS
   jobs/<job-slug>/
@@ -23,7 +25,8 @@ projects/<project>/
     refs/             # Refero references, one md per reference
     rounds/rN/
       a/ b/ c/ d/ e/  # each: index.html  shot.png  rationale.md
-      critique.md     # merged critic scores and issues
+      critique.md     # merged critic issues (human-readable)
+      scores.json     # critic + your scores per option (machine-readable)
       canvas.html     # all options side by side, for the human
     decisions.md      # every pick and why. Append-only.
     export/           # final files and Figma links
@@ -40,7 +43,9 @@ projects/<project>/
 | Project | `/project <name>` | brand-keeper (only if the kit is missing) | GATE: approve brand sheet |
 | Brief | `/brief` | researcher | GATE: approve brief.md |
 | Explore | `/explore` | explorer x5 parallel, critics x4 parallel, fix loops | GATE: canvas, pick / blend / another round |
-| Pick | `/pick` | none | decisions.md + taste.md updated |
+| Pick | `/pick` | none | your 1-10 scores + notes in scores.json, decisions.md |
+| Compile | `/compile` | none | scoreboard.md, feedback.md, taste.md |
+| Polish | `/polish` | critics x4, explorers x3 | 3 variants of one option, each fixing "what stops this from a 9" |
 | Export | `/export` | none | Figma page, PNG/PDF set, or code handoff |
 
 Refine, build and polish are more `/explore` rounds with narrower notes ("push b, polish type, add motion"). Round 2+ can run fewer than 5 options when the direction is set.
@@ -51,7 +56,9 @@ Refine, build and polish are more `/explore` rounds with narrower notes ("push b
 2. **Auto-loop max 2 times** per round (explore, critique, fix, critique, fix). Then stop at the gate. Never pass a gate alone.
 3. **Read before generating:** job decisions.md and project taste.md. Rejected directions stay rejected unless the human reopens them.
 4. **Critics score, explorers fix.** Critics never edit. Explorers apply only the top 3 issues per critic.
-5. **Kill rule.** Average under 2.5 after the first critique: drop the option, say why, do not polish it.
+5. **Kill rule.** Critic average under 5 after the first critique: drop the option, say why, do not polish it.
+6. **Sort the gate.** Show options sorted by critic average. Flag anything under 6.
+7. **Fewer, better after round 1.** Once a direction is picked, use `/polish` instead of another wide round.
 
 ## Directions (round 1, one per explorer)
 
@@ -63,15 +70,56 @@ Refine, build and polish are more `/explore` rounds with narrower notes ("push b
 
 Later rounds: directions come from the human's pick and notes, for example 3 variations of B plus 2 blends of B and D.
 
-## Rubric (critics score 1-5)
+## Scoring (1-10)
 
-| Criterion | 5 looks like |
+Critics score each criterion 1-10. You score each option 1-10 at `/pick`. Both use the same anchors:
+
+| Score | Means |
 |---|---|
-| Brand fidelity | Exact tokens, motifs per rules, voice matches |
-| Hierarchy | One entry point, read order obvious in 2 seconds |
-| Copy economy | Nothing left to cut. No filler subtitles, fake metadata or decorative "AI" text |
-| Originality | Would not be mistaken for a template or generic AI output |
-| Craft | Optical alignment, spacing rhythm, type detail, icon consistency |
+| 1-3 | Broken, off-brand or unreadable |
+| 4-5 | Competent but template-like. Reads as AI-made |
+| 6 | Decent. Needs a real designer pass |
+| 7 | Good studio work. Shippable with notes |
+| 8 | Strong. Ship as is |
+| 9 | Best thing on the brand's feed this quarter. Belongs on Refero |
+| 10 | Others would copy it |
+
+Criteria: **Brand fidelity** (exact tokens, motif rules, voice), **Hierarchy** (one entry point, read order in 2 seconds), **Copy economy** (nothing left to cut), **Originality** (not mistakable for a template), **Craft** (alignment, rhythm, type detail).
+
+Critics are harsh by default: an option with no clear flaw is a 7, not a 9. A 9 needs a reason a person would stop scrolling.
+
+### scores.json (one per round, the machine-readable record)
+
+```json
+{
+  "job": "hiring-post", "round": 1, "date": "2026-12-01", "mode": "explore",
+  "options": {
+    "a": {
+      "direction": "Faithful",
+      "idea": "One sentence from rationale.md",
+      "critic": { "brand": 8, "hierarchy": 6, "copy": 7, "originality": 4, "craft": 6 },
+      "critic_avg": 6.2,
+      "critic_top_issue": "Headline and logo compete for the entry point",
+      "human": { "score": 5, "note": "Safe. Looks like every agency post." },
+      "status": "rejected"
+    }
+  }
+}
+```
+
+`status` is one of: picked, blend, rejected, killed (dropped by the kill rule). The orchestrator writes critic fields after critique and human fields at `/pick`.
+
+## Project memory: scoreboard, feedback, taste
+
+`node scripts/compile.mjs <project>` rebuilds two files from every `scores.json` in the project:
+- **scoreboard.md**: every option ever made, grouped into 9-10 / 7-8 / 5-6 / 1-4 by your score (critic score if you haven't scored it yet), with thumbnails. Also a **Calibration** table: critic avg vs your score, the gap overall and per direction.
+- **feedback.md**: every note you gave, newest first, grouped by job.
+
+Then `/compile` distills feedback.md into **taste.md** (short rules: likes, dislikes, what the 9s share). Run it after every `/pick`; `/project` also runs it on switch.
+
+Who reads what:
+- **Explorers** read taste.md and look at the 9-10 section of scoreboard.md before designing. Those are the target.
+- **Critics** read the Calibration table. If critics have been scoring more than 1 point above you, subtract that bias and say so. They use your 9s and your 4s, with your notes, as anchors.
 
 ## Review medium: HTML + canvas
 

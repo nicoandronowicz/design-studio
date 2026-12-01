@@ -14,14 +14,23 @@ const options = fs.readdirSync(dir, { withFileTypes: true })
   .filter(d => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'shot.png')))
   .map(d => d.name).sort();
 
-const critique = fs.existsSync(path.join(dir, 'critique.md')) ? fs.readFileSync(path.join(dir, 'critique.md'), 'utf8') : '';
-const scoreFor = (opt) => {
-  const row = critique.split('\n').find(l => new RegExp(`^\\|\\s*${opt}\\s*\\|`, 'i').test(l));
-  if (!row) return '';
-  const cells = row.split('|').map(s => s.trim()).filter(Boolean);
-  return cells[cells.length - 1];
+const scoresFile = path.join(dir, 'scores.json');
+const scores = fs.existsSync(scoresFile) ? JSON.parse(fs.readFileSync(scoresFile, 'utf8')).options || {} : {};
+const criticAvg = (o) => {
+  if (o?.critic_avg != null) return Number(o.critic_avg);
+  const v = Object.values(o?.critic || {}).filter(n => typeof n === 'number');
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 };
+const scoreFor = (opt) => {
+  const o = scores[opt]; if (!o) return '';
+  const parts = [];
+  if (criticAvg(o) != null) parts.push(`critics ${criticAvg(o).toFixed(1)}`);
+  if (o.human?.score != null) parts.push(`you ${o.human.score}`);
+  return parts.join(' / ');
+};
+const sortKey = (opt) => scores[opt]?.human?.score ?? criticAvg(scores[opt]) ?? -1;
 const ideaFor = (opt) => {
+  if (scores[opt]?.idea) return scores[opt].idea;
   const f = path.join(dir, opt, 'rationale.md');
   if (!fs.existsSync(f)) return '';
   return fs.readFileSync(f, 'utf8').split('\n').map(s => s.replace(/^#+\s*/, '').trim()).find(Boolean) || '';
@@ -31,10 +40,10 @@ const img = (opt) => inline
   ? 'data:image/png;base64,' + fs.readFileSync(path.join(dir, opt, 'shot.png')).toString('base64')
   : `${opt}/shot.png`;
 
-const cards = options.map(o => `
+const cards = [...options].sort((a, b) => sortKey(b) - sortKey(a)).map(o => `
   <figure>
     <a href="${o}/index.html" target="_blank"><img src="${img(o)}" alt="Option ${o.toUpperCase()}"></a>
-    <figcaption><b>${o.toUpperCase()}</b>${scoreFor(o) ? `<span class="s">${esc(scoreFor(o))}</span>` : ''}<p>${esc(ideaFor(o))}</p></figcaption>
+    <figcaption><b>${o.toUpperCase()}${scores[o]?.direction ? ' - ' + esc(scores[o].direction) : ''}</b>${scoreFor(o) ? `<span class="s">${esc(scoreFor(o))}</span>` : ''}<p>${esc(ideaFor(o))}</p></figcaption>
   </figure>`).join('');
 
 const round = path.basename(dir);

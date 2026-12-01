@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="380" rx="16" fill="#2A2823"/>
+  <g fill="#FCFCFC">
+    <!-- step: x positions 56 + i*186 -->
+    <g transform="translate(56,64)">
+      <text font-size="13" fill="#FF5005" font-family="JetBrains Mono, Menlo, monospace">01</text>
+      <text y="38" font-size="24" font-weight="600">Project</text>
+      <text y="68" font-size="14" fill="#B9B6AE">Pick a brand or</text>
+      <text y="88" font-size="14" fill="#B9B6AE">extract a new one</text>
+    </g>
+    <g transform="translate(242,64)">
+      <text font-size="13" fill="#FF5005" font-family="JetBrains Mono, Menlo, monospace">02</text>
+      <text y="38" font-size="24" font-weight="600">Brief</text>
+      <text y="68" font-size="14" fill="#B9B6AE">Content, goal</text>
+      <text y="88" font-size="14" fill="#B9B6AE">and references</text>
+    </g>
+    <g transform="translate(428,64)">
+      <text font-size="13" fill="#FF5005" font-family="JetBrains Mono, Menlo, monospace">03</text>
+      <text y="38" font-size="24" font-weight="600">Explore</text>
+      <text y="68" font-size="14" fill="#B9B6AE">5 directions</text>
+      <text y="88" font-size="14" fill="#B9B6AE">in parallel</text>
+    </g>
+    <g transform="translate(614,64)">
+      <text font-size="13" fill="#FF5005" font-family="JetBrains Mono, Menlo, monospace">04</text>
+      <text y="38" font-size="24" font-weight="600">Critique</text>
+      <text y="68" font-size="14" fill="#B9B6AE">4 critics score 1-10,</text>
+      <text y="88" font-size="14" fill="#B9B6AE">explorers fix</text>
+    </g>
+    <g transform="translate(800,64)">
+      <text font-size="13" fill="#FF5005" font-family="JetBrains Mono, Menlo, monospace">05</text>
+      <text y="38" font-size="24" font-weight="600">Pick</text>
+      <text y="68" font-size="14" fill="#B9B6AE">You score, choose</text>
+      <text y="88" font-size="14" fill="#B9B6AE">and say why</text>
+    </g>
+    <g transform="translate(986,64)">
+      <text font-size="13" fill="#FF5005" font-family="JetBrains Mono, Menlo, monospace">06</text>
+      <text y="38" font-size="24" font-weight="600">Export</text>
+      <text y="68" font-size="14" fill="#B9B6AE">PNG, PDF,</text>
+      <text y="88" font-size="14" fill="#B9B6AE">Figma or code</text>
+    </g>
+  </g>
+  <!-- divider line with step ticks -->
+  <line x1="56" y1="196" x2="1144" y2="196" stroke="#4A4740" stroke-width="1"/>
+  <g fill="#FCFCFC">
+    <circle cx="56" cy="196" r="4"/><circle cx="242" cy="196" r="4"/><circle cx="428" cy="196" r="4" fill="#FF5005"/>
+    <circle cx="614" cy="196" r="4" fill="#FF5005"/><circle cx="800" cy="196" r="4" fill="#FF5005"/><circle cx="986" cy="196" r="4"/>
+  </g>
+  <!-- loop bracket under 03-05 -->
+  <path d="M800 212 V244 H428 V218" fill="none" stroke="#FF5005" stroke-width="1.5"/>
+  <path d="M422 224 L428 214 L434 224" fill="none" stroke="#FF5005" stroke-width="1.5"/>
+  <text x="614" y="270" font-size="14" fill="#FCFCFC" text-anchor="middle">Repeat until it scores 9+</text>
+  <!-- footer -->
+  <text x="56" y="336" font-size="13" fill="#8C897F">Every pick updates the project's scoreboard and feedback log, so each round starts closer to your taste.</text>
+</svg>

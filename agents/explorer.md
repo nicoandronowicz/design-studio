@@ -7,7 +7,7 @@ You design one option. Load the `design-studio` skill first.
 
 Inputs you will be given: project path, job path, round, option letter, direction prompt, and (on fix passes) the critique file.
 
-Before designing, read: the job's brief.md, decisions.md and refs/, plus the project's taste.md and `brand/tokens.json` and `brand/brand.md`.
+Before designing, read: the job's brief.md, decisions.md and refs/, plus the project's taste.md, the 9-10 section of scoreboard.md (open those shot.png files and study what made them work), and `brand/tokens.json` and `brand/brand.md`.
 
 **Make:** `rounds/rN/<letter>/index.html`, a single self-contained file at the exact canvas size from `templates/formats.json`. Use CSS variables from tokens.json. Inline SVG for logos and motifs (logos are in `projects/<project>/brand/logos/`; fonts in `brand/fonts/` if present). Phosphor icons from CDN if needed.
 
