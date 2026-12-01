@@ -303,23 +303,45 @@ function drawArrow(a, t) {
   if (p - q > 0.001) { ctx.lineWidth = 7.8; drawArrowRange(g, q, p, '#FF5005', true); }
   ctx.restore();
 }
-const arrCv = document.createElement('canvas'); arrCv.width = W * dpr; arrCv.height = H * dpr;
-const actx = arrCv.getContext('2d');
+// Sequence arrows: the final glyph (exact Figma geometry) is revealed by a soft diagonal front travelling tail -> tip.
+// No partial strokes ever exist, so there are no stubs, nubs, pops or shaft/chevron overlaps.
+const mkLayer = () => { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; return [c, c.getContext('2d')]; };
+const [arrCv, actx] = mkLayer(), [whCv, wctx] = mkLayer();
+function glyph(c, g, color) {
+  c.strokeStyle = color; c.lineWidth = 7; c.lineCap = 'square'; c.lineJoin = 'miter';
+  c.beginPath(); c.moveTo(g.shaft[0][0], g.shaft[0][1]); c.lineTo(g.shaft[1][0], g.shaft[1][1]);
+  const [w0, w1] = g.wings; c.moveTo(w0[1][0], w0[1][1]); c.lineTo(w0[0][0], w0[0][1]); c.lineTo(w1[1][0], w1[1][1]);
+  c.stroke();
+}
 function drawSeqArrow(a, t) {
   const g = GEO[a.dir], { p, q, fade } = seqState(a.k, t);
   if (p <= 0.001 || fade <= 0.001) return;
-  const pad = 12, bx = a.x - pad, by = a.y - pad, bw = a.s + 2 * pad;
-  const main = ctx; ctx = actx;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(bx, by, bw, bw);
-  ctx.save(); ctx.translate(a.x, a.y); ctx.scale(a.s / 64, a.s / 64);
-  ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
-  if (q > 0) { ctx.lineWidth = 7; drawArrowRange(g, 0, p, '#FCFCFC', false); }
-  if (p - q > 0.001) { ctx.lineWidth = 7.8; drawArrowRange(g, q, p, '#FF5005', true, true); }
-  ctx.restore();
-  ctx = main;
+  const pad = 14, bx = a.x - pad, by = a.y - pad, bw = a.s + 2 * pad, sc = a.s / 64;
+  const prep = c => { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(bx, by, bw, bw); c.save(); c.translate(a.x, a.y); c.scale(sc, sc); };
+  // orange: revealed behind the draw front p, removed behind the white front q
+  prep(actx); glyph(actx, g, '#FF5005');
+  frontMaskAxis(actx, a.dir, p, true);
+  if (q > 0) frontMaskAxis(actx, a.dir, q, false);
+  actx.restore();
+  let hasWhite = q > 0;
+  if (hasWhite) { prep(wctx); glyph(wctx, g, '#FCFCFC'); frontMaskAxis(wctx, a.dir, q, true); wctx.restore(); }
   ctx.save(); ctx.globalAlpha = fade;
+  if (hasWhite) ctx.drawImage(whCv, bx * dpr, by * dpr, bw * dpr, bw * dpr, bx, by, bw, bw);
   ctx.drawImage(arrCv, bx * dpr, by * dpr, bw * dpr, bw * dpr, bx, by, bw, bw);
   ctx.restore();
+}
+// Axis from the tail to the tip for each direction, in the 64-unit space.
+function frontMaskAxis(c, dirName, u, keepBehind) {
+  // SE: tail (9,9) -> tip (56.5,56.5); NE: tail (9,55) -> tip (56.5,7.5)
+  const tail = dirName === 'SE' ? [5.5, 5.5] : [5.5, 58.5], tip = dirName === 'SE' ? [57, 57] : [57, 7];
+  const L = Math.hypot(tip[0] - tail[0], tip[1] - tail[1]), dx = (tip[0] - tail[0]) / L, dy = (tip[1] - tail[1]) / L;
+  const F = 6, pos = -F + u * (L + 2 * F);          // front travels from just before the tail to just past the tip
+  const ax = tail[0] + dx * (pos - F / 2), ay = tail[1] + dy * (pos - F / 2), bx2 = tail[0] + dx * (pos + F / 2), by2 = tail[1] + dy * (pos + F / 2);
+  const gr = c.createLinearGradient(ax, ay, bx2, by2);
+  gr.addColorStop(0, keepBehind ? 'rgba(0,0,0,1)' : 'rgba(0,0,0,0)');
+  gr.addColorStop(1, keepBehind ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)');
+  c.globalCompositeOperation = 'destination-in'; c.fillStyle = gr; c.fillRect(-20, -20, 104, 104);
+  c.globalCompositeOperation = 'source-over';
 }
 const tintCv = document.createElement('canvas'); tintCv.width = W * dpr; tintCv.height = H * dpr;
 const tctx = tintCv.getContext('2d');
