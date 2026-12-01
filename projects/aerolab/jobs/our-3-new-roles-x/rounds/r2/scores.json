@@ -1,0 +1,12 @@
+{
+  "job": "our-3-new-roles-x", "round": 2, "date": "2026-12-01", "mode": "polish",
+  "options": {
+    "v1": { "direction": "Pressure loop", "idea": "Living pressure map, orange passes down the ladder", "critic": { "brand": 7, "hierarchy": 8, "copy": 8, "originality": 5, "craft": 6 }, "critic_avg": 6.5, "critic_top_issue": "White to orange crossfade goes salmon; wind barely moves", "status": "rejected" },
+    "v3": { "direction": "Pressure loop", "idea": "Draw-on orange, calm eye, type dimming", "critic": { "brand": 8, "hierarchy": 8, "copy": 8, "originality": 6.5, "craft": 7 }, "critic_avg": 7.3, "critic_top_issue": "Arrow density pulses; wipe edge hard", "status": "rejected" },
+    "v4": { "direction": "Pressure loop", "idea": "Even density, feathered wipe, uneven beats", "critic": { "brand": 8.5, "hierarchy": 8.5, "copy": 8.5, "originality": 7.5, "craft": 8 }, "critic_avg": 8.2, "critic_top_issue": "Trails not rendering; held 3px offset", "status": "rejected" },
+    "v5": { "direction": "Pressure loop", "idea": "Visible trails, gradient-scaled wind", "critic": { "brand": 8.5, "hierarchy": 9, "copy": 9, "originality": 8.5, "craft": 8.5 }, "critic_avg": 8.8, "critic_top_issue": "Salmon stub at arrowhead on exit; muddy index tint", "status": "rejected" },
+    "v6": { "direction": "Pressure loop", "idea": "Head exits in one frame", "critic": { "brand": 9, "hierarchy": 9, "copy": 9, "originality": 8.5, "craft": 8.5 }, "critic_avg": 8.8, "critic_top_issue": "One-frame flip of the arrowhead reads as the wipe running out", "status": "rejected" },
+    "v7": { "direction": "Pressure loop", "idea": "Feathered wipe continues through the head", "critic": { "brand": 9, "hierarchy": 9, "copy": 9, "originality": 8.5, "craft": 9 }, "critic_avg": 9.0, "critic_top_issue": "Low is an idealised set of rings (not blocking)", "status": "picked" }
+  },
+  "note": "Critic criteria for motion mapped onto the rubric keys: copy = subtlety, originality = physical believability. Human score pending."
+}

@@ -6,3 +6,11 @@ Rejected: a, b (intro/outro loops, 6-7)
 Why (human's words): "at best a 6, 7 maybe. I would prefer a loop that does not have an intro/outro... the background needs to actually look like a pressure map working. Arrows should move with its flow and realistically simulate. But subtle."
 Carry forward: static layouts, pressure background concept, ABC Repro type, orange accent on one arrow
 Never again: entrance/exit choreography for social loops; fake background motion (zoom) standing in for real behavior
+
+## 2026-12-01, round 2 (motion polish, v1 to v7)
+Picked: v7 (independent critic 9.0)
+Path: 6.5 -> 7.3 -> 8.2 -> 8.8 -> 8.8 -> 9.0
+What moved the score: real flow simulation instead of fake zoom; a perfect seam (pure function of t, canvas state reset each frame); orange drawn along the arrow instead of colour blends (any white/orange blend reads salmon); even particle density (low-discrepancy births); never leaving a static partial-alpha remnant.
+Carry forward: renderer in motion/ is reusable for any Aerolab pressure-map loop.
+Never again: colour crossfades between white and orange; held offsets on emphasised elements; decorative hPa/"L" labels (declined, minimal text).
+Human score: pending

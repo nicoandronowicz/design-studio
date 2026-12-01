@@ -88,4 +88,4 @@ for (const [job, list] of jobsSorted) {
 }
 fs.writeFileSync(path.join(root, 'feedback.md'), fb);
 
-console.log(`${rows.length} options, ${scored.length} scored by you -> scoreboard.md, feedback.md`);
+console.log(`${rows.length} options, ${rows.filter(r => r.human != null).length} scored by you, ${scored.length} with both scores (calibration) -> scoreboard.md, feedback.md`);
