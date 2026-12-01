@@ -12,7 +12,7 @@ const P = Object.assign({
   layout: 'ladder04', T: 8,
   isoStep: 8, isoAlphaHigh: 0.075, isoAlphaLow: 0.13,
   seedSpacing: 112, life: 3.4, lifeJitter: 0.8, fadeIn: 0.8, fadeOut: 1.0,
-  arrowAlpha: 0.30, speedRef: 30, inflow: 8, eyeR: [55, 125], trail: 0.9, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
+  arrowAlpha: 0.30, speedRef: 30, inflow: 8, eyeR: [55, 125], trail: 1.35, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
   seq: null, fadeOut: 6.5, fadeDur: 0.6, startAt: 0,
   lean: 3, beatOrder: ['01', '02', '03'], beatTimes: { '01': -1.30, '02': 1.25, '03': 4.05 },
 }, window.CONFIG || {});
@@ -112,6 +112,15 @@ for (let gy = 0, k = 0; gy < Math.ceil(H / P.seedSpacing) + 1; gy++) for (let gx
   if (x < 20 || x > W - 20 || y < 20 || y > H - 20) continue;
   const n = seeds.length, gr = 0.6180339887498949;
   seeds.push({ x, y, len: 0.85 + 0.3 * hash(k + 31), op: 0.9 + 0.2 * hash(k + 57), b: ((n * gr + 0.37) % 1) * P.T, L: P.life + ((((n * 0.7548776662 + 0.11) % 1)) - 0.5) * P.lifeJitter });
+}
+{ // densify the open right side of the map
+  const sp = P.seedSpacing;
+  for (let gy = 0, k = 5000; gy < Math.ceil(H / sp) + 1; gy++) for (let gx = 0; gx < Math.ceil(W / sp) + 1; gx++, k++) {
+    const x = (gx + 0.5 + 0.6 * (hash(k) - 0.5)) * sp, y = (gy + 0.5 + 0.6 * (hash(k + 91) - 0.5)) * sp;
+    if (x < 900 || x > W - 20 || y < 20 || y > H - 20 || hash(k + 3) > 0.55) continue;
+    const n = seeds.length, gr = 0.6180339887498949;
+    seeds.push({ x, y, len: 0.85 + 0.3 * hash(k + 31), op: 0.9 + 0.2 * hash(k + 57), b: ((n * gr + 0.37) % 1) * P.T, L: P.life + ((((n * 0.7548776662 + 0.11) % 1)) - 0.5) * P.lifeJitter });
+  }
 }
 const masks = []; // text boxes from geom
 function maskAt(x, y) {
@@ -244,7 +253,7 @@ function drawArrowRange(g, q, p, color, feather, noLead) {
     if (hi > 0.001) {
       // one mitred path tip -> point -> tip, butt ends extended by half the stroke as it grows,
       // so it matches the static square caps exactly at hi = 1 and never shows a square nub at the point
-      const hv = 0.18 + 0.82 * hi;                 // the head starts as a short L, never as a square blob
+      const hv = 0.42 + 0.58 * hi;                 // first visible frame is already a chevron (arms > 2x stroke width)
       const C = g.wings[0][0], ext = 3.5 * hv;
       const end = wg => { const dx = wg[1][0] - C[0], dy = wg[1][1] - C[1], L = Math.hypot(dx, dy); const r = (L * hv + ext) / L; return [C[0] + dx * r, C[1] + dy * r]; };
       const A = end(g.wings[0]), B = end(g.wings[1]);
@@ -276,7 +285,7 @@ function seqState(k, t) {
   const s = P.seq[k];
   const p = easeOutExpo(clamp01((t - s.in) / 0.6));
   const q = easeInOut(clamp01((t - s.toWhite) / 0.55));
-  const fade = 1 - easeInOut(clamp01((t - P.fadeOut) / P.fadeDur));
+  const fade = 0.5 + 0.5 * Math.cos(Math.PI * clamp01((t - P.fadeOut) / P.fadeDur)); // sine: the fade reads its full length
   return { p, q, fade };
 }
 function seqLean(k, t) {
