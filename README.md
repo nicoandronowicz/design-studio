@@ -5,11 +5,11 @@ A Claude Code plugin that runs design work as a chain of agents. A brief goes in
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"basis","nodeSpacing":24,"rankSpacing":28,"padding":12}}}%%
+%%{init: {"flowchart":{"curve":"basis","nodeSpacing":24,"rankSpacing":28,"padding":12,"wrappingWidth":400}}}%%
 flowchart LR
     P["`**01 Project**
-    Pick a brand or
-    extract a new one`"]
+    Pick or extract
+    a brand`"]
     B["`**02 Brief**
     Content, goal
     and references`"]
@@ -17,11 +17,11 @@ flowchart LR
     5 directions
     in parallel`"]
     C["`**04 Critique**
-    4 critics score 1-10,
+    4 critics score,
     explorers fix`"]
     K["`**05 Pick**
-    You score, choose
-    and say why`"]
+    You score
+    and choose`"]
     X["`**06 Export**
     PNG, PDF,
     Figma or code`"]
