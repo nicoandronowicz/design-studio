@@ -232,6 +232,8 @@
     "toWhite": 4.42
    }
   },
-  "startAt": 5.1
+  "startAt": 5.3,
+  "fadeOut": 7.25,
+  "fadeDur": 0.6
  }
 }

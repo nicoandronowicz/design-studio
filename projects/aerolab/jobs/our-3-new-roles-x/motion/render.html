@@ -12,7 +12,7 @@ const P = Object.assign({
   layout: 'ladder04', T: 8,
   isoStep: 8, isoAlphaHigh: 0.075, isoAlphaLow: 0.13,
   seedSpacing: 112, life: 3.4, lifeJitter: 0.8, fadeIn: 0.8, fadeOut: 1.0,
-  arrowAlpha: 0.26, speedRef: 30, inflow: 8, eyeR: [55, 125], trail: 0.9, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
+  arrowAlpha: 0.30, speedRef: 30, inflow: 8, eyeR: [55, 125], trail: 0.9, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
   seq: null, fadeOut: 6.5, fadeDur: 0.6, startAt: 0,
   lean: 3, beatOrder: ['01', '02', '03'], beatTimes: { '01': -1.30, '02': 1.25, '03': 4.05 },
 }, window.CONFIG || {});
@@ -241,7 +241,17 @@ function drawArrowRange(g, q, p, color, feather, noLead) {
   // front continues from the point out along both arms and leaves past the tips (nothing static, no one-frame flip).
   if (q <= 0 || sh(q) < 1) {
     const hi = wi(p);
-    if (hi > 0.001) { ctx.strokeStyle = color; ctx.beginPath(); for (const wg of g.wings) strokeSeg(wg[0], wg[1], 0, hi); ctx.stroke(); }
+    if (hi > 0.001) {
+      // one mitred path tip -> point -> tip, butt ends extended by half the stroke as it grows,
+      // so it matches the static square caps exactly at hi = 1 and never shows a square nub at the point
+      const hv = 0.18 + 0.82 * hi;                 // the head starts as a short L, never as a square blob
+      const C = g.wings[0][0], ext = 3.5 * hv;
+      const end = wg => { const dx = wg[1][0] - C[0], dy = wg[1][1] - C[1], L = Math.hypot(dx, dy); const r = (L * hv + ext) / L; return [C[0] + dx * r, C[1] + dy * r]; };
+      const A = end(g.wings[0]), B = end(g.wings[1]);
+      ctx.strokeStyle = color; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      ctx.lineCap = 'square';
+    }
   } else {
     const c = wi(q), f = 0.4, s0 = -f + c * (1 + f);   // front position along each arm, 0 = point, 1 = tip
     if (s0 < 1) {
@@ -335,6 +345,7 @@ window.ready = (async () => {
   G = (await (await fetch('geom.json')).json())[P.layout];
   masks.push(...G.mask);
   if (G.seq && P.seq === null) P.seq = G.seq;
+  if (G.fadeOut != null) { P.fadeOut = G.fadeOut; P.fadeDur = G.fadeDur; }
   if (G.startAt != null && !(window.CONFIG && 'startAt' in window.CONFIG)) P.startAt = G.startAt;
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   fgImg = await load(`assets/${P.layout}_fg.png`); idxImg = await load(`assets/${P.layout}_idx.png`);

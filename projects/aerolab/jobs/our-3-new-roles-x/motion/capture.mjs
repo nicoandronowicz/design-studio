@@ -47,7 +47,7 @@ console.log(`${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s`
 
 if (!onlyFrames) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', path.join(tmp, 'f%04d.png'),
-    '-vf', 'scale=1600:900:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '11', '-tune', 'animation', '-pix_fmt', 'yuv420p',
+    '-vf', 'scale=1600:900:flags=area', '-c:v', 'libx264', '-preset', 'slow', '-crf', '11', '-tune', 'animation', '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart', path.resolve(out)]);
   console.log(path.resolve(out));
 }
