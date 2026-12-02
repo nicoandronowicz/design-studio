@@ -38,3 +38,9 @@ Human score: see scores.json
 
 ## 2026-12-02, final
 Human: r4v5 = 9.5 ("9.5-10 tranquilamente"). Critic 9.0. Shipped: export/our-3-new-roles-x_ladder01_loop_v3.mp4.
+
+## 2026-12-02, round 5: Dami's feedback (head of design)
+Feedback: "Está raro ese fondo de círculos concéntricos. Pondría la trama de líneas o flechitas de forma sutil."
+Read as: try the original Wind 01 dash field (simulated wind, subtle) and the Ladder 01 dot grid (barely animated), keeping the approved arrow sequence.
+Built: ladder01_wind (dash vanes turning with a slow periodic flow field + one gust per loop) and ladder01_dots (dot grid, gust nudges <=1.5px and brightens). Both dark, to keep the approved white-settling arrows; a light Ladder 01 version would need graphite arrows (ask).
+Taste signal: concentric pressure rings read as odd to the head of design. Prefer quieter, more textural backgrounds (lines, dots).

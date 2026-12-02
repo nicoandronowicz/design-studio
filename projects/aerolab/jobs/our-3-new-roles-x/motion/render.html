@@ -12,7 +12,7 @@ const P = Object.assign({
   layout: 'ladder04', T: 8,
   isoStep: 8, isoAlphaHigh: 0.075, isoAlphaLow: 0.13,
   seedSpacing: 112, life: 3.4, lifeJitter: 0.8, fadeIn: 0.8, fadeOut: 1.0,
-  arrowAlpha: 0.30, speedRef: 30, inflow: 8, eyeR: [55, 125], trail: 1.35, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
+  bg: 'pressure', arrowAlpha: 0.30, speedRef: 30, inflow: 8, eyeR: [55, 125], trail: 1.35, trailAlpha: 0.5, typeDim: 0.55, typeClear: [30, 72],
   seq: null, fadeOut: 6.5, fadeDur: 0.6, startAt: 0,
   lean: 3, beatOrder: ['01', '02', '03'], beatTimes: { '01': -1.30, '02': 1.25, '03': 4.05 },
 }, window.CONFIG || {});
@@ -386,12 +386,54 @@ function drawIndexes(t) {
   }
 }
 
+// ---------- texture backgrounds (Dami's feedback: a subtle trama of lines or dots instead of rings) ----------
+// A soft gust crosses once per loop (diagonal, left to right). It starts and ends fully off-screen, so the loop is seamless.
+function gustAt(x, y, t) {
+  const gx = -700 + (W + 1400) * (t / P.T);
+  const d = (x + 0.35 * (y - H / 2)) - gx;
+  return Math.exp(-((d / 260) ** 2));
+}
+// Wind 01: a grid of short dashes that act like wind vanes. Angle follows a slow, periodic flow field;
+// the gust turns them a little further and lifts their opacity. Strongest toward the bottom, like the original.
+function windAngle(x, y, t) {
+  const low = smooth(250, 900, y);                                         // calmer up top, more turning below
+  const flow = 0.22 * Math.sin(x / 260 + y / 520 + 0.7 * Math.sin(w * t))
+             + 0.12 * Math.sin(y / 170 - x / 410 + w * t)
+             + 0.06 * Math.sin(x / 90 + 2 * w * t + y / 300);
+  return -0.05 + low * flow + 0.28 * gustAt(x, y, t) * (0.4 + 0.6 * low);
+}
+function drawWindField(t) {
+  const sp = 40, len = 14, base = 0.06, boost = 0.15;
+  ctx.lineCap = 'round'; ctx.lineWidth = 1.5;
+  for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
+    const g = gustAt(x, y, t), m = maskAt(x, y);
+    const a = (base + boost * smooth(300, 900, y) + 0.08 * g) * m;
+    if (a < 0.004) continue;
+    const th = windAngle(x, y, t), ux = Math.cos(th) * len / 2, uy = Math.sin(th) * len / 2;
+    ctx.strokeStyle = `rgba(252,252,252,${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.moveTo(x - ux, y - uy); ctx.lineTo(x + ux, y + uy); ctx.stroke();
+  }
+}
+// Ladder 01: a dot grid. Barely moves: the gust nudges dots up to ~1.5px downwind and brightens them slightly.
+function drawDotGrid(t) {
+  const sp = 26, r = 1.15;
+  for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
+    const g = gustAt(x, y, t), m = maskAt(x, y);
+    const a = (0.12 + 0.10 * g) * m;
+    if (a < 0.004) continue;
+    const th = windAngle(x, y, t), off = 1.5 * g;
+    ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x + Math.cos(th) * off, y + Math.sin(th) * off, r, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
 window.renderFrame = function (t) {
   t = (((t + P.startAt) % P.T) + P.T) % P.T; // file starts at the complete composition (poster frame)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
   ctx.fillStyle = '#2A2823'; ctx.fillRect(0, 0, W, H);
-  drawIsobars(t);
-  drawParticles(t);
+  if (P.bg === 'wind') drawWindField(t);
+  else if (P.bg === 'dots') drawDotGrid(t);
+  else { drawIsobars(t); drawParticles(t); }
   ctx.drawImage(fgImg, 0, 0, W, H);
   drawIndexes(t);
   for (const a of G.arrows) drawArrow(a, t);
@@ -404,7 +446,9 @@ window.ready = (async () => {
 
   if (G.startAt != null && !(window.CONFIG && 'startAt' in window.CONFIG)) P.startAt = G.startAt;
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  fgImg = await load(`assets/${P.layout}_fg.png`); idxImg = await load(`assets/${P.layout}_idx.png`);
+  const ak = G.assets || P.layout; if (G.bg) P.bg = G.bg;
+  if (G.typeClear) P.typeClear = G.typeClear;
+  fgImg = await load(`assets/${ak}_fg.png`); idxImg = await load(`assets/${ak}_idx.png`);
   return true;
 })();
 </script></body></html>
