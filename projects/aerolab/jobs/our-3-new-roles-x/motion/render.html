@@ -389,37 +389,43 @@ function drawIndexes(t) {
 // ---------- texture backgrounds (Dami's feedback: a subtle trama of lines or dots instead of rings) ----------
 // A soft gust crosses once per loop (diagonal, left to right). It starts and ends fully off-screen, so the loop is seamless.
 function gustAt(x, y, t) {
-  const gx = -700 + (W + 1400) * (t / P.T);
+  const gx = -1100 + (W + 2200) * (t / P.T); // starts/ends fully off-screen
   const d = (x + 0.35 * (y - H / 2)) - gx;
-  return Math.exp(-((d / 260) ** 2));
+  return Math.exp(-((d / 420) ** 2));   // wide, soft gust
 }
 // Wind 01: a grid of short dashes that act like wind vanes. Angle follows a slow, periodic flow field;
 // the gust turns them a little further and lifts their opacity. Strongest toward the bottom, like the original.
 function windAngle(x, y, t) {
-  const low = smooth(250, 900, y);                                         // calmer up top, more turning below
-  const flow = 0.22 * Math.sin(x / 260 + y / 520 + 0.7 * Math.sin(w * t))
-             + 0.12 * Math.sin(y / 170 - x / 410 + w * t)
-             + 0.06 * Math.sin(x / 90 + 2 * w * t + y / 300);
-  return -0.05 + low * flow + 0.28 * gustAt(x, y, t) * (0.4 + 0.6 * low);
+  const low = 0.45 + 0.55 * smooth(250, 900, y);                          // wind everywhere, stronger below
+  const flow = 0.33 * Math.sin(x / 260 + y / 520 + 0.7 * Math.sin(w * t))
+             + 0.18 * Math.sin(y / 170 - x / 410 + w * t)
+             + 0.09 * Math.sin(x / 90 + 2 * w * t + y / 300);             // swing ~ +-35 deg
+  return -0.05 + low * flow + 0.18 * gustAt(x, y, t) * (0.4 + 0.6 * low);
 }
 function drawWindField(t) {
-  const sp = 40, len = 14, base = 0.06, boost = 0.15;
-  ctx.lineCap = 'round'; ctx.lineWidth = 1.5;
-  for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
+  const sp = 40, len = 14, base = 0.05, boost = 0.08;
+  let k = 0;
+  for (let gy = sp / 2; gy < H; gy += sp) for (let gx = sp / 2; gx < W; gx += sp, k++) {
+    const x = gx + (hash(k + 701) - 0.5) * 24, y = gy + (hash(k + 977) - 0.5) * 24; // break the ruled rows
     const g = gustAt(x, y, t), m = maskAt(x, y);
-    const a = (base + boost * smooth(300, 900, y) + 0.08 * g) * m;
+    const a = (base + boost * smooth(300, 900, y) + 0.04 * g) * m;
     if (a < 0.004) continue;
-    const th = windAngle(x, y, t), ux = Math.cos(th) * len / 2, uy = Math.sin(th) * len / 2;
-    ctx.strokeStyle = `rgba(252,252,252,${a.toFixed(3)})`;
-    ctx.beginPath(); ctx.moveTo(x - ux, y - uy); ctx.lineTo(x + ux, y + uy); ctx.stroke();
+    const th = windAngle(x, y, t), c = Math.cos(th), sn = Math.sin(th), nx = -sn, ny = c;
+    // tapered vane: 1.6px at the tail, 0.6px at the head, so each dash shows the wind's direction
+    const tx = x - c * len / 2, ty = y - sn * len / 2, hx = x + c * len / 2, hy = y + sn * len / 2;
+    ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;
+    ctx.beginPath();
+    ctx.moveTo(tx + nx * 0.8, ty + ny * 0.8); ctx.lineTo(hx + nx * 0.3, hy + ny * 0.3);
+    ctx.lineTo(hx - nx * 0.3, hy - ny * 0.3); ctx.lineTo(tx - nx * 0.8, ty - ny * 0.8);
+    ctx.closePath(); ctx.fill();
   }
 }
 // Ladder 01: a dot grid. Barely moves: the gust nudges dots up to ~1.5px downwind and brightens them slightly.
 function drawDotGrid(t) {
-  const sp = 26, r = 1.15;
+  const sp = 24, r = 1.4;
   for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
     const g = gustAt(x, y, t), m = maskAt(x, y);
-    const a = (0.12 + 0.10 * g) * m;
+    const a = (0.12 + 0.14 * g) * m;
     if (a < 0.004) continue;
     const th = windAngle(x, y, t), off = 1.5 * g;
     ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;

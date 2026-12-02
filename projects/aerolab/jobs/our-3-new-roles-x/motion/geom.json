@@ -369,8 +369,8 @@
   "bg": "wind",
   "assets": "ladder01",
   "typeClear": [
-   10,
-   40
+   40,
+   85
   ]
  },
  "ladder01_dots": {
