@@ -47,6 +47,7 @@ projects/<project>/
 | Compile | `/compile` | none | scoreboard.md, feedback.md, taste.md |
 | Polish | `/polish` | critics x4, explorers x3 | 3 variants of one option, each fixing "what stops this from a 9" |
 | Export | `/export` | none | Figma page, PNG/PDF set, or code handoff |
+| Motion | `/motion` | critic-motion | Looping MP4 via the motion skill: brief gate, template, automated QA, critic loop, 60fps export |
 
 Refine, build and polish are more `/explore` rounds with narrower notes ("push b, polish type, add motion"). Round 2+ can run fewer than 5 options when the direction is set.
 
@@ -128,7 +129,7 @@ Work is HTML/CSS, one self-contained file per option, at the exact canvas size f
 - Build the round's board with `node scripts/canvas.mjs <rounds/rN>`. It writes `canvas.html` with all options, scores and ideas, and opens it in the browser when running on a desktop.
 - In a cloud session with no browser, publish `canvas.html` as an Artifact (built with `--inline`) and give the human the link.
 
-Figma is an export target only, used at `/export`.
+Figma is an export target only, used at `/export`. For motion, Figma stays the source of the static layers and the loop is rendered in code (see the `motion` skill).
 
 ## Gate message
 

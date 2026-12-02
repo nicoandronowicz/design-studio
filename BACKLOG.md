@@ -21,7 +21,7 @@ Nothing below has run on a real job yet. These items make the first runs worth s
 |---|---|---|---|
 | 7 | **Copy round before visuals** | On social, the headline is often what separates a 7 from a 9. A copy agent writes 8-10 headline options, you pick 2-3, and explorers design with those. | S |
 | 8 | **Imagery and illustration** | HTML-only work tops out around 7-8 for anything that needs images. Add a per-project asset library (photos, 3D, illustrations) and generation through Figma's image and vector tools. | L |
-| 9 | **Motion pass** | Social rewards motion. Add CSS animation to a picked option and export MP4/GIF with Playwright video capture. | M |
+| 9 | ~~Motion pass~~ **Done** (`/motion`, motion skill, kit, QA). Next: GIF export, and motion for multi-frame formats. | M |
 | 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. | L |
 | 11 | **`/blend`** | Blends are common ("b's layout with d's type"). An explicit command that takes parts from named options beats a free-text note. | S |
 | 12 | **Image anchors for critics** | Critics read your notes but don't look at your 9s and 4s. Feed them the screenshots of your top and bottom options as visual anchors before scoring. | S |
@@ -40,6 +40,15 @@ Nothing below has run on a real job yet. These items make the first runs worth s
 | 20 | **Several people scoring** | Your designers score too, with calibration per person. Useful once the team uses it. | M |
 | 21 | **Cost and time per round** | Track tokens and minutes per round to tune how many options and loops are worth it. | S |
 | 22 | **Tests for the scripts** | render, canvas and compile with fixture data, run in CI. | S |
+
+## Motion follow-ups (from "Our 3 new roles")
+
+| # | Item | Why | Size |
+|---|---|---|---|
+| 23 | **Aerolab pressure map as a brand motion module** | The 9.5 background lives inside one job. Move the field, isobars and wind into `projects/aerolab/brand/motion/` so any Aerolab piece can use it (brand as software). | M |
+| 24 | **Faster QA** | `review.mjs` takes ~3.5 min, mostly 4x screenshots. Render the hero region only, or read pixels from canvas instead of screenshots. | S |
+| 25 | **QA negative tests** | The checks were validated on the approved loop only. Add fixture loops with a known pop, halo and seam break to prove they fail. | S |
+| 26 | **Figma layer export helper** | Exporting type layers (opacity-0 hide, temp frame, screenshot, cleanup) was done by hand 5 times. Make it one script. | S |
 
 ## Open decisions
 

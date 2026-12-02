@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Motion loop</title>
+<style>html,body{margin:0;background:#2A2823}canvas{display:block}</style>
+<script src="kit.js"></script>
+</head><body><canvas id="c"></canvas>
+<script>
+// Starter loop (copy to jobs/<job>/motion/). Pure function of t; see skills/motion/SKILL.md.
+// Layers, bottom to top: background colour -> ambient (yours) -> type layer PNG from Figma -> hero sequence.
+const K = window.MotionKit;
+const W = 1600, H = 900;
+const P = Object.assign({ layout: 'main', T: 6 }, window.CONFIG || {});
+const cv = document.getElementById('c'), dpr = window.devicePixelRatio || 1;
+cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const ctx = cv.getContext('2d');
+const [heroCv, hctx] = K.layer(W, H, dpr), [whiteCv, wctx] = K.layer(W, H, dpr), scratch = K.layer(W, H, dpr);
+let G, fgImg = null;
+
+function drawAmbient(t) {
+  // Replace with the job's ambient layer (e.g. the Aerolab pressure map in the reference job).
+  // Keep it periodic in P.T and slower than anything it carries.
+}
+
+function drawHero(item, t) {
+  const { p, q, fade } = K.seqState(t, item);
+  if (p <= 0.001 || fade <= 0.001) return;
+  const parts = K.arrowParts(item.dir), xf = { x: item.x, y: item.y, s: item.s / 64 };
+  const pad = 14, box = { x: item.x - pad, y: item.y - pad, w: item.s + 2 * pad, h: item.s + 2 * pad };
+  for (const c of [hctx, wctx]) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(box.x, box.y, box.w, box.h); }
+  K.revealStrokes(hctx, scratch, parts, xf, { color: item.accent || '#FF5005', width: 7 }, p, q > 0 ? q : null, box, dpr);
+  if (q > 0) K.revealStrokes(wctx, scratch, parts, xf, { color: '#FCFCFC', width: 7 }, q, null, box, dpr);
+  if (q > 0) K.blit(ctx, whiteCv, box, dpr, fade);
+  K.blit(ctx, heroCv, box, dpr, fade);
+}
+
+window.renderFrame = function (t) {
+  t = K.wrap(t, P.T);
+  K.resetFrame(ctx, dpr);
+  ctx.fillStyle = '#2A2823'; ctx.fillRect(0, 0, W, H);
+  drawAmbient(t);
+  if (fgImg) ctx.drawImage(fgImg, 0, 0, W, H);
+  for (const item of G.hero) drawHero(item, t);
+  return true;
+};
+window.ready = (async () => {
+  G = (await (await fetch('geom.json')).json())[P.layout];
+  if (G.fg) fgImg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = G.fg; });
+  return true;
+})();
+</script></body></html>

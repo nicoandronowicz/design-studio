@@ -47,8 +47,8 @@
       "critic_top_issue": "Wind arrows near-invisible at phone size (by design; first lever: +25% speed)",
       "status": "picked",
       "human": {
-        "score": null,
-        "note": "Almost ready. No swiggle/bounce on the arrows; acceleration curves too aggressive, use ease-out only. Fade out in sequence; overlap of lines and chevrons visible when they disappear. Arrows wait too long for each other: stagger them one after another. Why does the loop start in the middle? Weird."
+        "score": 8.5,
+        "note": "Almost ready. No swiggle/bounce on the arrows; acceleration curves too aggressive, use ease-out only. Fade out in sequence; overlap of lines and chevrons visible when they disappear. Arrows wait too long for each other: stagger them one after another. Why does the loop start in the middle? Weird. (score inferred: 'ya casi estamos ready', between the 8 before and the 9.5 after)"
       }
     }
   }

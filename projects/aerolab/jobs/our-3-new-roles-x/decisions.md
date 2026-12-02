@@ -13,7 +13,7 @@ Path: 6.5 -> 7.3 -> 8.2 -> 8.8 -> 8.8 -> 9.0
 What moved the score: real flow simulation instead of fake zoom; a perfect seam (pure function of t, canvas state reset each frame); orange drawn along the arrow instead of colour blends (any white/orange blend reads salmon); even particle density (low-discrepancy births); never leaving a static partial-alpha remnant.
 Carry forward: renderer in motion/ is reusable for any Aerolab pressure-map loop.
 Never again: colour crossfades between white and orange; held offsets on emphasised elements; decorative hPa/"L" labels (declined, minimal text).
-Human score: pending
+Human score: see scores.json
 
 ## 2026-12-01, round 2 feedback
 Human: Ladder 01 v7 = 8 (critic said 9.0). Gap +1.0: critic missed glyph-level bugs (arrow tip overflow, arrow scale vs type, chip sizes) and the client's priority (the arrow sequence is "the most important thing to see").
@@ -24,7 +24,7 @@ Picked: r3v3 (critic 9.0 on the client-calibrated bar). Path 7.8 -> 8.4 -> 9.0.
 Declined critic asks: move the low away from the type (client likes the background, must match Figma); brighter wind (client asked for subtler).
 Lesson for the critic: inspect glyph geometry at 4-8x (tips, caps, chip heights, arrow scale vs cap height), not only motion.
 Poster frame: the file starts at the full white ladder so X's preview shows the whole message.
-Human score: pending
+Human score: see scores.json
 
 ## 2026-12-01, round 4 feedback (on r3v3)
 Client: "ya casi estamos ready". No bounce/lean; ease-out only; staggered appearance (~0.5s apart, overlapping); staggered fade; fix brighter overlap at shaft/chevron joint while fading; loop must start at the beginning, not mid-sequence.
@@ -34,4 +34,7 @@ Note: the poster-frame offset was my idea and the client found it weird. Don't c
 ## 2026-12-01, round 4 result
 Picked: r4v5 (critic 9.0). Path 8.6 -> 8.8 -> 8.9 -> 8.9 -> 9.0.
 Key lesson: growing strokes piece by piece always leaves artefacts (stubs, nubs, pops, overlaps). Reveal the final glyph with soft fronts instead, ordered so every visible piece is joined: shaft tail -> point, then head tip-first.
-Human score: pending
+Human score: see scores.json
+
+## 2026-12-02, final
+Human: r4v5 = 9.5 ("9.5-10 tranquilamente"). Critic 9.0. Shipped: export/our-3-new-roles-x_ladder01_loop_v3.mp4.

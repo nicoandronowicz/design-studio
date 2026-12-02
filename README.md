@@ -41,7 +41,8 @@ flowchart LR
 | 3. Explore | `/explore <job>` | 5 explorers design in parallel, one direction each | 5 options |
 | 4. Critique | (inside explore) | 4 critics score each option 1-10, explorers fix the top issues, twice | A canvas sorted by score |
 | 5. Pick | `/pick <job> a7 b9 c4 d6 e5 pick b "why"` | You score every option and say why | Updated scoreboard and feedback log |
-| 6. Export | `/export <job> r2/b figma` | Final files | PNG, PDF, Figma page or code |
+| 6. Export | `/export <job> r2/b figma` | Final files | PNG, PDF, Figma page, code or video |
+| + Motion | `/motion <job>` | Motion brief gate, loop built from the motion template, automated QA, critic loop to 9 | A seamless looping MP4 |
 
 Between 5 and 6, `/polish <job> r1/b` takes one option and makes 3 variants that each fix "what stops this from a 9". Repeat until it scores 9+.
 
@@ -82,14 +83,23 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 |---|---|
 | `skills/design-studio/` | The process: projects, phases, loop rules, directions, rubric, gates |
 | `skills/brand-extract/` | How to find or extract any brand into the fixed kit shape |
-| `agents/` | researcher, brand-keeper, explorer, critics (brand, layout, copy, craft) |
-| `commands/` | /project /brief /explore /pick /polish /compile /export |
+| `agents/` | researcher, brand-keeper, explorer, critics (brand, layout, copy, craft, motion) |
+| `commands/` | /project /brief /explore /pick /polish /compile /export /motion |
 | `scripts/render.mjs` | HTML to PNG (Playwright) |
 | `scripts/canvas.mjs` | Builds a round's side-by-side board; `--inline` for a self-contained file |
 | `scripts/compile.mjs` | Builds a project's scoreboard.md and feedback.md from every scores.json |
+| `scripts/motion/` | `kit.js` (motion helpers), `capture.mjs` (render + encode loops), `review.mjs` (automated motion QA) |
+| `skills/motion/` | Motion rules and process, learned on a 6.5 -> 9.5 job |
+| `templates/motion/` | Starter loop renderer |
 | `templates/` | brief, decisions log, canvas formats |
 | `projects/aerolab/` | The Aerolab project: brand kit, taste log, jobs |
 | `projects/_template/` | Empty shape for a new brand |
+
+## Videos
+
+Final videos live in each job's `export/` and are committed (marked binary in `.gitattributes`). Review renders in `motion/review/` are ignored and can be rebuilt from the renderer. Keep finals small (H.264, crf 11, 1600x900 loops are ~1 MB); anything over ~50 MB should go to Git LFS or a release asset instead.
+
+Requirements for rendering: Node, Playwright's Chromium, ffmpeg.
 
 ## Client projects
 
@@ -102,4 +112,3 @@ See [BACKLOG.md](BACKLOG.md).
 ## Not built yet
 
 - Brand assets track: parametric templates per brand (see Ramp's "brand as software")
-- Motion pass for explorers

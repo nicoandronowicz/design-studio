@@ -1,11 +1,55 @@
 {
-  "job": "our-3-new-roles-x", "round": 4, "date": "2026-12-01", "mode": "polish",
+  "job": "our-3-new-roles-x",
+  "round": 4,
+  "date": "2026-12-01",
+  "mode": "polish",
   "note": "Ladder 01 after client feedback on r3v3. Motion criteria mapped: copy = subtlety, originality = physical believability.",
   "options": {
-    "r4v1": { "direction": "Ladder 01 sequence", "idea": "Ease-out only, staggered in/out, per-arrow layer, start at zero", "critic_avg": 8.6, "critic_top_issue": "1.5s empty stage; head pops in one frame", "status": "rejected" },
-    "r4v2": { "direction": "Ladder 01 sequence", "idea": "5.8s loop, head fades in", "critic_avg": 8.8, "critic_top_issue": "Shaft visible through fading-in head", "status": "rejected" },
-    "r4v3": { "direction": "Ladder 01 sequence", "idea": "Final glyph revealed by one diagonal front", "critic_avg": 8.9, "critic_top_issue": "Arm tips appear before the shaft reaches them", "status": "rejected" },
-    "r4v4": { "direction": "Ladder 01 sequence", "idea": "Shaft front, then arms from the point outward", "critic_avg": 8.9, "critic_top_issue": "Corner block appears first, reads as a square", "status": "rejected" },
-    "r4v5": { "direction": "Ladder 01 sequence", "idea": "Shaft front, then head revealed tip-first", "critic": { "brand": 9, "hierarchy": 9, "copy": 9, "originality": 8, "craft": 9 }, "critic_avg": 9.0, "critic_top_issue": "Wind deliberately faint (not blocking)", "status": "picked" }
+    "r4v1": {
+      "direction": "Ladder 01 sequence",
+      "idea": "Ease-out only, staggered in/out, per-arrow layer, start at zero",
+      "critic_avg": 8.6,
+      "critic_top_issue": "1.5s empty stage; head pops in one frame",
+      "status": "rejected"
+    },
+    "r4v2": {
+      "direction": "Ladder 01 sequence",
+      "idea": "5.8s loop, head fades in",
+      "critic_avg": 8.8,
+      "critic_top_issue": "Shaft visible through fading-in head",
+      "status": "rejected"
+    },
+    "r4v3": {
+      "direction": "Ladder 01 sequence",
+      "idea": "Final glyph revealed by one diagonal front",
+      "critic_avg": 8.9,
+      "critic_top_issue": "Arm tips appear before the shaft reaches them",
+      "status": "rejected"
+    },
+    "r4v4": {
+      "direction": "Ladder 01 sequence",
+      "idea": "Shaft front, then arms from the point outward",
+      "critic_avg": 8.9,
+      "critic_top_issue": "Corner block appears first, reads as a square",
+      "status": "rejected"
+    },
+    "r4v5": {
+      "direction": "Ladder 01 sequence",
+      "idea": "Shaft front, then head revealed tip-first",
+      "critic": {
+        "brand": 9,
+        "hierarchy": 9,
+        "copy": 9,
+        "originality": 8,
+        "craft": 9
+      },
+      "critic_avg": 9.0,
+      "critic_top_issue": "Wind deliberately faint (not blocking)",
+      "status": "picked",
+      "human": {
+        "score": 9.5,
+        "note": "Ojooo! 9.5-10 tranquilamente."
+      }
+    }
   }
 }
