@@ -403,7 +403,7 @@ function windAngle(x, y, t) {
   return -0.05 + low * flow + 0.18 * gustAt(x, y, t) * (0.4 + 0.6 * low);
 }
 function drawWindField(t) {
-  const sp = 40, len = 14, base = 0.05, boost = 0.08;
+  const sp = 40, len = 14, base = 0.07, boost = 0.06;
   let k = 0;
   for (let gy = sp / 2; gy < H; gy += sp) for (let gx = sp / 2; gx < W; gx += sp, k++) {
     const x = gx + (hash(k + 701) - 0.5) * 24, y = gy + (hash(k + 977) - 0.5) * 24; // break the ruled rows
@@ -411,12 +411,12 @@ function drawWindField(t) {
     const a = (base + boost * smooth(300, 900, y) + 0.04 * g) * m;
     if (a < 0.004) continue;
     const th = windAngle(x, y, t), c = Math.cos(th), sn = Math.sin(th), nx = -sn, ny = c;
-    // tapered vane: 1.6px at the tail, 0.6px at the head, so each dash shows the wind's direction
-    const tx = x - c * len / 2, ty = y - sn * len / 2, hx = x + c * len / 2, hy = y + sn * len / 2;
+    // tapered vane pivoting at its tail (like a weather vane): 1.6px tail, 0.8px head
+    const tx = x - len / 2, ty = y, hx = tx + c * len, hy = ty + sn * len;
     ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;
     ctx.beginPath();
-    ctx.moveTo(tx + nx * 0.8, ty + ny * 0.8); ctx.lineTo(hx + nx * 0.3, hy + ny * 0.3);
-    ctx.lineTo(hx - nx * 0.3, hy - ny * 0.3); ctx.lineTo(tx - nx * 0.8, ty - ny * 0.8);
+    ctx.moveTo(tx + nx * 0.8, ty + ny * 0.8); ctx.lineTo(hx + nx * 0.4, hy + ny * 0.4);
+    ctx.lineTo(hx - nx * 0.4, hy - ny * 0.4); ctx.lineTo(tx - nx * 0.8, ty - ny * 0.8);
     ctx.closePath(); ctx.fill();
   }
 }
@@ -425,7 +425,7 @@ function drawDotGrid(t) {
   const sp = 24, r = 1.4;
   for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
     const g = gustAt(x, y, t), m = maskAt(x, y);
-    const a = (0.12 + 0.14 * g) * m;
+    const a = (0.12 + 0.06 * g) * m;
     if (a < 0.004) continue;
     const th = windAngle(x, y, t), off = 1.5 * g;
     ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;

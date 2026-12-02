@@ -1,0 +1,12 @@
+{
+  "job": "our-3-new-roles-x", "round": 5, "date": "2026-12-02", "mode": "polish",
+  "note": "Background variants after head of design feedback ('concentric circles look odd; use a subtle pattern of lines or arrows'). Foreground unchanged from r4v5 (client 9.5). Motion criteria mapped: copy = subtlety, originality = believability.",
+  "options": {
+    "wind-a": { "direction": "Wind 01 dash field", "idea": "Dash vanes on a fixed grid, flow below only", "critic": { "brand": 8, "hierarchy": 7, "copy": 6.5, "originality": 6, "craft": 7 }, "critic_avg": 7.3, "critic_top_issue": "Reads as a lined notebook; too bright", "status": "rejected" },
+    "dots-a": { "direction": "Ladder 01 dot grid", "idea": "26px dots, gust nudge", "critic": { "brand": 7.5, "hierarchy": 9, "copy": 9, "originality": 6, "craft": 8.5 }, "critic_avg": 8.3, "critic_top_issue": "Motion invisible on phone; grid beat", "status": "rejected" },
+    "wind-b": { "direction": "Wind 01 dash field", "idea": "Jittered tapered vanes, flow everywhere, soft wide gust", "critic": { "brand": 8.5, "hierarchy": 9, "copy": 9, "originality": 8, "craft": 8.5 }, "critic_avg": 8.8, "critic_top_issue": "Top too faint on phone; vanes pivot at centre", "status": "rejected" },
+    "dots-b": { "direction": "Ladder 01 dot grid", "idea": "24px, r1.4, gust +14%", "critic": { "brand": 7.5, "hierarchy": 8.5, "copy": 8, "originality": 6.5, "craft": 9 }, "critic_avg": 8.3, "critic_top_issue": "Gust doubles brightness, too visible", "status": "rejected" },
+    "wind-c": { "direction": "Wind 01 dash field", "idea": "wind-b + top 7%, tail-pivot vanes, 0.8px head", "critic_top_issue": "Not re-reviewed: applied the critic's two named fixes for a 9", "status": "picked" },
+    "dots-c": { "direction": "Ladder 01 dot grid", "idea": "dots-b with gust +6%", "critic_top_issue": "Critic ceiling ~8.6 (generic, loses the weather theme)", "status": "blend" }
+  }
+}
