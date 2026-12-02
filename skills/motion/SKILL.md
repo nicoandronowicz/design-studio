@@ -36,10 +36,16 @@ Then write the timeline table (Emil Kowalski's `choreograph` format: element, ro
 - Never blend accent and white (or any two brand colours) through alpha or RGB mixing: it reads salmon/brown. Move a front across instead. [hard]
 - Hero glyphs match the type: an icon's box = the capital-letter box, stroke = the letter stem. Line caps must not poke past joins. [hard]
 
-**Ambient backgrounds**
+**Pattern backgrounds** (client, r5: the simulated version was "horrible")
+- A pattern is a fixed matrix (same grid for dots or lines, ~24px). Marks never travel; at most they rotate a few degrees in place following a wind pattern, or nudge <=1.5px. [hard]
+- Uniform under everything: no knockouts or dimming behind type and icons, it reads as a shadow. [hard]
+- Lines short enough never to touch at any rotation (length < spacing / 2), constant width, no taper, no opacity gradient. [hard]
+- Ask whether the client wants a pattern or a simulation before building; they are different briefs.
+
+**Ambient simulations** (only when a simulation was asked for)
 - Simulate the real thing (pressure field, flow) rather than faking it (zoom, pulse).
 - Ambient motion is slower than the thing it carries: contour drift ~2-3 px/s median, wind 8-30 px/s. Measure it.
-- Keep ambient elements off the type (clearance ~70px) and dim lines behind glyphs.
+- Keep moving particles off the type (clearance ~70px). Static patterns are the exception: they run under everything.
 - Very subtle: contour lines 8-13% white, particles ~30%, short tapered trails.
 
 **Loop integrity**

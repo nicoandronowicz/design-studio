@@ -45,3 +45,8 @@ Read as: try the original Wind 01 dash field (simulated wind, subtle) and the La
 Built: ladder01_wind (dash vanes turning with a slow periodic flow field + one gust per loop) and ladder01_dots (dot grid, gust nudges <=1.5px and brightens). Both dark, to keep the approved white-settling arrows; a light Ladder 01 version would need graphite arrows (ask).
 Taste signal: concentric pressure rings read as odd to the head of design. Prefer quieter, more textural backgrounds (lines, dots).
 Round 5 result: wind 7.3 -> 8.8 (+ the critic's two fixes for a 9, applied, not re-reviewed); dots 8.3 (ceiling ~8.6). Critic recommends wind. Both exported at 60fps for the client and Dami to choose.
+
+## 2026-12-02, round 5 client feedback
+Wind (critic 8.8): "quedó horrible". Deprecated. A pattern must be a fixed matrix; elements only rotate slightly in place following a wind pattern; short lines that never touch; no gradient, no width change.
+Dots: picked, but no knockout behind type/arrows ("looks like a shadow"): one uniform pattern across the frame.
+Critic miss: scored the simulated wind 8.8 while the client rejected the concept. The critic judged execution against my brief, not the brief against the client's intent. Patterns != simulations.

@@ -393,42 +393,34 @@ function gustAt(x, y, t) {
   const d = (x + 0.35 * (y - H / 2)) - gx;
   return Math.exp(-((d / 420) ** 2));   // wide, soft gust
 }
-// Wind 01: a grid of short dashes that act like wind vanes. Angle follows a slow, periodic flow field;
-// the gust turns them a little further and lifts their opacity. Strongest toward the bottom, like the original.
-function windAngle(x, y, t) {
-  const low = 0.45 + 0.55 * smooth(250, 900, y);                          // wind everywhere, stronger below
-  const flow = 0.33 * Math.sin(x / 260 + y / 520 + 0.7 * Math.sin(w * t))
-             + 0.18 * Math.sin(y / 170 - x / 410 + w * t)
-             + 0.09 * Math.sin(x / 90 + 2 * w * t + y / 300);             // swing ~ +-35 deg
-  return -0.05 + low * flow + 0.18 * gustAt(x, y, t) * (0.4 + 0.6 * low);
+// Pattern backgrounds (client, r5): one fixed matrix, uniform under everything (no knockouts behind type).
+const PAT = { sp: 24 };
+// Wind pattern: short lines on the same 24px matrix as the dots. They never move, only rotate a little in place.
+// Static field like the reference: near-horizontal on the left, turning to ~45deg on the right in curved bands;
+// a slow periodic swell adds +-7deg so it breathes like wind.
+function patternAngle(x, y, t) {
+  const band = smooth(0.38 * W, 0.86 * W, x + 150 * Math.sin(y / 210) + 60 * Math.sin(y / 97 + 1.3));
+  const base = -0.82 * band + 0.07 * Math.sin(x / 150 + y / 115) * (1 - 0.6 * band);
+  const swell = 0.12 * Math.sin(w * t - x / 320 + y / 540);
+  return base + swell;
 }
 function drawWindField(t) {
-  const sp = 40, len = 14, base = 0.07, boost = 0.06;
-  let k = 0;
-  for (let gy = sp / 2; gy < H; gy += sp) for (let gx = sp / 2; gx < W; gx += sp, k++) {
-    const x = gx + (hash(k + 701) - 0.5) * 24, y = gy + (hash(k + 977) - 0.5) * 24; // break the ruled rows
-    const g = gustAt(x, y, t), m = maskAt(x, y);
-    const a = (base + boost * smooth(300, 900, y) + 0.04 * g) * m;
-    if (a < 0.004) continue;
-    const th = windAngle(x, y, t), c = Math.cos(th), sn = Math.sin(th), nx = -sn, ny = c;
-    // tapered vane pivoting at its tail (like a weather vane): 1.6px tail, 0.8px head
-    const tx = x - len / 2, ty = y, hx = tx + c * len, hy = ty + sn * len;
-    ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;
-    ctx.beginPath();
-    ctx.moveTo(tx + nx * 0.8, ty + ny * 0.8); ctx.lineTo(hx + nx * 0.4, hy + ny * 0.4);
-    ctx.lineTo(hx - nx * 0.4, hy - ny * 0.4); ctx.lineTo(tx - nx * 0.8, ty - ny * 0.8);
-    ctx.closePath(); ctx.fill();
-  }
-}
-// Ladder 01: a dot grid. Barely moves: the gust nudges dots up to ~1.5px downwind and brightens them slightly.
-function drawDotGrid(t) {
-  const sp = 24, r = 1.4;
+  const sp = PAT.sp, half = 5;                           // 10px lines on a 24px grid: they can never touch
+  ctx.strokeStyle = 'rgba(252,252,252,0.14)'; ctx.lineWidth = 1.3; ctx.lineCap = 'butt';
+  ctx.beginPath();
   for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
-    const g = gustAt(x, y, t), m = maskAt(x, y);
-    const a = (0.12 + 0.06 * g) * m;
-    if (a < 0.004) continue;
-    const th = windAngle(x, y, t), off = 1.5 * g;
-    ctx.fillStyle = `rgba(252,252,252,${a.toFixed(3)})`;
+    const th = patternAngle(x, y, t), ux = Math.cos(th) * half, uy = Math.sin(th) * half;
+    ctx.moveTo(x - ux, y - uy); ctx.lineTo(x + ux, y + uy);
+  }
+  ctx.stroke();
+}
+// Dot grid: same matrix, uniform everywhere. The gust nudges dots <=1.5px downwind and brightens them slightly.
+function drawDotGrid(t) {
+  const sp = PAT.sp, r = 1.4;
+  for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) {
+    const g = gustAt(x, y, t);
+    const th = patternAngle(x, y, t), off = 1.5 * g;
+    ctx.fillStyle = `rgba(252,252,252,${(0.12 + 0.06 * g).toFixed(3)})`;
     ctx.beginPath(); ctx.arc(x + Math.cos(th) * off, y + Math.sin(th) * off, r, 0, Math.PI * 2); ctx.fill();
   }
 }

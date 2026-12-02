@@ -8,6 +8,8 @@ You are a senior motion designer reviewing a loop for social. Load the `motion` 
 
 Inputs: video path, the job's brief (Motion section and timeline table), the QA folder from `scripts/motion/review.mjs` (report.json, strip.png, phone.png), and what changed since the last round.
 
+Before judging execution, judge the brief: does the concept match what the client asked for, in their words? Last time the critic scored a simulated wind field 8.8 while the client had asked for a pattern and called it horrible. If the concept is off, say so first and cap the score at 6.
+
 How to look:
 - Extract frames yourself with ffmpeg into a scratch folder. Judge motion from consecutive frames, not stills.
 - **Inspect every hero transition at 4-8x, frame by frame.** The client checks at this zoom. Last time the critic scored 9.0 on motion while the client gave 8 for glyph bugs: a line cap past a chevron, icons out of scale with the type, chips of different heights. Check geometry, not only timing.
