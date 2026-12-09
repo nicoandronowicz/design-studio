@@ -15,6 +15,8 @@ const { chromium } = require('playwright');
 
 export async function openRenderer({ dir, layout, scale = 2, config = {}, size = [1600, 900] }) {
   const root = path.resolve(dir);
+  // Project brand assets (e.g. projects/aerolab/brand/motion/) are served at /brand/ from the nearest ancestor with a brand/ folder.
+  let brandRoot = null; for (let d = root; d !== path.dirname(d); d = path.dirname(d)) if (fs.existsSync(path.join(d, 'brand'))) { brandRoot = path.join(d, 'brand'); break; }
   const kit = path.join(path.dirname(new URL(import.meta.url).pathname), 'kit.js');
   const geomFile = path.join(root, 'geom.json');
   const geomAll = fs.existsSync(geomFile) ? JSON.parse(fs.readFileSync(geomFile, 'utf8')) : {};
@@ -22,8 +24,9 @@ export async function openRenderer({ dir, layout, scale = 2, config = {}, size =
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
   const server = http.createServer((req, res) => {
     const rel = decodeURIComponent(req.url.split('?')[0]);
-    const f = rel === '/kit.js' ? kit : path.join(root, rel);
-    if (!(f === kit || f.startsWith(root)) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+    const f = rel === '/kit.js' ? kit : (brandRoot && rel.startsWith('/brand/')) ? path.join(brandRoot, rel.slice(7)) : path.join(root, rel);
+    const allowed = f === kit || f.startsWith(root) || (brandRoot && f.startsWith(brandRoot));
+    if (!allowed || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
     fs.createReadStream(f).pipe(res);
   }).listen(0);
@@ -35,6 +38,8 @@ export async function openRenderer({ dir, layout, scale = 2, config = {}, size =
   return {
     T: cfg.T || 8,
     async shot(t, file) { await page.evaluate(x => window.renderFrame(x), t); await page.locator('canvas').screenshot({ path: file, animations: 'disabled' }); },
+    // capture only a region (frame coordinates): much faster than full-frame shots at 4x
+    async shotClip(t, file, clip) { await page.evaluate(x => window.renderFrame(x), t); await page.screenshot({ path: file, clip, animations: 'disabled' }); },
     async close() { await browser.close(); server.close(); },
   };
 }

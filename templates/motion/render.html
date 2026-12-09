@@ -15,9 +15,11 @@ const ctx = cv.getContext('2d');
 const [heroCv, hctx] = K.layer(W, H, dpr), [whiteCv, wctx] = K.layer(W, H, dpr), scratch = K.layer(W, H, dpr);
 let G, fgImg = null;
 
+// Background: prefer a brand module. For Aerolab add a script tag for brand/motion/backgrounds.js in <head>
+// (plus vendor d3-array/d3-contour for 'pressure'), then:
+//   const BG = AerolabBackgrounds({ W, H, dpr, P, masks: [] }); ... BG.draw('dots', ctx, t)
 function drawAmbient(t) {
-  // Replace with the job's ambient layer (e.g. the Aerolab pressure map in the reference job).
-  // Keep it periodic in P.T and slower than anything it carries.
+  if (window.AerolabBackgrounds && G.bg) { drawAmbient.bg ||= AerolabBackgrounds({ W, H, dpr, P, masks: [] }); drawAmbient.bg.draw(G.bg, ctx, t); }
 }
 
 function drawHero(item, t) {

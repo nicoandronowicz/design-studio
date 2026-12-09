@@ -89,6 +89,8 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 | `scripts/canvas.mjs` | Builds a round's side-by-side board; `--inline` for a self-contained file |
 | `scripts/compile.mjs` | Builds a project's scoreboard.md and feedback.md from every scores.json |
 | `scripts/motion/` | `kit.js` (motion helpers), `capture.mjs` (render + encode loops), `review.mjs` (automated motion QA) |
+| `scripts/figma/` | Layer export helper for motion (run through the Figma connector) |
+| `projects/<brand>/brand/motion/` | Brand motion modules (Aerolab: pressure, wind line matrix, dot grid backgrounds) |
 | `skills/motion/` | Motion rules and process, learned on a 6.5 -> 9.5 job |
 | `templates/motion/` | Starter loop renderer |
 | `templates/` | brief, decisions log, canvas formats |

@@ -45,10 +45,18 @@ Nothing below has run on a real job yet. These items make the first runs worth s
 
 | # | Item | Why | Size |
 |---|---|---|---|
-| 23 | **Aerolab pressure map as a brand motion module** | The 9.5 background lives inside one job. Move the field, isobars and wind into `projects/aerolab/brand/motion/` so any Aerolab piece can use it (brand as software). | M |
-| 24 | **Faster QA** | `review.mjs` takes ~3.5 min, mostly 4x screenshots. Render the hero region only, or read pixels from canvas instead of screenshots. | S |
+| 23 | ~~Aerolab pressure map as a brand motion module~~ **Done**: `projects/aerolab/brand/motion/backgrounds.js` (pressure, wind, dots). | The 9.5 background lives inside one job. Move the field, isobars and wind into `projects/aerolab/brand/motion/` so any Aerolab piece can use it (brand as software). | M |
+| 24 | ~~Faster QA~~ **Done**: region captures, 3:33 -> 0:26. | `review.mjs` takes ~3.5 min, mostly 4x screenshots. Render the hero region only, or read pixels from canvas instead of screenshots. | S |
 | 25 | **QA negative tests** | The checks were validated on the approved loop only. Add fixture loops with a known pop, halo and seam break to prove they fail. | S |
-| 26 | **Figma layer export helper** | Exporting type layers (opacity-0 hide, temp frame, screenshot, cleanup) was done by hand 5 times. Make it one script. | S |
+| 26 | ~~Figma layer export helper~~ **Done**: `scripts/figma/` (tested: output identical to hand exports). | Exporting type layers (opacity-0 hide, temp frame, screenshot, cleanup) was done by hand 5 times. Make it one script. | S |
+
+## Workflow review (2026-12-09), not chosen yet
+
+| # | Item | Why | Size |
+|---|---|---|---|
+| 27 | **Start from Figma** (`/brief --from-figma <url>`) | This job started from existing Figma explorations; the flow assumes HTML explorations. Import frames as round 0 with scores. | M |
+| 28 | **Feedback with author and role** | Dami's (head of design) feedback redirected the job; scores and taste should record who said what and weight by role. | S |
+| 29 | **Two variants by default for open direction questions** | Lines vs dots side by side settled the background in one round. | S |
 
 ## Open decisions
 

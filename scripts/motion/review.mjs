@@ -22,7 +22,6 @@ const hero = opt('hero', null)?.split(',').map(Number);
 const report = { layout, checks: {} };
 
 const gray = f => execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], { maxBuffer: 1 << 28 });
-const crop = (buf, W, [x, y, w, h], s = 1) => { const o = Buffer.alloc(w * s * h * s); for (let j = 0; j < h * s; j++) buf.copy(o, j * w * s, (y * s + j) * W * s + x * s, (y * s + j) * W * s + (x + w) * s); return o; };
 
 // seam (lossless, 1x)
 {
@@ -42,8 +41,8 @@ if (hero) {
   for (const t0 of times) {
     let prev = 0;
     for (let k = 0; k < Math.round(1.2 * fps); k++) {
-      const f = path.join(out, `h.png`); await r.shot(t0 + k / fps, f);
-      const full = gray(f), W = 1600, c = crop(full, W, hero, S);
+      const f = path.join(out, `h.png`); await r.shotClip(t0 + k / fps, f, { x, y, width: w, height: h });
+      const c = gray(f);
       if (bg == null) { const s = [...c].sort((p, q) => p - q); bg = s[Math.floor(s.length * 0.3)]; }
       let n = 0; for (const v of c) if (Math.abs(v - bg) > 40) n++;
       if (prev > 50 && n > prev) worstGrowth = Math.max(worstGrowth, n / prev);
@@ -67,10 +66,10 @@ if (hero) {
   const r = await openRenderer({ dir, layout, scale: 4 });
   if (hero) {
     const [a, b, step] = (opt('strip', '0,2,0.25')).split(',').map(Number), files = [];
-    for (let t = a, i = 0; t <= b + 1e-9; t += step, i++) { const f = path.join(out, `s${String(i).padStart(3, '0')}.png`); await r.shot(t, f); files.push(f); }
-    const [x, y, w, h] = hero, cw = Math.round(w * 4), chh = Math.round(h * 4);
+    const [x, y, w, h] = hero, cw = Math.round(w * 4);
+    for (let t = a, i = 0; t <= b + 1e-9; t += step, i++) { const f = path.join(out, `s${String(i).padStart(3, '0')}.png`); await r.shotClip(t, f, { x, y, width: w, height: h }); files.push(f); }
     execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap(f => ['-i', f]), '-filter_complex',
-      files.map((_, i) => `[${i}]crop=${cw}:${chh}:${x * 4}:${y * 4},scale=${Math.min(cw, 220)}:-1[c${i}]`).join(';') + ';' + files.map((_, i) => `[c${i}]`).join('') + `hstack=${files.length}`,
+      files.map((_, i) => `[${i}]scale=${Math.min(cw, 220)}:-1[c${i}]`).join(';') + ';' + files.map((_, i) => `[c${i}]`).join('') + `hstack=${files.length}`,
       path.join(out, 'strip.png')]);
     files.forEach(f => fs.rmSync(f));
   }

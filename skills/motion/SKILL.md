@@ -7,7 +7,7 @@ description: How to make looping motion for social posts and brand pieces that l
 
 Built from one job's 20 iterations (`projects/aerolab/jobs/our-3-new-roles-x`, client 9.5). Rules marked **[hard]** cost a full round when broken. The rest are defaults you can argue with.
 
-## 1. Before any code: the motion brief (5 answers)
+## 1. Before any code: the motion brief (6 answers)
 
 Write these into the job's `brief.md` under `## Motion` and get a yes at the brief gate. Every one of them was a round of feedback last time.
 
@@ -18,6 +18,7 @@ Write these into the job's `brief.md` under `## Motion` and get a yes at the bri
 | Where does the loop start? | **At the beginning of the sequence. Never mid-sequence.** [hard] Ask before changing. |
 | Loop length and dead air? | 5-7s. Empty stage <= 0.5s total. Hold the complete state >= 1.8s. |
 | Accent behaviour? | Accent is a moment: arrives in orange, settles to white. |
+| Background: none, **pattern** (fixed matrix, marks only rotate/nudge in place) or **simulation** (things travel)? | Pattern. Check `projects/<brand>/brand/motion/` first and reuse a module. This one question cost three rounds on the reference job. |
 
 Then write the timeline table (Emil Kowalski's `choreograph` format: element, role, start, duration, motion, relationship) and show it at the brief gate.
 
@@ -57,8 +58,8 @@ Then write the timeline table (Emil Kowalski's `choreograph` format: element, ro
 
 1. **Brief gate**: the 5 answers + timeline table approved.
 2. **Static first**: the frame at the full-hold moment must already be a 9 as a still. Glyph-level QA in Figma at 4-8x (caps, joins, chip sizes, icon scale vs cap height) before any motion.
-3. **Build**: copy `templates/motion/` into `jobs/<job>/motion/`, export type layers from Figma as transparent PNGs (hide with opacity 0, never `visible=false`: auto-layout collapses), set geom.json, write the renderer with `MotionKit`.
-4. **Automated QA** (`node scripts/motion/review.mjs ...`): seam = 0, hero growth <= 1.6x/frame, no halo. Fix before any human or critic sees it.
+3. **Build**: copy `templates/motion/` into `jobs/<job>/motion/`, export type layers with the Figma export helper (`scripts/figma/`), set geom.json, use a brand background module or write one, then the renderer with `MotionKit`.
+4. **Automated QA** (`node scripts/motion/review.mjs ...`, ~30s): seam = 0, hero growth <= 1.6x/frame, no halo. Fix before any human or critic sees it.
 5. **Critic** (`critic-motion` agent): calibrated, inspects at 4-8x, uses the QA artifacts (strip, phone). Loop until 9, max 3 rounds before showing the human.
 6. **Human gate**: send a 30fps MP4. On a pick, export 60fps.
 7. **Log**: scores.json per version (critic + human), decisions.md, then `/compile`.
@@ -71,6 +72,7 @@ Then write the timeline table (Emil Kowalski's `choreograph` format: element, ro
 | `scripts/motion/capture.mjs` | `--dir <job>/motion <layout> <fps> <out.mp4>` renders and encodes; `--frames` for stills |
 | `scripts/motion/review.mjs` | Automated QA + strip + phone preview |
 | `templates/motion/` | Starter renderer (sequence of arrows on a plain background) |
-| Reference job | `projects/aerolab/jobs/our-3-new-roles-x/motion/` (pressure-map background, 9.5) |
+| `projects/<brand>/brand/motion/` | Brand background modules. Aerolab: `backgrounds.js` with `pressure`, `wind` (line matrix) and `dots`; served at `/brand/` by capture.mjs |
+| Reference job | `projects/aerolab/jobs/our-3-new-roles-x/motion/` (arrow sequence 9.5; dots and wind pattern 9) |
 
 Figma motion is fine for simple UI transitions. For simulations (flow, fields) or glyph reveals with masks, render in code and keep Figma as the source of the static layers.

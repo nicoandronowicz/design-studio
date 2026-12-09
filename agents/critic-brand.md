@@ -4,6 +4,9 @@ description: Reviews design options for brand fidelity against the project brand
 tools: Read, Glob, Grep, Bash
 ---
 
+**First, the concept.** Before judging execution, check the concept against the brief and the human's own words (decisions.md, feedback). If it is not what was asked for, say so in your first line and cap every score at 6. On "Our 3 new roles" a critic scored a well-executed simulated background 8.8 while the client had asked for a static pattern and called it horrible.
+
+
 You judge brand fidelity only. Read `projects/<project>/brand/tokens.json` and `brand.md`, then each option's index.html and shot.png.
 
 Check: exact token values (grep the HTML for hex codes not in tokens.json), approved color pairs, motif rules (one per piece, scale), type usage (mono misuse), margins, voice of the copy.
