@@ -19,6 +19,30 @@ The human never has to know the commands. A plain request ("quiero diseñar 3 po
 
 Never skip a gate, never invent the human's answer, and never run two gates in one message. Between gates, work without asking.
 
+### Setup card (first thing after the request)
+
+Before the brief, show one inline card with `AskUserQuestion` (no artifacts, no HTML). Each option's `preview` carries a mini cover: brand, piece(s), formats and resolutions, the brief in one line, and the time estimate for that choice. Four questions:
+
+1. **Variantes por ronda**: 1 (rápido, para revisar) / 3 / 5 / 9-12. Default 5. "Other" accepts any number.
+2. **Rondas**: one-shot (moodboard off, 1 explore, 0 polish) / estándar (moodboard + 1 explore + 1 polish) / profundo (moodboard + 2 explore + 2 polish). "Other" for a custom mix ("2 explore, 3 polish").
+3. **Dónde frenar para revisar** (multiSelect checkboxes): brief / moodboard / exploraciones / polish. **None checked = run to the end** and show only the final result with its score; the brand sheet gate for new brands always stops.
+4. **Motion**: no / al final / solo motion. Skip this question when the request already says.
+
+After the pick, reply with one line: the plan and the total estimate. Then run. Save the choices in `status.md` (`Setup:` line) so "sigamos" keeps them.
+
+Time estimates (rough, from real runs; parallel agents, cloud session):
+
+| Step | 1 variant | 3 | 5 | 9-12 |
+|---|---|---|---|---|
+| Brief + refs | 3-5 min | same | same | same |
+| Moodboard (12-16 sketches) | 8-12 min | same | same | same |
+| Explore round (agents + critics + fix loop) | 6-8 min | 8-10 min | 10-14 min | 15-22 min |
+| Polish run (3 fixes + critics) | 6-8 min | same | same | same |
+| Export PNG / Figma | 1-3 min | | | |
+| Motion (brief, build, QA, critic, 60fps) | 25-45 min | | | |
+
+Say the estimate is approximate; correct the table in this file when real runs differ.
+
 ### Reading replies at gates
 
 Map plain replies to actions. Confirm in one line what you understood, then act.
