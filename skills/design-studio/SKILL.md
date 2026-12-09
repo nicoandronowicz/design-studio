@@ -28,7 +28,7 @@ Before the brief, show one inline card with `AskUserQuestion` (no artifacts, no 
 3. **Dónde frenar para revisar** (multiSelect checkboxes): brief / moodboard / exploraciones / polish. **None checked = run to the end** and show only the final result with its score; the brand sheet gate for new brands always stops.
 4. **Motion**: no / al final / solo motion. Skip this question when the request already says.
 
-After the pick, reply with one line: the plan and the total estimate. Then run. Save the choices in `status.md` (`Setup:` line) so "sigamos" keeps them.
+After the pick, reply with one line: the plan and the total estimate, step by step with a pause mark on each review stop, including roll-out to the extra pieces. Show the totals in the card's Rondas previews per piece count, not for one piece only. Then run. Save the choices in `status.md` (`Setup:` line) so "sigamos" keeps them.
 
 Time estimates (rough, from real runs; parallel agents, cloud session):
 
@@ -38,6 +38,7 @@ Time estimates (rough, from real runs; parallel agents, cloud session):
 | Moodboard (12-16 sketches) | 8-12 min | same | same | same |
 | Explore round (agents + critics + fix loop) | 6-8 min | 8-10 min | 10-14 min | 15-22 min |
 | Polish run (3 fixes + critics) | 6-8 min | same | same | same |
+| Roll-out to each extra piece/format (2-3 variants) | 8-10 min per piece | | | |
 | Export PNG / Figma | 1-3 min | | | |
 | Motion (brief, build, QA, critic, 60fps) | 25-45 min | | | |
 
