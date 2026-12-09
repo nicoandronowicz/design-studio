@@ -19,4 +19,4 @@ Full source material in `source/`. This is the short version agents must follow.
 
 ## Fonts
 Licensed: ABC Repro Regular (otf, woff2) and Medium (woff2). Everything else Aerolab has from Dinamo is the **Unlicensed Trial** set (Bold, Light, Black, Mono, Variable...): fine for internal tests, never for published pieces. If a design needs Bold or Mono in production, flag that the license doesn't cover it yet.
-Files live in `brand/fonts/` (gitignored: this repo is public) and are installed as system fonts with `scripts/fonts/install.sh`, so HTML renders use the real face. If they're missing, renders fall back to Inter: say so at every gate.
+Source: private repo `Aerolab/brand-assets-private` (`aerolab/fonts/`). `scripts/fonts/install.sh` syncs them into `brand/fonts/` (gitignored: this repo is public) and installs them as system fonts, so HTML renders use the real face. If they're missing, renders fall back to Inter: say so at every gate.

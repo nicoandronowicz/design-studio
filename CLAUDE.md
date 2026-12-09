@@ -6,5 +6,5 @@ When the person asks to design, make or explore any visual piece (posts, carouse
 
 - Active brand: `.studio/active` (default `aerolab`). Brands live in `projects/<brand>/` (kit, taste, scoreboard, jobs, brand/motion).
 - Step-by-step guide with who does what: `docs/workflow.md`.
-- Fonts: at the start of design work run `scripts/fonts/install.sh`. Licensed fonts come from the private repo `<brand>-brand-private` (e.g. `nicoandronowicz/aerolab-brand-private`), cloned next to this repo; attach it to the session if it isn't. Never commit font files here (public repo).
+- Fonts: at the start of design work run `scripts/fonts/install.sh`. Licensed fonts live in the private repo `Aerolab/brand-assets-private` (`<brand>/fonts/`), cloned next to this repo; if it isn't attached to the session, attach it and clone it to `../brand-assets-private`. Trial fonts (`fonts/trial/`) are for internal tests only. Never commit font files here (public repo).
 - Commit and push finished work; final exports in `export/` are versioned.
