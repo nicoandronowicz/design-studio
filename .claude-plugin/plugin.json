@@ -1,6 +1,6 @@
 {
   "name": "design-studio",
-  "version": "0.3.0",
-  "description": "Multi-agent design workflow: projects per brand, brand extraction, 5 parallel explorations, critic loops, human gates. HTML canvas first, Figma as export.",
+  "version": "0.4.0",
+  "description": "Multi-agent design workflow from one plain request: brand projects and extraction, setup card, moodboard, parallel explorations with calibrated critics, polish, export, and motion loops. Gates only where you choose.",
   "author": { "name": "nicoandronowicz" }
 }
