@@ -21,7 +21,19 @@ Never skip a gate, never invent the human's answer, and never run two gates in o
 
 ### Setup card (first thing after the request)
 
-Before the brief, show one inline card with `AskUserQuestion` (no artifacts, no HTML). Each option's `preview` carries a mini cover: brand, piece(s), formats and resolutions, the brief in one line, and the time estimate for that choice. Four questions:
+Before the brief, show one inline card with `AskUserQuestion` (no artifacts, no HTML). Each option's `preview` carries a mini cover as **plain short bullets** (no ASCII boxes or box-drawing characters; the client didn't like them):
+
+```
+Aerolab · kit aprobado
+Brief: anunciar el nuevo servicio
+Piezas:
+- X 1600×900 (hero)
+- LinkedIn 1200×1500
+- IG 1080×1350
+Exploración: ~10-14 min
+```
+
+Four questions:
 
 1. **Variantes por ronda**: 1 (rápido, para revisar) / 3 / 5 / 9-12. Default 5. "Other" accepts any number.
 2. **Rondas**: one-shot (moodboard off, 1 explore, 0 polish) / estándar (moodboard + 1 explore + 1 polish) / profundo (moodboard + 2 explore + 2 polish). "Other" for a custom mix ("2 explore, 3 polish").
