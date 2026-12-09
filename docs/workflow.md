@@ -1,5 +1,16 @@
 # Workflow: who does what
 
+## The short version: just say it
+
+You don't need any command. Write what you want in your own words:
+
+> "Quiero diseñar 3 posts para anunciar los nuevos roles en X y LinkedIn"
+> "Armame un carrusel para el lanzamiento de Y, para el cliente Z (su Figma: ...)"
+> "Hacé la versión animada del post de roles"
+
+Claude runs the whole chain (brand, brief, moodboard, explorations with critics, polish, export, motion if asked) and only stops at the gates below. At each gate, answer the way you talk: "dale", "me gustan la 3 y la 7", "a 7, b 9, me quedo con la b porque...", "otra vuelta más audaz", "listo, exportá", "Dami dice que...". To pick up later: "sigamos". `/design <request>` does the same thing if you prefer a command; every other `/command` below is optional and only useful to jump to a specific step.
+
+
 Two layers:
 - **Studio (base):** the process, agents, commands, scripts. Same for every brand. Lives in `skills/`, `agents/`, `commands/`, `scripts/`, `templates/`.
 - **Project (per brand):** the brand kit, taste log, scoreboard, jobs and brand motion modules. Lives in `projects/<brand>/`. Aerolab is set up; any other brand is one `/project` away.

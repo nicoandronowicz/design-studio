@@ -1,6 +1,6 @@
 ---
 name: motion
-description: How to make looping motion for social posts and brand pieces that lands near-final on the first serious round. Load for /motion, any animated export (MP4/GIF loops), or when a static design needs a motion version. Encodes the learnings from "Our 3 new roles" (6.5 -> 9.5).
+description: How to make looping motion for social posts and brand pieces that lands near-final on the first serious round. Use whenever someone asks for an animated version, a loop, a video or motion of a design ("hacela animada", "un loop para X", "make it move"), for /motion, or any MP4/GIF export. Encodes the learnings from "Our 3 new roles" (6.5 -> 9.5).
 ---
 
 # Motion

@@ -1,11 +1,56 @@
 ---
 name: design-studio
-description: The design workflow process. Load for any /project, /brief, /explore, /pick, /export command or multi-agent design task (social posts, slides, landings, dashboards). Defines projects, jobs, phases, loop rules, rubric and human gates.
+description: Run the whole design workflow from one plain request. Use whenever someone asks to design, make, create or explore visual pieces (posts, carousels, slides, landing sections, banners, social assets, animations or loops), in any language, e.g. "quiero diseñar 3 posts para anunciar X", "armame una pieza para Y", "make a launch post for Z", "hagamos la versión animada", or says "sigamos"/"continue" on a design job. Also covers /design, /project, /brief, /moodboard, /explore, /pick, /polish, /export, /motion. Defines projects, jobs, phases, gates and rubric.
 ---
 
 # Design Studio
 
 A chain of agents that explores, critiques and refines design work, stopping at fixed gates for a human pick. The first output is about 40% done. Two or three critic loops get it to 70-80%. The human closes the rest.
+
+## Autopilot: one request runs everything
+
+The human never has to know the commands. A plain request ("quiero diseñar 3 posts para anunciar los nuevos roles en X") starts the whole chain. Run the phases in order, **stop only at gates**, and at each gate read the human's plain reply and continue.
+
+1. **Project.** Find the brand in the request ("para Aerolab", a client name, a URL). If it names a brand without a project, run the project setup (brand extraction) first. If it names none, use `.studio/active` and say which one in one line.
+2. **Job.** Create `jobs/<slug>/` and `status.md` (see below). Multi-piece requests ("3 posts", "a carousel and a story") are one job with a deliverables list: work the **hero piece** through moodboard and explore, then roll the picked direction out to the other pieces with short `/explore --n 2-3` rounds per format.
+3. **Brief** → GATE. Then **Moodboard** → GATE. Then **Explore** (with automated critics and fix loops) → GATE. Then **Polish** rounds until the human says it's done → **Export**.
+4. **Motion** only if the request asks for animation, video or a loop, or the human asks after export. Its own brief gate comes first.
+5. **Compile** after every human score, silently.
+
+Never skip a gate, never invent the human's answer, and never run two gates in one message. Between gates, work without asking.
+
+### Reading replies at gates
+
+Map plain replies to actions. Confirm in one line what you understood, then act.
+
+| Human says (examples) | Action |
+|---|---|
+| "ok", "dale", "aprobado", edits to copy | Approve the gate (apply edits first) and continue |
+| "me gustan la 3 y la 7", "la estructura de la 5 con el fondo de la 11" | Moodboard picks (write picks.json) |
+| "a 7, b 9, c 5... me quedo con la b porque..." | Scores + pick (as /pick), then compile |
+| "la b pero más X", "otra vuelta", "probá más audaz" | Another explore or polish round with those notes |
+| "mezclá la b con la d" | Blend round |
+| "listo", "exportá", "pasalo a Figma" | Export (png by default; Figma/PDF/video if named) |
+| "hacela animada", "un loop para X" | Motion, starting with its brief gate |
+| "Dami dice que...", forwarded feedback | Log it with the person's name and role, then act on it like a human note |
+| "sigamos", "¿en qué estábamos?" | Read `status.md` of the active job and resume at its waiting gate |
+
+If a reply is ambiguous between two actions, ask one short question with the two options.
+
+### status.md (resume anywhere)
+
+Every job keeps `jobs/<slug>/status.md`, rewritten after each step:
+
+```
+# <job>
+Phase: moodboard (m1)            # brief | moodboard | explore rN | polish rN | export | motion rN | done
+Waiting on: human picks from the moodboard board (link)
+Deliverables: hero X post 1600x900 [in progress]; IG post [pending]; story [pending]
+Last: 2026-12-09 14:10 board published, 14 sketches
+Next after the gate: explore r1 from the picks
+```
+
+On "sigamos" or a new session, read it and continue from "Next".
 
 ## Studio vs projects
 

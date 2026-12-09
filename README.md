@@ -4,7 +4,7 @@ A Claude Code plugin that runs design work as a chain of agents. A brief goes in
 
 ## How it works
 
-Step by step, with what Claude does and what you do at each gate: [docs/workflow.md](docs/workflow.md).
+**You don't need the commands.** Say what you want ("quiero diseñar 3 posts para X") and the whole workflow runs, stopping only at gates where you answer in plain words. Step by step, with what Claude does and what you do at each gate: [docs/workflow.md](docs/workflow.md).
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"basis","nodeSpacing":24,"rankSpacing":28,"padding":12,"wrappingWidth":400}}}%%
