@@ -4,6 +4,8 @@ A Claude Code plugin that runs design work as a chain of agents. A brief goes in
 
 ## How it works
 
+Step by step, with what Claude does and what you do at each gate: [docs/workflow.md](docs/workflow.md).
+
 ```mermaid
 %%{init: {"flowchart":{"curve":"basis","nodeSpacing":24,"rankSpacing":28,"padding":12,"wrappingWidth":400}}}%%
 flowchart LR
@@ -38,7 +40,8 @@ flowchart LR
 |---|---|---|---|
 | 1. Project | `/project aerolab` | Switches brand. New brands get their kit extracted from Figma, PDF or site | Brand sheet to approve (new brands only) |
 | 2. Brief | `/brief "..."` | Researcher writes the brief and pulls Refero references | Brief to approve |
-| 3. Explore | `/explore <job>` | 5 explorers design in parallel, one direction each | 5 options |
+| 2b. Moodboard | `/moodboard <job>` | 3-4 sketchers make 12-16 quick sketches, each a different way to build the piece | A board to pick or combine 2-4 from |
+| 3. Explore | `/explore <job>` | 5 explorers design in parallel, one direction per moodboard pick | 5 options |
 | 4. Critique | (inside explore) | 4 critics score each option 1-10, explorers fix the top issues, twice | A canvas sorted by score |
 | 5. Pick | `/pick <job> a7 b9 c4 d6 e5 pick b "why"` | You score every option and say why | Updated scoreboard and feedback log |
 | 6. Export | `/export <job> r2/b figma` | Final files | PNG, PDF, Figma page, code or video |
@@ -83,9 +86,10 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 |---|---|
 | `skills/design-studio/` | The process: projects, phases, loop rules, directions, rubric, gates |
 | `skills/brand-extract/` | How to find or extract any brand into the fixed kit shape |
-| `agents/` | researcher, brand-keeper, explorer, critics (brand, layout, copy, craft, motion) |
-| `commands/` | /project /brief /explore /pick /polish /compile /export /motion |
+| `agents/` | researcher, brand-keeper, sketcher, explorer, critics (brand, layout, copy, craft, motion) |
+| `commands/` | /project /brief /moodboard /explore /pick /polish /compile /export /motion |
 | `scripts/render.mjs` | HTML to PNG (Playwright) |
+| `scripts/moodboard.mjs` | Builds a moodboard board from sketches and references; `--inline` for a self-contained file |
 | `scripts/canvas.mjs` | Builds a round's side-by-side board; `--inline` for a self-contained file |
 | `scripts/compile.mjs` | Builds a project's scoreboard.md and feedback.md from every scores.json |
 | `scripts/motion/` | `kit.js` (motion helpers), `capture.mjs` (render + encode loops), `review.mjs` (automated motion QA) |

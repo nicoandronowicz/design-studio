@@ -28,6 +28,7 @@ projects/<project>/
       critique.md     # merged critic issues (human-readable)
       scores.json     # critic + your scores per option (machine-readable)
       canvas.html     # all options side by side, for the human
+    moodboard/mN/     # sketches (<id>/index.html + meta.json), refs/, matrix.md, picks.json, moodboard.html
     decisions.md      # every pick and why. Append-only.
     export/           # final files and Figma links
 ```
@@ -42,7 +43,8 @@ projects/<project>/
 |---|---|---|---|
 | Project | `/project <name>` | brand-keeper (only if the kit is missing) | GATE: approve brand sheet |
 | Brief | `/brief` | researcher | GATE: approve brief.md |
-| Explore | `/explore` | explorer x5 parallel, critics x4 parallel, fix loops | GATE: canvas, pick / blend / another round |
+| Moodboard | `/moodboard` | sketcher x3-4 parallel (+ researcher for refs) | GATE: board of 12-16 sketches, pick or combine 2-4 ways to build the piece |
+| Explore | `/explore` | explorer x5 parallel (directions = moodboard picks), critics x4 parallel, fix loops | GATE: canvas, pick / blend / another round |
 | Pick | `/pick` | none | your 1-10 scores + notes in scores.json, decisions.md |
 | Compile | `/compile` | none | scoreboard.md, feedback.md, taste.md |
 | Polish | `/polish` | critics x4, explorers x3 | 3 variants of one option, each fixing "what stops this from a 9" |

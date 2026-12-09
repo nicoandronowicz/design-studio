@@ -1,0 +1,50 @@
+# Workflow: who does what
+
+Two layers:
+- **Studio (base):** the process, agents, commands, scripts. Same for every brand. Lives in `skills/`, `agents/`, `commands/`, `scripts/`, `templates/`.
+- **Project (per brand):** the brand kit, taste log, scoreboard, jobs and brand motion modules. Lives in `projects/<brand>/`. Aerolab is set up; any other brand is one `/project` away.
+
+## 0. Pick or set up a brand
+
+| Step | Claude | You |
+|---|---|---|
+| `/project` | Lists projects with brand status, job count and which is active. | Nothing. |
+| `/project aerolab` | Switches the active project (`.studio/active`), recompiles its scoreboard, shows the last jobs, the calibration line and the top taste rules. | Nothing. |
+| `/project <client> <figma url / pdf / site>` | Copies `projects/_template/`, runs **brand extraction** (`brand-extract` skill, `brand-keeper` agent): Figma variables and styles first, then PDF guidelines, then the live site, then fills gaps marked as inferred. Writes `brand/tokens.json`, `brand.md`, logos, refs, `source/provenance.md`, and renders a one-page brand sheet. | Give the best source you have (Figma library > PDF > site). **Gate:** approve the brand sheet or correct it. Nothing is marked approved until you say yes. For clients: keep the project in a private repo cloned into `projects/<client>/` (this repo is public). Put licensed font files in `brand/fonts/` (gitignored). |
+
+Switching brands is just `/project <name>`. Every command reads the active project, so the same studio works for Aerolab one day and a client the next.
+
+## 1. Static pieces (posts, slides, sections)
+
+| Step | Claude | You |
+|---|---|---|
+| `/brief "<what>"` | Creates `jobs/<slug>/`, writes `brief.md` with real draft copy, pulls 6-10 references, lists open questions. | **Gate:** answer the open questions, approve or edit the brief. |
+| `/moodboard <slug>` | Builds a matrix of ways to build the piece (structure x scale x motif), has 3-4 sketchers make 12-16 quick on-brand sketches in parallel, adds references, prunes duplicates, publishes the board. | **Gate:** pick or combine 2-4 ("s03 as is", "structure of s05 + motif of s11") with a note on what you like. |
+| `/explore <slug>` | One direction per moodboard pick. 5 explorers in parallel, automated checks, 4 critics (brand, layout, copy, craft) that check the concept first and glyphs at 4-8x, up to 2 fix loops, then a canvas sorted by score. | **Gate:** score every option 1-10 and pick: `/pick <slug> a7 b9 c4 d6 e5 pick b "why"`. |
+| `/polish <slug> r1/b` | Critics list what stops it from a 9; 3 explorers fix it 3 ways (minimal, rebuild, amplify). | Score and pick again. Usually 1-2 rounds. |
+| `/export <slug> r2/b <png/pdf/figma/code/video>` | Final files into `export/` (committed), Figma page if asked. | Review the final file. |
+| `/compile` (runs after every pick) | Rebuilds scoreboard, feedback log and taste rules; shows how far critics are from your scores. | Nothing. Your scores are what calibrates the critics. |
+
+## 2. Motion (loops for social)
+
+| Step | Claude | You |
+|---|---|---|
+| `/motion <slug>` brief | Writes the motion brief: hero, structure, loop start, length and dead air, accent behaviour, **background (none / pattern / simulation)**, plus a timeline table, with defaults from taste. | **Gate:** approve or correct before any code. This is where most past rounds were lost. |
+| Static check | Glyph checklist at 4-8x on the hold frame in Figma (icon box vs cap height, caps past joins, chip sizes). | Nothing unless something needs a design call. |
+| Build | Copies the motion template, exports type layers with the Figma helper, uses a brand background module (Aerolab: `pressure`, `wind`, `dots`), writes the sequence with the motion kit (ease-out only, reveal by soft fronts, layer fades). | Nothing. |
+| QA + critic | Automated QA (~30s: seam, pops, halo), then `critic-motion` (concept first, frames at 4-8x), up to 3 rounds. | Nothing. |
+| Human gate | Sends a 30fps MP4 (or 2 variants when the direction is open). | **Gate:** score 1-10 and notes. Share with others (e.g. head of design) and pass their feedback on. |
+| Export | 60fps MP4 into `export/`, committed. Approved backgrounds become brand modules. | Post it. |
+
+## What you always do
+
+1. Approve or correct at each gate. Nothing moves past a gate without you.
+2. Score with a number and one line of why. The number drives calibration; the line becomes a taste rule.
+3. Pass on other people's feedback in their words (who said it and their role).
+
+## What Claude always does
+
+1. Reads the brand kit, taste log and scoreboard before generating.
+2. Runs automated checks and critics before showing you anything.
+3. Logs every round (`rounds/rN/scores.json`, `decisions.md`) and commits and pushes.
+4. Asks before changing something you didn't ask for (loop start, extra elements, a different concept).
