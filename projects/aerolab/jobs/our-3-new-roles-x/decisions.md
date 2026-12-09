@@ -50,3 +50,7 @@ Round 5 result: wind 7.3 -> 8.8 (+ the critic's two fixes for a 9, applied, not 
 Wind (critic 8.8): "quedó horrible". Deprecated. A pattern must be a fixed matrix; elements only rotate slightly in place following a wind pattern; short lines that never touch; no gradient, no width change.
 Dots: picked, but no knockout behind type/arrows ("looks like a shadow"): one uniform pattern across the frame.
 Critic miss: scored the simulated wind 8.8 while the client rejected the concept. The critic judged execution against my brief, not the brief against the client's intent. Patterns != simulations.
+
+## 2026-12-09, round 6 client feedback
+Both 9. Dots: done as is. Wind pattern: make the rotation a bit more visible, a breeze passing that turns the lines, "not crazy".
+Applied in code, not rendered (client asked not to): swell +-7 -> +-9 deg, plus a breeze band crossing once per loop adding ~20 deg. Render with: node scripts/motion/capture.mjs --dir <job>/motion ladder01_wind 60 export/our-3-new-roles-x_ladder01_wind_loop.mp4

@@ -1,0 +1,10 @@
+{
+  "job": "our-3-new-roles-x", "round": 6, "date": "2026-12-09", "mode": "polish",
+  "note": "Pattern backgrounds after client feedback on r5. Fixed 24px matrix, uniform under type. Not critic-reviewed (critic had mis-scored the concept in r5).",
+  "options": {
+    "wind-pattern": { "direction": "Wind line matrix", "idea": "10px lines on the 24px grid rotating +-7deg in place following a wind pattern",
+      "human": { "score": 9, "note": "Lo haría un poco más visible el movimiento de las líneas simulando viento real que gira las líneas, que no sea una locura sino que se vea una brisa pasar." }, "status": "picked" },
+    "dots-uniform": { "direction": "Dot grid", "idea": "Uniform 24px dot grid, gust nudge <=1.5px",
+      "human": { "score": 9, "note": "Está correcto, no necesita mucho más." }, "status": "picked" }
+  }
+}

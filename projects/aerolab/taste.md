@@ -23,6 +23,7 @@ Brand-level learnings from picks across jobs. Agents read this every round. Rule
 
 ## Background patterns (r5)
 - Fixed grid (same matrix for dots or lines), uniform opacity, uniform under type. Lines short enough never to touch, constant width, no taper, no gradient. Motion = slight rotation in place following a wind pattern, nothing travels.
+- The rotation should read as a breeze passing (a soft band turning lines ~20deg once per loop), visible but calm. Dots: a nudge <=1.5px is enough. [r6, both scored 9]
 
 ## What the 9s share (from r4v5, 9.5)
 - One hero motion (the arrow sequence), everything else ambient and quiet.
