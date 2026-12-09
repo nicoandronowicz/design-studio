@@ -17,5 +17,6 @@ Full source material in `source/`. This is the short version agents must follow.
 **Do:** one idea per piece, generous space, exact geometry.
 **Don't:** gradients, drop shadows, rounded friendly blobs, stock 3D, emoji decoration, filler subtitles, fake code or data used as decoration.
 
-## Font note for HTML renders
-ABC Repro is licensed and not on a CDN. Renders use Inter as fallback unless `fonts/` holds the woff2 files. Tell the human when a render used the fallback.
+## Fonts
+Licensed: ABC Repro Regular (otf, woff2) and Medium (woff2). Everything else Aerolab has from Dinamo is the **Unlicensed Trial** set (Bold, Light, Black, Mono, Variable...): fine for internal tests, never for published pieces. If a design needs Bold or Mono in production, flag that the license doesn't cover it yet.
+Files live in `brand/fonts/` (gitignored: this repo is public) and are installed as system fonts with `scripts/fonts/install.sh`, so HTML renders use the real face. If they're missing, renders fall back to Inter: say so at every gate.
