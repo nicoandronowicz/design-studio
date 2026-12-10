@@ -54,3 +54,6 @@ Critic miss: scored the simulated wind 8.8 while the client rejected the concept
 ## 2026-12-09, round 6 client feedback
 Both 9. Dots: done as is. Wind pattern: make the rotation a bit more visible, a breeze passing that turns the lines, "not crazy".
 Applied in code, not rendered (client asked not to): swell +-7 -> +-9 deg, plus a breeze band crossing once per loop adding ~20 deg. Render with: node scripts/motion/capture.mjs --dir <job>/motion ladder01_wind 60 export/our-3-new-roles-x_ladder01_wind_loop.mp4
+
+## 2026-12-10, HD delivery for X
+Dots loop re-rendered at 1920x1080 60fps for upload (X shows up to 1080p; larger gains nothing). Type layers re-exported from Figma at 2x (3200x1800) so text stays sharp; render at 2x, area-downscaled. export/our-3-new-roles-x_ladder01_dots_loop_1080p.mp4
