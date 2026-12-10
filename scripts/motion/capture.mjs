@@ -1,6 +1,6 @@
 // Render a job's motion loop (render.html, a pure function of t) and encode it.
 // Usage:
-//   node scripts/motion/capture.mjs --dir <job>/motion <layout> <fps> <out.mp4> [--scale 2] [--config '{...}'] [--frames 0,30,60]
+//   node scripts/motion/capture.mjs --dir <job>/motion <layout> <fps> <out.mp4> [--scale 2] [--size 1920x1080] [--config '{...}'] [--frames 0,30,60]
 // - Serves <dir> plus scripts/motion/kit.js at /kit.js.
 // - Loop length T comes from geom.json[layout].T (or --config {"T":..}); default 8s.
 // - --frames: write only those frames as PNGs next to <out> (for review strips) and skip encoding.
@@ -53,7 +53,7 @@ export function encode(framesGlob, fps, out, size = [1600, 900]) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
-  const flagVals = new Set(['--dir', '--scale', '--config', '--frames'].flatMap(f => { const i = args.indexOf(f); return i >= 0 ? [i, i + 1] : []; }));
+  const flagVals = new Set(['--dir', '--scale', '--config', '--frames', '--size'].flatMap(f => { const i = args.indexOf(f); return i >= 0 ? [i, i + 1] : []; }));
   const pos = args.filter((a, i) => !flagVals.has(i));
   const [layout, fpsArg = '30', out = `out-${layout}.mp4`] = pos;
   const dir = opt('dir', '.'), fps = Number(fpsArg), scale = Number(opt('scale', '2'));
@@ -68,6 +68,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   await r.close();
   console.log(`${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-  if (!only) { encode(path.join(tmp, 'f%04d.png'), fps, out); console.log(path.resolve(out)); }
+  const outSize = (opt('size', '1600x900')).split('x').map(Number); // e.g. --size 1920x1080 for X/HD delivery
+  if (!only) { encode(path.join(tmp, 'f%04d.png'), fps, out, outSize); console.log(path.resolve(out)); }
   fs.rmSync(tmp, { recursive: true, force: true });
 }
