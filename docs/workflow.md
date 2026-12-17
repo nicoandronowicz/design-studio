@@ -47,6 +47,17 @@ Switching brands is just `/project <name>`. Every command reads the active proje
 | Human gate | Sends a 30fps MP4 (or 2 variants when the direction is open). | **Gate:** score 1-10 and notes. Share with others (e.g. head of design) and pass their feedback on. |
 | Export | 60fps MP4 into `export/`, committed. Approved backgrounds become brand modules. | Post it. |
 
+## 3. Documents: PDF proposal (classic)
+
+Say it plainly: "armame la propuesta para X en PDF", "la proposal clásica para Y (el draft está en Notion: ...)". Claude picks the **PDF proposal (classic)** delivery: white A4 pages in the studio's brand, the client only as its logo. Spec and template: `templates/deliveries/pdf-proposal-classic/`.
+
+| Step | Claude | You |
+|---|---|---|
+| Setup | Cover shows `Entrega: PDF proposal (classic)`. Defaults: 1 variant, one-shot + 1 polish, no moodboard. | Change the defaults only if you want two versions to compare. |
+| Brief = content | Pulls the content from your source (usually the Notion draft), writes the page-by-page outline with real copy and every number with its source, runs the humanizer, flags numbers that don't add up. | **Gate:** approve the content and numbers. Layout comes after. |
+| Layout | Fills the template (cover with In short, context and stats, numbered scopes, feature cards with icons, rollout, roadmap, team, investment with total, assumptions, terms used, next steps), drops what isn't needed, renders with `scripts/pdf.mjs` and fixes what it flags (placeholders, footer collisions, page numbers, font fallback). Critics review the pages at 2x. | **Gate:** score and notes on the PDF. |
+| Export | One PDF into `export/`, committed. Figma A4 frames only if you ask. | Send it. |
+
 ## What you always do
 
 1. Approve or correct at each gate. Nothing moves past a gate without you.

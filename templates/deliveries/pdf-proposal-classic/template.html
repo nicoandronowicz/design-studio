@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal · PDF classic</title>
+<!--
+  Delivery: PDF proposal (classic). Spec: templates/deliveries/pdf-proposal-classic/README.md
+  One .page per A4 sheet. Sizes are in pt so they match a 595 x 842 Figma frame one to one.
+  Export with: node scripts/pdf.mjs <this file>   (one PDF + page PNGs + shot.png contact sheet)
+  Replace every [bracketed] text. Delete the components a proposal does not need.
+-->
+<style>
+  :root {
+    --page: #FCFCFC;      /* cloud white */
+    --ink: #2A2823;       /* graphite: titles, item titles, icons */
+    --ink-2: #5E5B54;     /* body and descriptions */
+    --muted: #8E8A81;     /* mono labels, meta */
+    --line: #E6E3DC;      /* rules, card strokes */
+    --foam: #F5F2EA;      /* soft boxes, icon boxes */
+    --dawn: #FEECE7;      /* orange tint: chips, total, risk note */
+    --orange: #FF5005;    /* accent only */
+    --blue: #203B83;      /* twilight: second accent, roadmap */
+    --blue-tint: #E9EEFA;
+    --font: 'ABC Repro', Inter, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    --m: 48pt;            /* margin on every side */
+    --col: 244.5pt;       /* half column: (499 - 10) / 2 */
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--font); color: var(--ink); background: #D9D6CF; font-feature-settings: "ss01" 0; }
+  @media screen { body { padding: 24pt 0; } .page { margin: 0 auto 24pt; box-shadow: 0 1pt 6pt rgba(42,40,35,.12); } }
+  @media print { body { background: none; } }
+
+  .page { width: 595pt; height: 842pt; position: relative; overflow: hidden; background: var(--page);
+          padding: 74pt var(--m) 60pt; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .page.cover { padding-top: 44pt; }
+
+  /* ---------- page furniture ---------- */
+  .masthead { display: flex; justify-content: space-between; align-items: center; height: 24pt; margin-bottom: 44pt; }
+  .masthead .brand-logo { height: 24pt; display: block; }
+  .client-logo { height: 13pt; display: flex; align-items: center; }
+  .client-logo img, .client-logo svg { height: 100%; width: auto; display: block; }
+  .client-logo.placeholder { font: 6.5pt/1 var(--mono); letter-spacing: .08em; color: var(--muted);
+                             border: .75pt dashed var(--line); padding: 3pt 6pt; height: auto; }
+  .running-head { position: absolute; top: 34pt; left: var(--m); right: var(--m); display: flex;
+                  justify-content: space-between; align-items: center; }
+  .running-head .client-logo { height: 8pt; }
+  .footer { position: absolute; left: var(--m); right: var(--m); bottom: 30pt; border-top: 1pt solid var(--line);
+            padding-top: 9pt; display: flex; justify-content: space-between; }
+
+  /* ---------- type ---------- */
+  .label, .running-head > span, .footer span { font: 400 6.5pt/1.3 var(--mono); letter-spacing: .08em;
+                                               text-transform: uppercase; color: var(--muted); }
+  .eyebrow { font: 400 7pt/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6pt; }
+  .title { font: 500 38pt/1.05 var(--font); letter-spacing: -.025em; color: var(--ink); }
+  .lead { font: 400 11.5pt/1.45 var(--font); color: var(--ink-2); max-width: 430pt; margin-top: 10pt; }
+  h2 { font: 500 20pt/1.15 var(--font); letter-spacing: -.015em; color: var(--ink); }
+  h3 { font: 500 15pt/1.2 var(--font); letter-spacing: -.01em; color: var(--ink); }
+  p, .body { font: 400 9pt/1.5 var(--font); color: var(--ink-2); }
+  h2 + p, h3 + p { margin-top: 8pt; }
+  section + section { margin-top: 24pt; }
+  .section-label { margin-bottom: 8pt; }
+
+  /* ---------- in short ---------- */
+  .short { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin-top: 8pt; }
+  .short > div { background: var(--foam); border-radius: 6pt; padding: 12pt; min-height: 82pt; }
+  .short .amount { font: 500 18pt/1.2 var(--font); letter-spacing: -.01em; margin: 7pt 0 5pt; }
+  .short .note { font: 400 8pt/1.35 var(--font); color: var(--ink-2); }
+
+  /* ---------- stat row ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12pt; margin-top: 14pt; }
+  .stats > div { border-top: 1pt solid var(--line); padding-top: 8pt; }
+  .stats .n { font: 500 20pt/1.2 var(--font); letter-spacing: -.02em; }
+  .stats .c { font: 400 7.5pt/1.35 var(--font); color: var(--ink-2); margin-top: 2pt; }
+
+  /* ---------- numbered list ---------- */
+  .numbered { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10pt; margin-top: 12pt; }
+  .numbered > div { border-top: 1pt solid var(--line); padding: 8pt 0 12pt; display: grid;
+                    grid-template-columns: 20pt 1fr auto; column-gap: 0; row-gap: 3pt; }
+  .numbered .i, .numbered .when { font: 400 7pt/1.6 var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .numbered .when { text-align: right; font-size: 6.5pt; }
+  .numbered .t { font: 500 9.5pt/1.35 var(--font); }
+  .numbered .d { grid-column: 2 / 4; font: 400 8pt/1.4 var(--font); color: var(--ink-2); }
+
+  /* ---------- feature cards ---------- */
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 14pt; }
+  .feature { border: .75pt solid var(--line); border-radius: 6pt; padding: 14pt; min-height: 104pt; }
+  .feature .head { display: flex; align-items: center; gap: 8pt; margin-bottom: 10pt; }
+  .icon-box { width: 24pt; height: 24pt; border-radius: 5pt; background: var(--foam); display: grid; place-items: center; flex: none; }
+  .icon-box svg { width: 14pt; height: 14pt; fill: var(--ink); }
+  .feature .t { font: 500 10pt/1.3 var(--font); flex: 1; }
+  .feature .d { font: 400 8pt/1.45 var(--font); color: var(--ink-2); }
+  .chip { font: 400 6pt/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--orange);
+          background: var(--dawn); border-radius: 3pt; padding: 3.5pt 6pt; white-space: nowrap; }
+
+  /* ---------- risk note ---------- */
+  .risk { background: linear-gradient(90deg, var(--orange) 0 3pt, var(--dawn) 3pt); border-radius: 6pt; padding: 11pt 16pt;
+          font: 400 8.5pt/1.45 var(--font); color: var(--ink); margin-top: 14pt; }
+
+  /* ---------- rollout timeline ---------- */
+  .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 0 25pt; margin-top: 20pt; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 3pt; border-top: 1pt solid var(--line); }
+  .timeline > div { position: relative; padding-top: 16pt; }
+  .timeline > div::before { content: ""; position: absolute; left: 0; top: 0; width: 7pt; height: 7pt; border-radius: 50%; background: var(--orange); }
+  .timeline .label { margin-bottom: 5pt; }
+  .timeline p { font-size: 8.5pt; line-height: 1.4; }
+
+  /* ---------- roadmap ---------- */
+  .roadmap { display: grid; grid-template-columns: 88pt repeat(4, 1fr); gap: 0 8pt; margin-top: 16pt; }
+  .roadmap .q { font: 400 7pt/1 var(--mono); color: var(--muted); padding: 0 0 7pt 4pt; border-left: 1pt solid var(--line); }
+  .roadmap .lane { padding: 12pt 0; border-top: 1pt solid var(--line); }
+  .roadmap .lane b { display: block; font: 500 9pt/1.3 var(--font); }
+  .roadmap .lane span { font: 400 7pt/1.4 var(--mono); color: var(--muted); }
+  .roadmap .cell { background: linear-gradient(90deg, var(--blue) 0 2pt, var(--blue-tint) 2pt); border-radius: 4pt; padding: 8pt 9pt;
+                   font: 400 7.5pt/1.4 var(--font); color: var(--ink); margin: 8pt 0; min-height: 70pt; }
+  .roadmap .cell.empty { background: none; }
+  .roadmap .note { grid-column: 2 / 6; font: 400 7pt/1.4 var(--font); color: var(--ink-2); margin-top: 4pt; }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; margin-top: 12pt; }
+  th { font: 400 6.5pt/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+       text-align: left; padding: 0 8pt 6pt 0; }
+  td { border-top: 1pt solid var(--line); padding: 8pt 8pt 8pt 0; vertical-align: top; font: 400 8pt/1.4 var(--font); color: var(--ink-2); }
+  td.k { font: 500 8.5pt/1.4 var(--font); color: var(--ink); }
+  .num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+  td.num.strong { font: 500 10pt/1.3 var(--font); color: var(--ink); }
+  .lane-chip { display: inline-block; font: 400 6.5pt/1 var(--font); color: var(--orange); background: var(--dawn);
+               border-radius: 3pt; padding: 2.5pt 5pt; }
+  .total { display: flex; justify-content: space-between; align-items: center; background: var(--dawn); border-radius: 5pt;
+           padding: 9pt 12pt; margin-top: 4pt; color: var(--orange); font: 500 10pt/1 var(--font); }
+  .total b { font: 500 13pt/1 var(--font); }
+  .fineprint { font: 400 8pt/1.45 var(--font); color: var(--ink-2); margin-top: 10pt; }
+  .alt { background: var(--foam); border-radius: 5pt; padding: 9pt 12pt; margin-top: 10pt; }
+  .alt p { font-size: 7.5pt; margin-top: 3pt; }
+
+  /* ---------- assumptions (kite bullets) ---------- */
+  .kites { list-style: none; margin-top: 12pt; }
+  .kites li { position: relative; padding-left: 14pt; font: 400 8.5pt/1.45 var(--font); color: var(--ink-2); }
+  .kites li + li { margin-top: 7pt; }
+  .kites li::before { content: ""; position: absolute; left: 1pt; top: 4.5pt; width: 4pt; height: 4pt; background: var(--orange);
+                      border-radius: 1pt; transform: rotate(45deg); }
+
+  /* ---------- glossary ---------- */
+  .glossary { display: grid; grid-template-columns: 140pt 1fr; column-gap: 10pt; margin-top: 12pt; }
+  .glossary dt, .glossary dd { border-top: 1pt solid var(--line); padding: 7pt 0; font: 400 8.5pt/1.4 var(--font); }
+  .glossary dt { color: var(--ink); font-weight: 500; }
+  .glossary dd { color: var(--ink-2); }
+
+  /* ---------- next steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14pt; margin-top: 18pt; }
+  .steps > div { position: relative; border-top: 1pt solid var(--line); padding-top: 13pt; }
+  .steps > div::before { content: ""; position: absolute; left: 0; top: -4pt; width: 7pt; height: 7pt; border-radius: 50%; background: var(--orange); }
+  .steps .label { margin-bottom: 5pt; }
+  .steps p { font: 500 8.5pt/1.4 var(--font); color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 · cover + summary ================= -->
+<div class="page cover">
+  <div class="masthead">
+    <svg class="brand-logo" width="101" height="24" aria-label="Aerolab" viewBox="0 0 630 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M74.1059 109.711C67.1152 113.625 59.0082 114.66 51.8116 113.131C34.6233 109.477 24.5844 95.4363 22.0485 75.3006C21.0553 67.3755 19.9995 58.2568 16.563 50.604C13.8258 44.4706 9.38338 39.3749 1.6745 37.3918C1.07392 37.2397 0.711118 36.6543 0.83684 36.0628C1.35017 33.6478 2.58801 27.8242 3.10929 25.3718C3.17239 25.0749 3.34956 24.8145 3.6034 24.651C3.88053 24.4924 4.18386 24.4396 4.48515 24.511C16.965 27.5253 24.1937 35.4319 28.589 45.2165C32.531 54.0421 33.9794 64.5221 35.1274 73.6653C36.8502 87.434 42.789 97.7445 54.5506 100.245C59.1621 101.225 64.4233 100.408 68.7564 97.5439C69.2066 97.2584 69.3713 96.7119 69.2065 96.2272C66.6982 89.3606 49.2277 41.2271 46.6952 34.2454C46.5081 33.7511 46.6981 33.2002 47.125 32.9097C52.9698 29.1185 90.9868 4.4103 97.5083 0.183826C98.0189 -0.15723 98.7175 -0.00875336 99.0686 0.515471C103.284 7.02179 128.012 45.0644 131.808 50.9098C132.103 51.3537 132.03 51.9294 131.681 52.3121C126.036 58.1421 84.1083 101.477 84.1083 101.477C84.1038 101.498 84.0748 101.518 84.0466 101.537C82.358 103.296 78.3074 107.352 74.1059 109.711Z" fill="#FF5005"/>
+<path d="M208.935 147.28V134.81C208.935 134.435 208.747 134.247 208.372 134.247H204.341C201.153 134.247 199.465 132.466 199.465 129.372V98.1484C199.465 79.677 183.338 71.5196 166.46 71.5196C147.426 71.5196 131.299 77.1454 130.08 95.8981C130.08 96.2732 130.267 96.4607 130.643 96.4607H145.363C145.645 96.4607 145.926 96.2732 146.02 95.8981C146.864 89.0534 154.271 84.834 165.054 84.834C176.774 84.834 183.619 88.6783 183.619 94.9605V97.117C183.619 101.149 180.618 104.712 173.024 104.712H165.523C140.769 104.712 127.642 112.307 127.642 127.121C127.642 141.561 138.894 149.156 159.428 149.156C174.243 149.156 182.681 143.249 187.463 138.748C187.744 138.467 188.026 138.56 188.12 138.936C190.089 144.561 195.527 147.843 204.434 147.843H208.372C208.747 147.843 208.935 147.562 208.935 147.28ZM183.619 117.276V119.151C183.619 128.715 174.243 135.748 162.71 135.748C148.833 135.748 143.582 132.747 143.582 126.184C143.582 120.37 150.52 116.714 165.523 116.714H183.056C183.431 116.714 183.619 116.901 183.619 117.276ZM210.81 110.338C210.81 133.497 226.938 149.156 249.722 149.156C268.381 149.156 282.539 140.717 286.384 126.277C286.477 125.902 286.29 125.621 285.915 125.621H270.35C270.069 125.621 269.788 125.715 269.694 125.996C266.6 131.997 261.161 135.841 249.722 135.841C235.845 135.841 228.063 127.215 227.688 117.276C227.688 116.901 227.875 116.714 228.25 116.714H287.978C288.259 116.714 288.54 116.526 288.54 116.151C290.228 90.7411 274.382 71.5196 249.722 71.5196C227.031 71.5196 210.81 86.8968 210.81 110.338ZM227.688 104.149C227.5 97.117 234.157 84.834 249.722 84.834C265.287 84.834 271.569 95.3355 271.475 104.149C271.475 104.524 271.194 104.712 270.913 104.712H228.25C227.969 104.712 227.688 104.524 227.688 104.149ZM331.671 86.8968H341.048C341.423 86.8968 341.61 86.7093 341.61 86.3342V73.3949C341.61 73.0198 341.329 72.8323 341.048 72.8323H334.203C326.514 72.8323 318.638 75.5514 313.2 81.8336C312.919 82.2086 312.544 82.1149 312.45 81.6461L310.481 73.3011C310.387 73.0198 310.2 72.8323 309.918 72.8323H297.635C297.26 72.8323 297.073 73.1136 297.073 73.3949V147.28C297.073 147.656 297.354 147.843 297.635 147.843H311.512C311.887 147.843 312.075 147.562 312.075 147.28V110.244C312.075 94.2104 320.232 86.8968 331.671 86.8968ZM420.278 110.338C420.278 86.6155 403.4 71.5196 380.428 71.5196C357.456 71.5196 340.673 86.6155 340.673 110.338C340.673 133.966 357.55 149.156 380.428 149.156C403.307 149.156 420.278 133.966 420.278 110.338ZM404.151 110.338C404.151 125.152 393.555 135.841 380.428 135.841C367.395 135.841 356.8 125.059 356.8 110.338C356.8 95.6168 367.395 84.834 380.428 84.834C393.555 84.834 404.151 95.523 404.151 110.338ZM456.189 147.28V134.341C456.189 133.966 456.002 133.779 455.627 133.779H451.595C447.188 133.779 444 131.81 444 126.465C444 116.995 446.438 107.337 448.313 96.8357C450.563 84.7402 452.814 71.0508 453.095 64.6749C453.751 50.6103 445.594 44.7032 435.561 44.7032H429.279C428.904 44.7032 428.717 44.8908 428.717 45.2658V57.7364C428.717 58.1114 428.998 58.2989 429.279 58.2989H432.561C435.843 58.2989 437.905 60.0805 438.093 64.4873C438.28 70.3944 436.311 79.8645 433.499 94.5854C431.342 106.118 429.092 118.214 429.092 129.278C429.092 141.186 437.249 147.843 449.626 147.843H455.627C456.002 147.843 456.189 147.562 456.189 147.28ZM539.057 147.28V73.3949C539.057 73.0198 538.87 72.8323 538.495 72.8323H526.118C525.837 72.8323 525.649 73.0198 525.555 73.3011L523.868 80.6147C523.774 80.9897 523.399 81.0835 523.118 80.8022C516.367 74.145 507.365 71.5196 498.364 71.5196C475.955 71.5196 460.202 87.2719 460.202 110.431C460.202 133.497 476.048 149.156 498.364 149.156C507.178 149.156 517.961 145.968 523.118 139.873C523.493 139.498 523.774 139.592 523.868 140.061L525.555 147.374C525.649 147.656 525.837 147.843 526.118 147.843H538.495C538.87 147.843 539.057 147.562 539.057 147.28ZM476.33 110.431C476.33 95.3355 486.831 84.834 499.958 84.834C513.554 84.834 523.118 95.8043 523.118 110.431C523.118 124.965 513.554 135.841 499.958 135.841C486.925 135.841 476.33 125.34 476.33 110.431ZM550.309 45.2658V147.28C550.309 147.656 550.497 147.843 550.872 147.843H563.248C563.53 147.843 563.717 147.656 563.811 147.374L565.405 140.53C565.499 140.154 565.874 139.967 566.155 140.248C573.375 146.53 583.033 149.156 591.002 149.156C613.318 149.156 629.164 133.497 629.164 110.431C629.164 87.2719 612.474 71.5196 590.065 71.5196C580.688 71.5196 573.656 73.9574 565.968 80.5209C565.592 80.8959 565.311 80.7084 565.311 80.2396V45.2658C565.311 44.8908 565.03 44.7032 564.749 44.7032H550.872C550.497 44.7032 550.309 44.9845 550.309 45.2658ZM613.037 110.431C613.037 125.152 602.442 135.841 589.408 135.841C575.813 135.841 566.249 124.777 566.249 110.431C566.249 96.0856 575.813 84.9278 589.408 84.9278C602.535 84.9278 613.037 95.6168 613.037 110.431Z" fill="#2A2823"/>
+</svg>
+    <div class="client-logo placeholder">[CLIENT LOGO · BLACK]</div>
+  </div>
+
+  <div class="eyebrow">Proposal for [Client] · [Month Year]</div>
+  <h1 class="title">[Project name 2027]</h1>
+  <p class="lead">[One paragraph: what this proposal covers, for how long, and what the client gets at the end. Two or three lines.]</p>
+
+  <section style="margin-top:22pt">
+    <div class="label">In short</div>
+    <div class="short">
+      <div><div class="label">[Scope one]</div><div class="amount">USD [000,000]</div><div class="note">[Team, duration]</div></div>
+      <div><div class="label">[Scope two]</div><div class="amount">USD [00,000]</div><div class="note">[Duration, what is included]</div></div>
+      <div><div class="label">Total [year]</div><div class="amount">USD [000,000]</div><div class="note">Kickoff [date]</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>[Where the client is]</h3>
+    <p>[Context in plain words: what exists today, what works, what is missing. Name real tools and real numbers with their source. This is the paragraph the client forwards internally, so it has to stand on its own.]</p>
+    <div class="stats">
+      <div><div class="n">[400]</div><div class="c">[what the number counts]</div></div>
+      <div><div class="n">[140]</div><div class="c">[what the number counts, and when]</div></div>
+      <div><div class="n">[3]</div><div class="c">[what the number counts]</div></div>
+      <div><div class="n">[2]</div><div class="c">[what the number counts]</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>1. [First scope]</h3>
+    <p>[Team, model and duration in one or two sentences. Who does what.]</p>
+    <div class="numbered">
+      <div><span class="i">01</span><span class="t">[Item]</span><span class="when">[2027]</span><span class="d">[One line on what it covers]</span></div>
+      <div><span class="i">02</span><span class="t">[Item]</span><span class="when">[Q1]</span><span class="d">[One line on what it covers]</span></div>
+      <div><span class="i">03</span><span class="t">[Item]</span><span class="when">[Q1–Q2]</span><span class="d">[One line on what it covers]</span></div>
+      <div><span class="i">04</span><span class="t">[Item]</span><span class="when">[Q2]</span><span class="d">[One line on what it covers]</span></div>
+    </div>
+  </section>
+
+  <div class="footer"><span>Aerolab × [Client] · Confidential</span><span>01 / 04</span></div>
+</div>
+
+<!-- ================= PAGE 2 · second scope, rollout, measures ================= -->
+<div class="page">
+  <div class="running-head"><span>[Project] · Proposal</span><div class="client-logo placeholder">[CLIENT]</div></div>
+
+  <section>
+    <h2>2. [Second scope]</h2>
+    <p>[What it is, why it matters now, when it starts and how it relates to the first scope.]</p>
+    <div class="features">
+      <div class="feature"><div class="head"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z"/></svg></div><span class="t">[Capability]</span></div><p class="d">[Two or three lines on what it is and what changes for the client.]</p></div>
+      <div class="feature"><div class="head"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg></div><span class="t">[Capability]</span></div><p class="d">[Two or three lines on what it is and what changes for the client.]</p></div>
+      <div class="feature"><div class="head"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></div><span class="t">[Capability]</span></div><p class="d">[Two or three lines on what it is and what changes for the client.]</p></div>
+      <div class="feature"><div class="head"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg></div><span class="t">[Capability]</span></div><p class="d">[Two or three lines on what it is and what changes for the client.]</p></div>
+      <div class="feature"><div class="head"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg></div><span class="t">[Capability]</span><span class="chip">Included</span></div><p class="d">[Two or three lines. The chip marks something included in the price.]</p></div>
+      <div class="feature"><div class="head"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg></div><span class="t">[Capability]</span></div><p class="d">[Two or three lines on what it is and what changes for the client.]</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>How it rolls out</h3>
+    <div class="timeline">
+      <div><div class="label">Q1 · [Pilot with about 2 teams]</div><p>[What happens and what we learn.]</p></div>
+      <div><div class="label">Q2 · [Every office]</div><p>[What happens and who keeps it running.]</p></div>
+    </div>
+    <div class="risk">[The one risk that matters, said plainly: what has to happen for this to pay off, and what happens if it doesn't.]</div>
+  </section>
+
+  <section>
+    <h3>What we measure</h3>
+    <div class="numbered">
+      <div><span class="i">01</span><span class="t" style="grid-column:2/4">[Signal we will track]</span></div>
+      <div><span class="i">02</span><span class="t" style="grid-column:2/4">[Signal we will track]</span></div>
+      <div><span class="i">03</span><span class="t" style="grid-column:2/4">[Signal we will track]</span></div>
+      <div><span class="i">04</span><span class="t" style="grid-column:2/4">[Signal we will track]</span></div>
+    </div>
+  </section>
+
+  <div class="footer"><span>Aerolab × [Client] · Confidential</span><span>02 / 04</span></div>
+</div>
+
+<!-- ================= PAGE 3 · roadmap + team ================= -->
+<div class="page">
+  <div class="running-head"><span>[Project] · Proposal</span><div class="client-logo placeholder">[CLIENT]</div></div>
+
+  <section>
+    <h2>[Year] roadmap</h2>
+    <p>[One line that reads the roadmap for the client.]</p>
+    <div class="roadmap">
+      <div></div><div class="q">Q1</div><div class="q">Q2</div><div class="q">Q3</div><div class="q">Q4</div>
+      <div class="lane"><b>[Lane one]</b><span>[12 months]</span></div>
+      <div class="cell">[What ships]</div><div class="cell">[What ships]</div><div class="cell">[What ships]</div><div class="cell">[What ships]</div>
+      <div class="lane"><b>[Lane two]</b><span>[Starts in Q1]</span></div>
+      <div class="cell">[What ships]</div><div class="cell">[What ships]</div><div class="cell">[What ships]</div><div class="cell">[Next year plan]</div>
+      <div></div><div class="note">[Optional one-line note under the grid.]</div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Team</h3>
+    <table>
+      <tr><th style="width:118pt">Role</th><th style="width:78pt">Lane</th><th style="width:86pt">Time</th><th>What they do</th></tr>
+      <tr><td class="k">[3 product engineers]</td><td><span class="lane-chip">[Lane one]</span></td><td>[Full-time, 12 months]</td><td>[What they own]</td></tr>
+      <tr><td class="k">[Technical lead]</td><td><span class="lane-chip">[Lane one]</span></td><td>[Part-time]</td><td>[What they own]</td></tr>
+      <tr><td class="k">[Project manager]</td><td><span class="lane-chip">[Lane one]</span></td><td>[Part-time]</td><td>[What they own]</td></tr>
+      <tr><td class="k">[Design lead]</td><td><span class="lane-chip">[Lane two]</span></td><td>[Part-time]</td><td>[What they own]</td></tr>
+      <tr><td class="k">[Design engineer]</td><td><span class="lane-chip">[Lane two]</span></td><td>[Full-time]</td><td>[What they own]</td></tr>
+    </table>
+  </section>
+
+  <div class="footer"><span>Aerolab × [Client] · Confidential</span><span>03 / 04</span></div>
+</div>
+
+<!-- ================= PAGE 4 · investment, assumptions, terms, next steps ================= -->
+<div class="page">
+  <div class="running-head"><span>[Project] · Proposal</span><div class="client-logo placeholder">[CLIENT]</div></div>
+
+  <section>
+    <h3>Investment</h3>
+    <table>
+      <tr><th></th><th style="width:86pt">Duration</th><th style="width:96pt">Monthly</th><th class="num" style="width:80pt">[Year]</th></tr>
+      <tr><td class="k">[Scope one, team]</td><td>[12 months]</td><td>USD [00,000]</td><td class="num strong">USD [000,000]</td></tr>
+      <tr><td class="k">[Scope two]</td><td>[3 months]</td><td>USD [00,000]</td><td class="num strong">USD [00,000]</td></tr>
+    </table>
+    <div class="total"><span>Total [year]</span><b>USD [000,000]</b></div>
+    <p class="fineprint">[Rate, discount and what is included in it, in one or two sentences.]</p>
+    <div class="alt"><div class="label">Alternative</div><p>[Optional cheaper or smaller option, with its price. Remove if not sharing.]</p></div>
+  </section>
+
+  <section>
+    <h3>Assumptions</h3>
+    <ul class="kites">
+      <li>[Commitment and invoicing.]</li>
+      <li>[Ownership: everything we build belongs to the client.]</li>
+      <li>[Data and permissions.]</li>
+      <li>[Calendar: Aerolab's year-end break and how the roadmap accounts for it.]</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Terms used</h3>
+    <dl class="glossary">
+      <dt>[Term]</dt><dd>[Plain definition in one line.]</dd>
+      <dt>[Term]</dt><dd>[Plain definition in one line.]</dd>
+      <dt>[Term]</dt><dd>[Plain definition in one line.]</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h3>Next steps</h3>
+    <div class="steps">
+      <div><div class="label">[Date]</div><p>[Walk-through with the client]</p></div>
+      <div><div class="label">[Date]</div><p>[Decision]</p></div>
+      <div><div class="label">[Date]</div><p>Kickoff</p></div>
+    </div>
+  </section>
+
+  <div class="footer"><span>Aerolab × [Client] · Confidential</span><span>04 / 04</span></div>
+</div>
+
+</body>
+</html>

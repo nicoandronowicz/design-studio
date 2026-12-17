@@ -46,6 +46,7 @@ flowchart LR
 | 5. Pick | `/pick <job> a7 b9 c4 d6 e5 pick b "why"` | You score every option and say why | Updated scoreboard and feedback log |
 | 6. Export | `/export <job> r2/b figma` | Final files | PNG, PDF, Figma page, code or video |
 | + Motion | `/motion <job>` | Motion brief gate, loop built from the motion template, automated QA, critic loop to 9 | A seamless looping MP4 |
+| + Documents | (delivery: PDF proposal classic) | Content gate first, then the A4 template filled and checked by `scripts/pdf.mjs` | One PDF in the studio's brand, client logo only |
 
 Between 5 and 6, `/polish <job> r1/b` takes one option and makes 3 variants that each fix "what stops this from a 9". Repeat until it scores 9+.
 
@@ -89,6 +90,8 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 | `agents/` | researcher, brand-keeper, sketcher, explorer, critics (brand, layout, copy, craft, motion) |
 | `commands/` | /project /brief /moodboard /explore /pick /polish /compile /export /motion |
 | `scripts/render.mjs` | HTML to PNG (Playwright) |
+| `scripts/pdf.mjs` | Multi-page HTML to one PDF, page PNGs and a contact sheet, with layout checks (footer collisions, placeholders, page numbers, font fallback) |
+| `templates/deliveries/` | Delivery presets: spec, checklist and starting template per kind of piece (`pdf-proposal-classic`) |
 | `scripts/moodboard.mjs` | Builds a moodboard board from sketches and references; `--inline` for a self-contained file |
 | `scripts/canvas.mjs` | Builds a round's side-by-side board; `--inline` for a self-contained file |
 | `scripts/compile.mjs` | Builds a project's scoreboard.md and feedback.md from every scores.json |

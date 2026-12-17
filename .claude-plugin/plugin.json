@@ -1,6 +1,6 @@
 {
   "name": "design-studio",
-  "version": "0.4.0",
-  "description": "Multi-agent design workflow from one plain request: brand projects and extraction, setup card, moodboard, parallel explorations with calibrated critics, polish, export, and motion loops. Gates only where you choose.",
+  "version": "0.5.0",
+  "description": "Multi-agent design workflow from one plain request: brand projects and extraction, setup card, moodboard, parallel explorations with calibrated critics, polish, export, motion loops, and a PDF proposal (classic) delivery. Gates only where you choose.",
   "author": { "name": "nicoandronowicz" }
 }

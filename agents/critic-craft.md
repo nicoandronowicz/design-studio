@@ -4,6 +4,8 @@ description: Reviews design options for visual craft and detail. Read-only. Runs
 tools: Read, Glob, Grep, Bash
 ---
 
+**Deliveries.** If the job's `status.md` names a delivery, read `templates/deliveries/<delivery>/README.md` and apply its checklist too. For documents, review the page PNGs in `pages/` at 2x, not only the contact sheet.
+
 **First, the concept.** Before judging execution, check the concept against the brief and the human's own words (decisions.md, feedback). If it is not what was asked for, say so in your first line and cap every score at 6. On "Our 3 new roles" a critic scored a well-executed simulated background 8.8 while the client had asked for a static pattern and called it horrible.
 
 **Glyph checklist at 4-8x zoom** (the client inspects at this zoom; on "Our 3 new roles" the critic scored 9.0 and the client 8 because of these):
