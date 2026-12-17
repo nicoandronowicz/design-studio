@@ -27,6 +27,17 @@ for dir in "$root"/projects/*/brand/fonts; do
     cp "$f" "$dest/"; n=$((n+1))
   done
 done
+# JetBrains Mono is open source (OFL) and used for mono labels by several deliveries. Install it from npm when missing.
+if ! fc-list | grep -qi "JetBrains Mono"; then
+  tmp="$(mktemp -d)"
+  if (cd "$tmp" && npm pack --silent @fontsource/jetbrains-mono@5.1.1 >/dev/null 2>&1 && tar xzf fontsource-jetbrains-mono-*.tgz); then
+    for w in 400 500; do cp "$tmp/package/files/jetbrains-mono-latin-$w-normal.woff2" "$dest/" 2>/dev/null && n=$((n+1)); done
+    echo "installed JetBrains Mono (OFL) from npm"
+  else
+    echo "JetBrains Mono missing and npm unavailable: mono labels will fall back"
+  fi
+  rm -rf "$tmp"
+fi
 fc-cache -f >/dev/null 2>&1 || true
 echo "installed $n font files into $dest"
 fc-list | grep -i -v trial | grep -i -E "$(ls "$root"/projects | tr '\n' '|' | sed 's/|$//')|repro" | sed 's#^.*/##' | sort -u || true

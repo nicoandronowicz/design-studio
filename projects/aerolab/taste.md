@@ -30,5 +30,13 @@ Brand-level learnings from picks across jobs. Agents read this every round. Rule
 - Every element is always its final, exact geometry; motion reveals it, never rebuilds it piece by piece.
 - No frame, inspected at 4-8x, shows a stub, nub, overlap, halo or off-palette blend.
 
+## Documents (PDF proposal classic)
+From the Endeavor One 2027 proposal (Nov 2026), Nico's feedback. Spec: `templates/deliveries/pdf-proposal-classic/`.
+- White pages in the Aerolab brand; the client appears only as its logo, never its colors. [endeavor-proposal, 2026-11] (weak)
+- Mostly text, easy to read and forward inside the client's company, with a small roadmap and a few visual elements. [endeavor-proposal] (weak)
+- Icons in soft foam boxes, small orange accents, dawn-tinted notes and a total bar carry the visual weight. [endeavor-proposal] (weak)
+- One PDF file at the end, never one file per page. [endeavor-proposal] (weak)
+- Liked the result as a whole: "whatever skill or combination of things you used, keep them". [endeavor-proposal]
+
 ## Critic blind spots
 - Critic scored r2 v7 at 9.0, client 8: critic judged motion and missed glyph geometry. Fixed by having the critic inspect at 4-8x with a glyph checklist; after that, critic 9.0 vs client 9.5 (critic slightly harsh).

@@ -22,7 +22,7 @@ Nothing below has run on a real job yet. These items make the first runs worth s
 | 7 | **Copy round before visuals** | On social, the headline is often what separates a 7 from a 9. A copy agent writes 8-10 headline options, you pick 2-3, and explorers design with those. | S |
 | 8 | **Imagery and illustration** | HTML-only work tops out around 7-8 for anything that needs images. Add a per-project asset library (photos, 3D, illustrations) and generation through Figma's image and vector tools. | L |
 | 9 | ~~Motion pass~~ **Done** (`/motion`, motion skill, kit, QA). Next: GIF export, and motion for multi-frame formats. | M |
-| 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. | L |
+| 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. Documents started: `doc-a4` + `scripts/pdf.mjs` + the PDF proposal (classic) delivery. | L |
 | 11 | **`/blend`** | Blends are common ("b's layout with d's type"). An explicit command that takes parts from named options beats a free-text note. | S |
 | 12 | **Image anchors for critics** | Critics read your notes but don't look at your 9s and 4s. Feed them the screenshots of your top and bottom options as visual anchors before scoring. | S |
 | 13 | **Critic tuning check** | Every 5 jobs, check the calibration miss. If it's over 1.5 points, rewrite the critic prompt that drifts most, using the biggest disagreements as examples. | M |

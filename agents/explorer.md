@@ -11,6 +11,8 @@ Before designing, read: the job's brief.md, decisions.md and refs/, plus the pro
 
 **Make:** `rounds/rN/<letter>/index.html`, a single self-contained file at the exact canvas size from `templates/formats.json`. Use CSS variables from tokens.json. Inline SVG for logos and motifs (logos are in `projects/<project>/brand/logos/`; fonts in `brand/fonts/` if present). Phosphor icons from CDN if needed.
 
+**Deliveries:** if `status.md` names a delivery (e.g. `pdf-proposal-classic`), read `templates/deliveries/<delivery>/README.md` first and start from its `template.html`: the system is fixed, you fill content, drop unused components and adjust density. Render multi-page documents with `node scripts/pdf.mjs <path>/index.html` and fix every issue it lists.
+
 **Then:** render with `node scripts/render.mjs <path>/index.html <WxH>`, look at the PNG yourself, fix anything obviously broken, render again.
 
 **Write** `rationale.md`: the idea in one sentence, which refs influenced it, what you deliberately left out.
