@@ -4,13 +4,13 @@ Ordered by impact. Size: S (hours), M (a day), L (several days).
 
 ## Now: make the loop real and trustworthy
 
-Nothing below has run on a real job yet. These items make the first runs worth scoring.
+The pilot ran (Our 3 new roles). What's left here makes every run cheaper to trust.
 
 | # | Item | Why | Size |
 |---|---|---|---|
-| 1 | **Pilot run on a real Aerolab post** | The agent chain is untested end to end. Every other priority depends on what breaks here. | M |
-| 2 | **Brand fonts on the render machine** | Renders fall back to Inter, so every option is a little off-brand and critics score on a fake typeface. Load licensed fonts from a private path outside the repo (e.g. `~/.design-studio/fonts/<project>/`). | S |
-| 3 | **Score on the canvas** | Typing `a7 b9 c4` is friction, and friction means skipped scores, which means no calibration. Publish the canvas as an Artifact where you click a score and type a note per option, and the scores write back to `scores.json`. | M |
+| 1 | ~~Pilot run on a real Aerolab post~~ **Done** (Our 3 new roles, 6 rounds, delivered). | The agent chain is untested end to end. Every other priority depends on what breaks here. | M |
+| 2 | ~~Brand fonts on the render machine~~ **Done** (`scripts/fonts/install.sh` from `Aerolab/brand-assets-private`). | Renders fall back to Inter, so every option is a little off-brand and critics score on a fake typeface. Load licensed fonts from a private path outside the repo (e.g. `~/.design-studio/fonts/<project>/`). | S |
+| 3 | ~~Score on the canvas~~ **Done**: brand board artifact (`scripts/board.mjs`, `templates/board/`), with rounds, finalists, archive and brand kit feedback; `sync` writes back to scores.json. | Typing `a7 b9 c4` is friction, and friction means skipped scores, which means no calibration. Publish the canvas as an Artifact where you click a score and type a note per option, and the scores write back to `scores.json`. | M |
 | 4 | **Automatic checks before critics** | Text overflow, elements off canvas, colors outside tokens.json, contrast, font fallback. Cheap, deterministic, and it stops critics spending their 3 issues on bugs instead of design. | M |
 | 5 | **`scores.json` written by a script** | Today the orchestrator hand-writes JSON from critic output. Make `scripts/merge-scores.mjs` parse each critic's `a: 7` lines. One malformed file silently drops a round from the scoreboard. | S |
 | 6 | **Duplicate detection** | Five parallel explorers drift toward the same layout. Compare screenshots (perceptual hash) and re-run any option too similar to another before critique. | S |
@@ -36,8 +36,8 @@ Nothing below has run on a real job yet. These items make the first runs worth s
 | 16 | **Editable Figma export** | Current export is a code import or a flat PNG. Rebuild picked options as editable frames with auto-layout and variables. | L |
 | 17 | **Landing and app flows** | Multi-screen work, interaction states, responsive breakpoints. Needs flow-level critique, not just per-frame. | L |
 | 18 | **Client project setup** | One command that creates a private repo, clones it into `projects/<client>/` and runs brand extraction. | S |
-| 19 | **Studio-wide craft rules** | Some learnings are about craft, not brand ("never center a 3-line headline"). A studio-level taste file that every project reads, separate from each brand's taste.md. | S |
-| 20 | **Several people scoring** | Your designers score too, with calibration per person. Useful once the team uses it. | M |
+| 19 | ~~Studio-wide craft rules~~ **Started**: `studio/taste.md` (candidates from Aerolab) and `studio/inbox.md`, fed by board notes scoped to the studio. | Some learnings are about craft, not brand ("never center a 3-line headline"). A studio-level taste file that every project reads, separate from each brand's taste.md. | S |
+| 20 | **Several people scoring**: the board records name and role per score (done). Missing: per-person calibration in compile (see #30). | Your designers score too, with calibration per person. Useful once the team uses it. | M |
 | 21 | **Cost and time per round** | Track tokens and minutes per round to tune how many options and loops are worth it. | S |
 | 22 | **Tests for the scripts** | render, canvas and compile with fixture data, run in CI. | S |
 
@@ -55,8 +55,16 @@ Nothing below has run on a real job yet. These items make the first runs worth s
 | # | Item | Why | Size |
 |---|---|---|---|
 | 27 | **Start from Figma** (`/brief --from-figma <url>`) | This job started from existing Figma explorations; the flow assumes HTML explorations. Import frames as round 0 with scores. | M |
-| 28 | **Feedback with author and role** | Dami's (head of design) feedback redirected the job; scores and taste should record who said what and weight by role. | S |
+| 28 | ~~Feedback with author and role~~ **Done** in the board. | Dami's (head of design) feedback redirected the job; scores and taste should record who said what and weight by role. | S |
 | 29 | **Two variants by default for open direction questions** | Lines vs dots side by side settled the background in one round. | S |
+
+## Board follow-ups (2026-12-18)
+
+| # | Item | Why | Size |
+|---|---|---|---|
+| 30 | **Compile reads `reviews`** | scoreboard.md only uses the owner's score. Add team average and calibration per person and per role. | S |
+| 31 | **Round upload in one command** | Uploading media, updating board.json and seeding is four steps Claude runs by hand. One `board.mjs publish-round` that prints the exact ArtifactData batch. | S |
+| 32 | **Board thumbnail** | Pages with a database get no gallery picture; a cover from the latest finalist. | S |
 
 ## Open decisions
 

@@ -1,0 +1,348 @@
+<title>Aerolab board</title>
+<meta name="claude:search" content="A design studio board for one brand. People score each design piece from 1 to 10, write what works and what doesn't, and tag it; the board also shows finalists, an archive of everything made or deprecated, and the brand kit rules with a place to leave feedback on each. Dark graphite page with an orange accent, like a review tool or an eval sheet for design work.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F9F7F1,#2A2823);--panel:light-dark(#FCFCFC,#34322C);--line:light-dark(#E6E3DC,#46433B);
+--ink:light-dark(#2A2823,#FCFCFC);--ink2:light-dark(#5E5B54,#BDB8AC);--muted:light-dark(#8E8A81,#8E8A81);
+--accent:#FF5005;--accentInk:#FCFCFC;--blue:light-dark(#203B83,#B3CDFE);--good:light-dark(#0B7A47,#7FDDB0);--bad:light-dark(#B03A12,#FFA27A);
+--sans:"ABC Repro",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;margin:0}
+.band{padding-block:20px 56px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font-size:22px;line-height:1.1;font-weight:600;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent);font-weight:600}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none}
+nav a{color:var(--ink2);text-decoration:none;padding:10px 14px;font-weight:500;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+nav a .n{font:12px var(--mono);color:var(--muted);margin-left:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--line);padding:9px 14px;min-height:44px;border-radius:0}
+button:hover{border-color:var(--ink2)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk);font-weight:600}
+button[disabled]{opacity:.45;cursor:default}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.who strong{color:var(--ink);font-weight:600}
+.note{color:var(--ink2);font-size:14px}
+.mono{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);padding:8px 12px;min-height:40px;font-size:14px;background:var(--panel)}
+.rsel{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.rsel .chip{flex:none}
+.chip[aria-pressed=true]{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.roundhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin:28px 0 18px}
+.roundhead h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+.roundhead p{margin:6px 0 0;color:var(--ink2);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.media{position:relative;aspect-ratio:16/9;background:#1E1D19;overflow:hidden}
+.media video,.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media .none{position:absolute;inset:0;display:grid;place-items:center;color:#8E8A81;font-size:14px;padding:16px;text-align:center}
+.badge{position:absolute;left:10px;top:10px;font:500 12px var(--mono);padding:4px 8px;background:rgba(42,40,35,.85);color:#FCFCFC}
+.badge.finalist{background:var(--accent)}
+.badge.deprecated{background:#B03A12}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.title{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.title h3{margin:0;font-size:17px;font-weight:600}
+.idea{margin:0;color:var(--ink2);font-size:15px}
+.scores{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scores button{padding:0;min-height:44px;font:500 15px var(--sans)}
+.scores button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.half{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.half input{width:20px;height:20px;accent-color:var(--accent)}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);padding:10px 12px;font-size:16px;line-height:1.4;resize:vertical;border-radius:0}
+textarea{min-height:48px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saved{font-size:13px;color:var(--muted)}
+.team{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+.team h4{margin:0;font-size:13px;font-weight:500;color:var(--muted)}
+.rev{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;font-size:14px}
+.rev .s{font:600 20px var(--sans);color:var(--ink)}
+.rev .by{color:var(--ink);font-weight:500}
+.rev .g{color:var(--good)}.rev .b{color:var(--bad)}
+.rev p{margin:2px 0 0}
+.locked{font-size:14px;color:var(--muted);border:1px dashed var(--line);padding:10px 12px}
+.finals{display:grid;gap:40px;margin-top:28px}
+.final{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.final .big{font:600 clamp(40px,6vw,72px)/1 var(--sans);letter-spacing:-.03em}
+.final .big small{font-size:16px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
+.archive{display:grid;gap:36px;margin-top:24px}
+.archive h3{margin:0 0 12px;font-size:20px;font-weight:600}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.thumb{background:var(--panel);border:1px solid var(--line);font-size:13px}
+.thumb .media{aspect-ratio:16/9}
+.thumb .meta{padding:10px;display:grid;gap:6px}
+.thumb .meta b{font-weight:600;font-size:14px}
+.thumb select{width:100%;min-height:40px;background:var(--bg);border:1px solid var(--line);padding:6px}
+.kit{display:grid;gap:32px;margin-top:24px}
+.kit h3{margin:0 0 4px;font-size:22px;font-weight:600}
+.rules{display:grid;gap:10px}
+.rule{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:12px 24px}
+.rule p{margin:0}.rule .src{margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sw span{display:grid;gap:4px;font:11px var(--mono);color:var(--muted)}
+.sw i{display:block;width:56px;height:40px;border:1px solid var(--line)}
+.notes{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.notes h3{margin:0 0 8px;font-size:20px;font-weight:600}
+.nlist{display:grid;gap:10px;font-size:14px}
+.nlist div{border-left:2px solid var(--line);padding-left:10px}
+.empty{padding:64px 0;max-width:60ch}
+.empty h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 12px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;z-index:9}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:24px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin:0 0 6px}
+@media(max-width:760px){nav{order:3;flex-basis:100%;margin-inline:-14px}.who{margin-left:auto}.final,.rule,.notes{grid-template-columns:minmax(0,1fr)}.roundhead{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header><div class="top">
+  <h1>Aerolab <b>board</b></h1>
+  <nav id="nav">
+    <a href="#rondas">Rondas</a><a href="#finalistas">Finalistas</a><a href="#archivo">Archivo</a><a href="#marca">Marca</a>
+  </nav>
+  <div class="who" id="who"></div>
+</div></header>
+<main class="band" id="main"><div class="empty"><h2>Cargando el board…</h2><p class="note">Las piezas y los scores se guardan en este artifact.</p></div></main>
+<div class="toast" id="toast" hidden></div>
+<dialog id="dlg"><form method="dialog" id="dlgForm">
+  <h3>¿Cómo firmás?</h3>
+  <p class="note">Tu nombre y rol acompañan cada score, así el studio sabe quién dijo qué. Lo podés cambiar cuando quieras.</p>
+  <label class="f">Nombre<input type="text" id="dlgName" autocomplete="name" required></label>
+  <label class="f" style="margin-top:10px">Rol<select id="dlgRole" style="min-height:44px;background:var(--bg);border:1px solid var(--line);padding:8px">
+    <option>Dirección</option><option>Head of design</option><option>Diseño</option><option>Producto</option><option>Cliente</option><option>Otro</option>
+  </select></label>
+  <div class="row" style="margin-top:16px"><button class="primary" id="dlgOk" value="ok">Guardar</button><button value="cancel" formnovalidate>Cancelar</button></div>
+</form></dialog>
+
+<script>
+{
+const TAGS=['Concepto','Layout','Tipografía','Color','Copy','Motion','Detalle'];
+const STATUS={picked:'Elegida',rejected:'Descartada',finalist:'Finalista',deprecated:'Deprecada',open:'En revisión'};
+const SCOPES={brand:'Esta marca',studio:'Todo el studio',workflow:'Workflow'};
+const S={meta:{},rounds:[],pieces:[],kit:[],people:{},scores:{},kitfb:{},notes:{},ready:false,err:''};
+const drafts={};let db=null,U=null,uid=null,isOwner=false,canEdit=false,view='rondas',roundSel=null,archFilter='all',pendingSave=null;
+const subs={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=m=>{const u=String(m?.url||'');return /^(\/_blob\/[\w.-]+|https:\/\/)/.test(u)?u:''};
+const fmt=n=>n==null||isNaN(n)?'–':(Math.round(n*10)/10).toString().replace(/\.0$/,'');
+const toast=t=>{const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)};
+const byRound=(a,b)=>(a.order??0)-(b.order??0)||String(a.key).localeCompare(String(b.key));
+const roundId=r=>r.id;
+const me=()=>S.people[uid];
+
+function reviewsFor(pid){
+  const out=[];
+  for(const [u,m] of Object.entries(S.scores)){const r=m[pid];if(r&&r.score!=null)out.push({...r,uid:u,by:S.people[u]?.label||'Alguien',role:S.people[u]?.role||''})}
+  return out.sort((a,b)=>(b.at||0)-(a.at||0));
+}
+function teamAvg(pid){const r=reviewsFor(pid);return r.length?r.reduce((a,b)=>a+Number(b.score),0)/r.length:null}
+
+function media(p,cls=''){
+  const u=src(p.media);
+  const badge=p.status&&p.status!=='rejected'?`<span class="badge ${esc(p.status)}">${esc(STATUS[p.status]||p.status)}</span>`:'';
+  if(!u)return `<div class="media ${cls}"><div class="none">${esc(p.media?.missing||'Sin video ni imagen guardados')}</div>${badge}</div>`;
+  const inner=p.media.kind==='image'?`<img src="${esc(u)}" alt="${esc(p.title||p.key)}" loading="lazy">`:`<video src="${esc(u)}" muted loop playsinline preload="metadata" aria-label="${esc(p.title||p.key)}"></video>`;
+  return `<div class="media ${cls}">${inner}${badge}</div>`;
+}
+
+function who(){
+  const el=$('#who');
+  if(!db){el.innerHTML='<span>Solo lectura</span>';return}
+  const p=me();
+  el.innerHTML=p?`<span>Firmás como <strong>${esc(p.label)}</strong> · ${esc(p.role)}</span><button id="whoEdit">Cambiar</button>`:`<button id="whoEdit">Firmar</button>`;
+}
+
+function scoreBox(p){
+  const mine=S.scores[uid]?.[p.id]||{};
+  const d=drafts[p.id]||(drafts[p.id]={score:mine.score??null,good:mine.good||'',bad:mine.bad||'',tags:[...(mine.tags||[])]});
+  const base=d.score==null?null:Math.floor(d.score),half=d.score!=null&&d.score%1!==0;
+  const revs=reviewsFor(p.id).filter(r=>r.uid!==uid);
+  const scored=mine.score!=null;
+  const legacy=(p.legacy||[]).map(l=>`<div class="rev"><div class="s">${fmt(l.score)}</div><div><span class="by">${esc(l.by)}</span> <span class="mono">antes del board</span>${l.note?`<p>${esc(l.note)}</p>`:''}</div></div>`).join('');
+  const team=revs.map(r=>`<div class="rev"><div class="s">${fmt(r.score)}</div><div><span class="by">${esc(r.by)}</span> <span class="mono">${esc(r.role)}</span>${r.good?`<p class="g">+ ${esc(r.good)}</p>`:''}${r.bad?`<p class="b">− ${esc(r.bad)}</p>`:''}${r.tags?.length?`<p class="mono">${r.tags.map(esc).join(' · ')}</p>`:''}</div></div>`).join('');
+  const canWrite=!!db;
+  return `
+  ${canWrite?`<div class="scores" role="group" aria-label="Score">${Array.from({length:10},(_,i)=>`<button data-act="score" data-pid="${esc(p.id)}" data-v="${i+1}" aria-pressed="${base===i+1}">${i+1}</button>`).join('')}</div>
+  <label class="half"><input type="checkbox" data-act="half" data-pid="${esc(p.id)}" ${half?'checked':''} ${base==null||base===10?'disabled':''}> y medio</label>
+  <label class="f">Qué funciona<textarea id="g-${esc(p.id)}" data-act="good" data-pid="${esc(p.id)}" rows="2">${esc(d.good)}</textarea></label>
+  <label class="f">Qué no<textarea id="b-${esc(p.id)}" data-act="bad" data-pid="${esc(p.id)}" rows="2">${esc(d.bad)}</textarea></label>
+  <div class="chips">${TAGS.map(t=>`<button class="chip" data-act="tag" data-pid="${esc(p.id)}" data-t="${esc(t)}" aria-pressed="${d.tags.includes(t)}">${esc(t)}</button>`).join('')}</div>
+  <div class="row"><button class="primary" data-act="save" data-pid="${esc(p.id)}" ${d.score==null?'disabled':''}>${scored?'Actualizar':'Guardar score'}</button><span class="saved" id="sv-${esc(p.id)}">${scored?'Guardado':'El equipo ve tu score cuando lo guardás'}</span></div>`:'<p class="note">Abrí el board con tu cuenta para puntuar.</p>'}
+  ${(legacy||team||revs.length)?`<div class="team"><h4>Equipo</h4>${scored||!canWrite?team||'<p class="note">Nadie más puntuó esta pieza todavía.</p>':(revs.length?`<div class="locked">${revs.length} ${revs.length===1?'persona puntuó':'personas puntuaron'}. Lo ves cuando guardes el tuyo.</div>`:'')}${legacy}</div>`:''}`;
+}
+
+function card(p){
+  return `<article class="card" id="p-${esc(p.id)}">${media(p)}<div class="body">
+  <div class="title"><h3>${esc(p.key)}</h3><span class="mono">${[p.critic!=null&&`crítico ${fmt(p.critic)}`,teamAvg(p.id)!=null&&`equipo ${fmt(teamAvg(p.id))}`].filter(Boolean).join(' · ')}</span></div>
+  ${p.idea?`<p class="idea">${esc(p.idea)}</p>`:''}
+  <div id="sb-${esc(p.id)}">${scoreBox(p)}</div></div></article>`;
+}
+
+function notesBlock(defScope){
+  const list=[];
+  for(const [u,m] of Object.entries(S.notes))for(const n of Object.values(m))list.push({...n,by:S.people[u]?.label||'Alguien'});
+  list.sort((a,b)=>(b.at||0)-(a.at||0));
+  const d=drafts.__note||(drafts.__note={text:'',scope:defScope});
+  return `<section class="notes"><div><h3>Nota general</h3><p class="note">Para lo que no es de una pieza: algo de la marca, del oficio en general o de cómo trabaja el studio.</p>
+  ${db?`<div class="chips" style="margin:10px 0">${Object.entries(SCOPES).map(([k,v])=>`<button class="chip" data-act="nscope" data-s="${k}" aria-pressed="${d.scope===k}">${v}</button>`).join('')}</div>
+  <textarea id="noteText" data-act="ntext" rows="3" placeholder="Por ejemplo: los fondos siempre como patrón fijo, nunca simulación">${esc(d.text)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="primary" data-act="nsave">Guardar nota</button></div>`:''}</div>
+  <div><h3>Últimas notas</h3><div class="nlist">${list.slice(0,12).map(n=>`<div><span class="mono">${esc(SCOPES[n.scope]||n.scope)} · ${esc(n.by)}</span><br>${esc(n.text)}</div>`).join('')||'<p class="note">Todavía no hay notas.</p>'}</div></div></section>`;
+}
+
+function viewRounds(){
+  const rounds=[...S.rounds].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.order??0)-(a.order??0));
+  if(!rounds.length)return empty('Todavía no hay rondas','Claude carga cada exploración o polish acá cuando termina la ronda.');
+  if(!roundSel||!rounds.find(r=>r.id===roundSel))roundSel=(rounds.find(r=>r.open)||rounds[0]).id;
+  const r=rounds.find(x=>x.id===roundSel);
+  const ps=S.pieces.filter(p=>p.round===r.id).sort(byRound);
+  return `<div class="chips rsel" style="margin-top:20px">${rounds.map(x=>`<button class="chip" data-act="round" data-r="${esc(x.id)}" aria-pressed="${x.id===roundSel}">${esc(x.label||x.id)} · ${esc(x.title||'')}${x.open?' ●':''}</button>`).join('')}</div>
+  <div class="roundhead"><div><h2>${esc(r.title||r.label)}</h2><p>${esc(r.summary||'')}</p></div><div class="mono">${esc(r.job)} · ${esc(r.mode||'')} · ${esc(r.date||'')}${r.open?' · abierta':''}</div></div>
+  <div class="grid">${ps.map(card).join('')||'<p class="note">Esta ronda no tiene piezas.</p>'}</div>${notesBlock('brand')}`;
+}
+
+function viewFinals(){
+  const fs=S.pieces.filter(p=>p.status==='finalist').sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!fs.length)return empty('Sin finalistas todavía','Cuando una pieza se aprueba para entregar, aparece acá con su score.');
+  return `<div class="roundhead"><div><h2>Finalistas</h2><p>Lo que se aprobó y se entregó. Seguís pudiendo puntuar y comentar.</p></div></div><div class="finals">${fs.map(p=>{const a=teamAvg(p.id);const lg=(p.legacy||[]).find(l=>l.score!=null);
+    return `<article class="final" id="p-${esc(p.id)}"><div class="card">${media(p)}</div><div class="body" style="padding:0">
+    <div class="big">${fmt(a??lg?.score)}<small>${a!=null?'promedio del equipo':lg?'score de '+esc(lg.by):''}</small></div>
+    <h3 style="margin:0;font-size:20px">${esc(p.title||p.key)}</h3><p class="idea">${esc(p.idea||'')}</p><p class="mono">${esc(p.job)} · ${esc(p.round)}${p.file?' · '+esc(p.file):''}</p>
+    <div id="sb-${esc(p.id)}">${scoreBox(p)}</div></div></article>`}).join('')}</div>`;
+}
+
+function viewArchive(){
+  if(!S.pieces.length)return empty('El archivo está vacío','Todo lo que el studio fabrique para esta marca queda acá, incluido lo descartado.');
+  const F={all:'Todo',finalist:'Finalistas',picked:'Elegidas',rejected:'Descartadas',deprecated:'Deprecadas'};
+  const ps=S.pieces.filter(p=>archFilter==='all'||p.status===archFilter);
+  const jobs={};for(const p of ps)(jobs[p.job]||(jobs[p.job]={}))[p.round]=(jobs[p.job][p.round]||[]).concat(p);
+  const rmeta=id=>S.rounds.find(r=>r.id===id)||{};
+  return `<div class="roundhead"><div><h2>Archivo</h2><p>Todo lo fabricado para la marca, con su estado. Lo deprecado queda como referencia de qué no repetir.</p></div><div class="mono">${S.pieces.length} piezas</div></div>
+  <div class="chips">${Object.entries(F).map(([k,v])=>`<button class="chip" data-act="filter" data-f="${k}" aria-pressed="${archFilter===k}">${v} <span class="mono">${k==='all'?S.pieces.length:S.pieces.filter(p=>p.status===k).length}</span></button>`).join('')}</div>
+  <div class="archive">${Object.entries(jobs).map(([j,rs])=>`<section><h3>${esc(j)}</h3>${Object.entries(rs).sort((a,b)=>(rmeta(a[0]).order??0)-(rmeta(b[0]).order??0)).map(([rid,list])=>`<p class="mono" style="margin:16px 0 8px">${esc(rmeta(rid).label||rid)} · ${esc(rmeta(rid).title||'')}</p><div class="thumbs">${list.sort(byRound).map(p=>`<div class="thumb">${media(p)}<div class="meta"><b>${esc(p.key)}</b><span class="note">${esc(p.idea||'')}</span><span class="mono">${p.critic!=null?'crítico '+fmt(p.critic):''}${teamAvg(p.id)!=null?' · equipo '+fmt(teamAvg(p.id)):''}${(p.legacy||[])[0]?.score!=null?' · '+esc(p.legacy[0].by)+' '+fmt(p.legacy[0].score):''}</span>
+    ${canEdit?`<select data-act="status" data-pid="${esc(p.id)}" aria-label="Estado de ${esc(p.key)}">${Object.entries(STATUS).filter(([k])=>k!=='open').map(([k,v])=>`<option value="${k}" ${p.status===k?'selected':''}>${v}</option>`).join('')}</select>`:`<span class="mono">${esc(STATUS[p.status]||p.status)}</span>`}
+    <a href="#rondas" data-act="goround" data-r="${esc(p.round)}" class="mono">Puntuar en la ronda</a></div></div>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
+}
+
+function kitBox(k){
+  const mine=S.kitfb[uid]?.[k.id]||{};
+  const d=drafts['k'+k.id]||(drafts['k'+k.id]={verdict:mine.verdict||null,note:mine.note||''});
+  const V={keep:'Vale',change:'Cambiaría',unsure:'Tengo dudas'};
+  const others=[];for(const [u,m] of Object.entries(S.kitfb))if(u!==uid&&m[k.id])others.push({...m[k.id],by:S.people[u]?.label||'Alguien'});
+  return `<div>${db?`<div class="chips">${Object.entries(V).map(([v,l])=>`<button class="chip" data-act="kv" data-k="${esc(k.id)}" data-v="${v}" aria-pressed="${d.verdict===v}">${l}</button>`).join('')}</div>
+  <textarea id="kn-${esc(k.id)}" data-act="kn" data-k="${esc(k.id)}" rows="1" placeholder="Por qué (opcional)" style="margin-top:8px">${esc(d.note)}</textarea>
+  <div class="row" style="margin-top:8px"><button data-act="ksave" data-k="${esc(k.id)}" ${d.verdict?'':'disabled'}>Guardar</button><span class="saved">${mine.verdict?'Guardado':''}</span></div>`:''}
+  ${others.map(o=>`<p class="note" style="margin:8px 0 0"><b>${esc(o.by)}</b>: ${esc(V[o.verdict]||o.verdict)}${o.note?' · '+esc(o.note):''}</p>`).join('')}</div>`;
+}
+function viewKit(){
+  if(!S.kit.length)return empty('El brand kit no está cargado','Claude carga tokens, guías y reglas de fabricación desde el repo de la marca.');
+  const secs={};for(const k of S.kit)(secs[k.section]||(secs[k.section]=[])).push(k);
+  const order=S.meta.kitSections||Object.keys(secs);
+  return `<div class="roundhead"><div><h2>Marca</h2><p>Tokens, guías y reglas de fabricación que usan los agentes. Marcá si cada regla vale, si la cambiarías o si tenés dudas.</p></div></div>
+  <div class="kit">${order.filter(s=>secs[s]).map(s=>`<section><h3>${esc(s)}</h3><div class="rules">${secs[s].sort((a,b)=>(a.order??0)-(b.order??0)).map(k=>`<div class="rule" id="k-${esc(k.id)}"><div><p><b>${esc(k.title)}</b></p>${k.body?`<p class="note">${esc(k.body)}</p>`:''}${k.swatches?`<div class="sw">${k.swatches.filter(c=>/^#[0-9a-f]{3,8}$/i.test(c.hex)).map(c=>`<span><i style="background:${c.hex}"></i>${esc(c.name)}<br>${esc(c.hex)}</span>`).join('')}</div>`:''}${k.source?`<p class="mono src">${esc(k.source)}</p>`:''}</div>${kitBox(k)}</div>`).join('')}</div></section>`).join('')}</div>${notesBlock('brand')}`;
+}
+function empty(h,p){return `<div class="empty"><h2>${esc(h)}</h2><p class="note">${esc(p)}</p></div>`}
+
+let io=null;
+function render(){
+  const scrollY=window.scrollY;
+  const counts={rondas:S.rounds.length,finalistas:S.pieces.filter(p=>p.status==='finalist').length,archivo:S.pieces.length,marca:S.kit.length};
+  for(const a of document.querySelectorAll('nav a')){const v=a.getAttribute('href').slice(1);a.toggleAttribute('aria-current',v===view);a.innerHTML=esc(a.textContent.replace(/\s*\d+$/,''))+(counts[v]?`<span class="n">${counts[v]}</span>`:'')}
+  who();
+  const main=$('#main');
+  if(!S.ready){main.innerHTML=S.err?empty('No se pudo leer el board',S.err):empty('Cargando el board…','Las piezas y los scores se guardan en este artifact.');return}
+  main.innerHTML=view==='finalistas'?viewFinals():view==='archivo'?viewArchive():view==='marca'?viewKit():viewRounds();
+  window.scrollTo(0,scrollY);
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}},{threshold:.35});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>io.observe(v));
+  else document.querySelectorAll('video').forEach(v=>v.controls=true);
+}
+// Re-render only the score box of one piece, so typing elsewhere is never lost.
+function patchScore(pid){const el=document.getElementById('sb-'+pid);const p=S.pieces.find(x=>x.id===pid);if(el&&p)el.innerHTML=scoreBox(p)}
+let rq=0,held=false;function soon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const a=document.activeElement;if(a&&a.matches('textarea,input[type=text]')&&$('#main').contains(a)){held=true;return}held=false;render()})}
+document.addEventListener('focusout',()=>{if(held)setTimeout(soon,0)});
+
+function route(){const h=location.hash.slice(1);view=['rondas','finalistas','archivo','marca'].includes(h)?h:'rondas';render()}
+addEventListener('hashchange',route);
+
+async function ensureSigned(){
+  if(me())return true;
+  const d=$('#dlg');
+  try{const prof=await U?.me?.();$('#dlgName').value=prof?.name||''}catch(e){}
+  d.showModal();
+  return new Promise(res=>{d.addEventListener('close',async()=>{if(d.returnValue!=='ok'||!$('#dlgName').value.trim())return res(false);
+    const data={label:$('#dlgName').value.trim().slice(0,60),role:$('#dlgRole').value,owner:isOwner,at:Date.now()};
+    try{await db.doc('fb/'+uid).set(data);S.people[uid]=data;render();res(true)}catch(e){toast('No se pudo guardar tu firma');res(false)}},{once:true})});
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act],#whoEdit');if(!t)return;
+  if(t.id==='whoEdit'){const p=me();if(p){$('#dlgName').value=p.label;$('#dlgRole').value=p.role}
+    const d=$('#dlg');d.showModal();d.addEventListener('close',async()=>{if(d.returnValue!=='ok')return;const data={label:$('#dlgName').value.trim().slice(0,60),role:$('#dlgRole').value,owner:isOwner,at:Date.now()};try{await db.doc('fb/'+uid).set(data);S.people[uid]=data;render()}catch(err){toast('No se pudo guardar')}},{once:true});return}
+  const a=t.dataset.act,pid=t.dataset.pid;
+  if(a==='round'){roundSel=t.dataset.r;render();return}
+  if(a==='goround'){roundSel=t.dataset.r;view='rondas';return}
+  if(a==='filter'){archFilter=t.dataset.f;render();return}
+  if(a==='score'){const d=drafts[pid];const half=d.score!=null&&d.score%1!==0&&Number(t.dataset.v)<10;d.score=Number(t.dataset.v)+(half?.5:0);patchScore(pid);return}
+  if(a==='tag'){const d=drafts[pid],x=t.dataset.t;d.tags=d.tags.includes(x)?d.tags.filter(y=>y!==x):[...d.tags,x];t.setAttribute('aria-pressed',d.tags.includes(x));return}
+  if(a==='save'){if(!db||!(await ensureSigned()))return;const d=drafts[pid];t.disabled=true;const sv=document.getElementById('sv-'+pid);if(sv)sv.textContent='Guardando…';
+    const p=S.pieces.find(x=>x.id===pid);
+    const data={score:d.score,good:d.good.trim().slice(0,600),bad:d.bad.trim().slice(0,600),tags:d.tags,round:p?.round||'',job:p?.job||'',at:Date.now()};
+    try{await db.doc('fb/'+uid+'/scores/'+pid).set(data);(S.scores[uid]||(S.scores[uid]={}))[pid]=data;patchScore(pid);toast('Score guardado')}catch(err){t.disabled=false;if(sv)sv.textContent='No se pudo guardar. Probá de nuevo.'}return}
+  if(a==='kv'){const d=drafts['k'+t.dataset.k];d.verdict=t.dataset.v;t.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));t.closest('.rule').querySelector('[data-act=ksave]').disabled=false;return}
+  if(a==='ksave'){if(!db||!(await ensureSigned()))return;const k=t.dataset.k,d=drafts['k'+k];t.disabled=true;
+    const data={verdict:d.verdict,note:d.note.trim().slice(0,600),at:Date.now()};
+    try{await db.doc('fb/'+uid+'/kit/'+k).set(data);(S.kitfb[uid]||(S.kitfb[uid]={}))[k]=data;render();toast('Guardado')}catch(err){t.disabled=false;toast('No se pudo guardar')}return}
+  if(a==='nscope'){drafts.__note.scope=t.dataset.s;t.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));return}
+  if(a==='nsave'){const d=drafts.__note;if(!d.text.trim()||!db||!(await ensureSigned()))return;t.disabled=true;
+    const id='n'+Date.now().toString(36);const data={text:d.text.trim().slice(0,1200),scope:d.scope,view,round:view==='rondas'?roundSel:'',at:Date.now()};
+    try{await db.doc('fb/'+uid+'/notes/'+id).set(data);(S.notes[uid]||(S.notes[uid]={}))[id]=data;d.text='';render();toast('Nota guardada')}catch(err){t.disabled=false;toast('No se pudo guardar')}return}
+});
+document.addEventListener('input',e=>{const t=e.target,a=t.dataset?.act;if(!a)return;
+  if(a==='good'||a==='bad'){drafts[t.dataset.pid][a]=t.value}
+  if(a==='kn'){drafts['k'+t.dataset.k].note=t.value}
+  if(a==='ntext'){drafts.__note.text=t.value}});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset?.act==='half'){const d=drafts[t.dataset.pid];if(d.score!=null){d.score=Math.floor(d.score)+(t.checked?.5:0);patchScore(t.dataset.pid)}}
+  if(t.dataset?.act==='status'&&canEdit){const pid=t.dataset.pid;try{await db.doc('pieces/'+pid).update({status:t.value,statusBy:uid,statusAt:Date.now()});toast('Estado actualizado')}catch(err){toast('No se pudo cambiar el estado')}}});
+
+function list(snap){const o=[];for(const d of snap.docs)o.push({id:d.id,...d.data()});return o}
+function watchPerson(u){
+  if(subs[u])return;subs[u]=true;
+  const base=db.doc('fb/'+u);
+  base.collection('scores').onSnapshot(s=>{const m={};for(const d of s.docs)m[d.id]=d.data();S.scores[u]=m;soon()},()=>{});
+  base.collection('kit').onSnapshot(s=>{const m={};for(const d of s.docs)m[d.id]=d.data();S.kitfb[u]=m;soon()},()=>{});
+  base.collection('notes').onSnapshot(s=>{const m={};for(const d of s.docs)m[d.id]=d.data();S.notes[u]=m;soon()},()=>{});
+}
+
+async function start(){
+  route();
+  for(let i=0;i<50&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,100));
+  db=window.claude?.use?await window.claude.use('db'):null;
+  if(!db){S.ready=true;S.err='Este board necesita abrirse con una cuenta de claude.ai.';render();return}
+  U=await window.claude.use('user');
+  try{uid=await U?.id?.();isOwner=(await U?.isOwner?.())??false;canEdit=(await U?.canEdit?.())??false}catch(e){}
+  const timer=setTimeout(()=>{if(!S.ready){S.ready=true;S.err='Todavía no responde. Puede ser la red; los datos aparecen solos cuando llegan.';render()}},10000);
+  let got=0;const done=()=>{if(++got>=3){clearTimeout(timer);if(!S.ready||S.err){S.ready=true;S.err=''}soon()}};
+  const once=f=>{let d=false;return s=>{f(s);if(!d&&!s.metadata?.fromCache){d=true;done()}else soon()}};
+  db.collection('rounds').onSnapshot(once(s=>S.rounds=list(s)),e=>{S.ready=true;S.err='No se pudo leer el board.';render()});
+  db.collection('pieces').onSnapshot(once(s=>S.pieces=list(s)),()=>{});
+  db.collection('kit').onSnapshot(once(s=>S.kit=list(s)),()=>{});
+  db.doc('meta/board').onSnapshot(s=>{S.meta=s.exists?s.data():{};soon()},()=>{});
+  db.collection('fb').onSnapshot(s=>{for(const d of s.docs){S.people[d.id]=d.data();watchPerson(d.id)}soon()},()=>{});
+  if(uid)watchPerson(uid);
+}
+start();
+}
+</script>

@@ -1,0 +1,135 @@
+{
+ "url": "https://claude.ai/artifact/RLfi5fYnN3NfF1jHnPpvzP",
+ "ownerLabel": "Nico",
+ "note": "media: piece id -> uploaded asset url in the artifact. finalists: piece id -> delivered file. deprecated: piece ids.",
+ "media": {
+  "our-3-new-roles-x-r2-v1": {
+   "url": "/_blob/70c885f81057df36644ab6df6d182e28",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r2-v3": {
+   "url": "/_blob/06f26c9cdc18a12169c45e28ee788999",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r2-v4": {
+   "url": "/_blob/47d1232e91fcb413d8748e99587c3e9a",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r2-v5": {
+   "url": "/_blob/d7c837f758865eefffaaae294d959b44",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r2-v6": {
+   "url": "/_blob/5430dbdda21e14ff1ee4094945b99260",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r2-v7": {
+   "url": "/_blob/8cbae87bdf95d0200791f9a657401d01",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r2-v7-l01": {
+   "url": "/_blob/dd45dd4c2e8c60cd363593a5e4d42d76",
+   "kind": "image"
+  },
+  "our-3-new-roles-x-r3-r3v1": {
+   "url": "/_blob/3a46b34c0e51e1c423f5a0a1d2ceb817",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r3-r3v2": {
+   "url": "/_blob/34339d7a9e2e15f26171c059289b2b95",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r3-r3v3": {
+   "url": "/_blob/9f22144cd9c9a93a11815409e8b44ae0",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r4-r4v1": {
+   "url": "/_blob/6851984e24c7e841c192cd6e903bbc83",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r4-r4v2": {
+   "url": "/_blob/144832be603a96bba05d6d0257cf6f41",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r4-r4v3": {
+   "url": "/_blob/275565a05194a44ac6f34e510fa8c82e",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r4-r4v4": {
+   "url": "/_blob/496b9d517abdefb639ca89164e4534b2",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r4-r4v5": {
+   "url": "/_blob/7faab71d08c401be38d40ccadbfbe4a4",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r5-wind-a": {
+   "url": "/_blob/b1f92e1a918de5e5c228be13015a11d1",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r5-dots-a": {
+   "url": "/_blob/e37b5497d247155488ca9e506bd1e2f1",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r5-wind-b": {
+   "url": "/_blob/80961a907eff6116ddf53cdfa2bf469d",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r5-dots-b": {
+   "url": "/_blob/9b0e859ea7799589345270181eb540d6",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r5-wind-c": {
+   "url": "/_blob/2d779b8772f1a4cec508e5969c2a154c",
+   "kind": "image"
+  },
+  "our-3-new-roles-x-r5-dots-c": {
+   "url": "/_blob/204b893f8f4aa057ad28c8c4399c2993",
+   "kind": "image"
+  },
+  "our-3-new-roles-x-r6-wind-pattern": {
+   "url": "/_blob/fcc3966dcbee1a063d75c4d686414fb5",
+   "kind": "video"
+  },
+  "our-3-new-roles-x-r6-dots-uniform": {
+   "url": "/_blob/4a0e5322fac9dcd9873b83925a78bf2e",
+   "kind": "video"
+  }
+ },
+ "finalists": {
+  "our-3-new-roles-x-r4-r4v5": "export/our-3-new-roles-x_ladder01_loop_v3.mp4",
+  "our-3-new-roles-x-r6-dots-uniform": "export/our-3-new-roles-x_ladder01_dots_loop_1080p.mp4",
+  "our-3-new-roles-x-r6-wind-pattern": "export/our-3-new-roles-x_ladder01_wind_loop.mp4"
+ },
+ "deprecated": [
+  "our-3-new-roles-x-r5-wind-c",
+  "our-3-new-roles-x-r1-a",
+  "our-3-new-roles-x-r1-b"
+ ],
+ "rounds": {
+  "our-3-new-roles-x-r1": {
+   "title": "Intro y outro en Figma motion",
+   "summary": "Primera prueba: las palabras entran en ola y salen juntas, con zoom de fondo. Se hizo en Figma, no quedó video."
+  },
+  "our-3-new-roles-x-r2": {
+   "title": "Mapa de presión en loop",
+   "summary": "Mapa de presión real con viento siguiendo las isobaras y el naranja bajando por la escalera. Ladder 04 y, al final, Ladder 01."
+  },
+  "our-3-new-roles-x-r3": {
+   "title": "Secuencia de flechas en Ladder 01",
+   "summary": "Flechas al tamaño de la mayúscula, punta corregida, chips iguales, naranja que pasa a blanco."
+  },
+  "our-3-new-roles-x-r4": {
+   "title": "Ease-out y revelado de la flecha",
+   "summary": "Solo ease-out, entradas escalonadas, loop que arranca en cero y la flecha revelada sobre su forma final."
+  },
+  "our-3-new-roles-x-r5": {
+   "title": "Fondos alternativos: viento y puntos",
+   "summary": "Después del comentario de Dami sobre los anillos: campo de líneas de viento y grilla de puntos."
+  },
+  "our-3-new-roles-x-r6": {
+   "title": "Patrones fijos",
+   "summary": "Matriz fija: líneas que solo rotan en el lugar y grilla de puntos uniforme, sin huecos detrás del texto."
+  }
+ }
+}

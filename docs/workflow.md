@@ -31,7 +31,7 @@ Switching brands is just `/project <name>`. Every command reads the active proje
 |---|---|---|
 | `/brief "<what>"` | Creates `jobs/<slug>/`, writes `brief.md` with real draft copy, pulls 6-10 references, lists open questions. | **Gate:** answer the open questions, approve or edit the brief. |
 | `/moodboard <slug>` | Builds a matrix of ways to build the piece (structure x scale x motif), has 3-4 sketchers make 12-16 quick on-brand sketches in parallel, adds references, prunes duplicates, publishes the board. | **Gate:** pick or combine 2-4 ("s03 as is", "structure of s05 + motif of s11") with a note on what you like. |
-| `/explore <slug>` | One direction per moodboard pick. 5 explorers in parallel, automated checks, 4 critics (brand, layout, copy, craft) that check the concept first and glyphs at 4-8x, up to 2 fix loops, then a canvas sorted by score. | **Gate:** score every option 1-10 and pick: `/pick <slug> a7 b9 c4 d6 e5 pick b "why"`. |
+| `/explore <slug>` | One direction per moodboard pick. 5 explorers in parallel, automated checks, 4 critics (brand, layout, copy, craft) that check the concept first and glyphs at 4-8x, up to 2 fix loops, then a canvas sorted by score. | **Gate:** score every option 1-10 and pick, in the brand board (buttons, "qué funciona" / "qué no", tags) or in chat: "a 7, b 9, me quedo con la b porque...". |
 | `/polish <slug> r1/b` | Critics list what stops it from a 9; 3 explorers fix it 3 ways (minimal, rebuild, amplify). | Score and pick again. Usually 1-2 rounds. |
 | `/export <slug> r2/b <png/pdf/figma/code/video>` | Final files into `export/` (committed), Figma page if asked. | Review the final file. |
 | `/compile` (runs after every pick) | Rebuilds scoreboard, feedback log and taste rules; shows how far critics are from your scores. | Nothing. Your scores are what calibrates the critics. |
@@ -61,8 +61,9 @@ Say it plainly: "armame la propuesta para X en PDF", "la proposal clásica para 
 ## What you always do
 
 1. Approve or correct at each gate. Nothing moves past a gate without you.
-2. Score with a number and one line of why. The number drives calibration; the line becomes a taste rule.
-3. Pass on other people's feedback in their words (who said it and their role).
+2. Score with a number and one line of why, in the brand board or in chat. The number drives calibration; the line becomes a taste rule. Others (head of design, a client) can score in the same board with their name and role.
+3. Leave feedback on the brand kit itself in the board's Marca tab: each token, brand rule and fabrication rule takes vale / cambiaría / dudas and a note. Notes about the studio's craft or the workflow go to `studio/inbox.md` and from there to `studio/taste.md` or the backlog.
+4. Pass on other people's feedback in their words (who said it and their role), or ask them to score in the board themselves.
 
 ## What Claude always does
 
