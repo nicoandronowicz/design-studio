@@ -38,5 +38,8 @@ From the Endeavor One 2027 proposal (Nov 2026), Nico's feedback. Spec: `template
 - One PDF file at the end, never one file per page. [endeavor-proposal] (weak)
 - Liked the result as a whole: "whatever skill or combination of things you used, keep them". [endeavor-proposal]
 
+## Open questions
+- Is the minimal Aerolab system getting too small and boring? Nico, board 2026-12-18, on the wind pattern (8, down from 9): "el brand ya está quedando chico y aburrido". Dots rescored 8.5 (from 9): sober, less room to go wrong. Before the next Aerolab job, ask whether the brief should push range (scale, colour fields, a bolder motif) instead of more restraint.
+
 ## Critic blind spots
 - Critic scored r2 v7 at 9.0, client 8: critic judged motion and missed glyph geometry. Fixed by having the critic inspect at 4-8x with a glyph checklist; after that, critic 9.0 vs client 9.5 (critic slightly harsh).

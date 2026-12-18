@@ -121,6 +121,7 @@ if (cmd === 'sync') {
       if (reviews.length) {
         o.reviews = reviews;
         const own = ownerId && people[ownerId].scores?.[id];
+        if (own?.score != null && o.human?.score != null && o.human.score !== own.score && !o.human.by) (o.human_history ||= []).push({ ...o.human, source: 'chat' });
         if (own?.score != null) o.human = { score: own.score, note: [own.good && `+ ${own.good}`, own.bad && `- ${own.bad}`].filter(Boolean).join(' ') || o.human?.note || '', by: people[ownerId].label };
         dirty = true;
       }

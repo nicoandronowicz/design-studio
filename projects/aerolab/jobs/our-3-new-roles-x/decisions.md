@@ -57,3 +57,8 @@ Applied in code, not rendered (client asked not to): swell +-7 -> +-9 deg, plus 
 
 ## 2026-12-10, HD delivery for X
 Dots loop re-rendered at 1920x1080 60fps for upload (X shows up to 1080p; larger gains nothing). Type layers re-exported from Figma at 2x (3200x1800) so text stays sharp; render at 2x, area-downscaled. export/our-3-new-roles-x_ladder01_dots_loop_1080p.mp4
+
+## 2026-12-18: rescored in the brand board
+- Wind pattern 9 → 8. + Clean, minimal without being boring, fits Aerolab. − "El brand ya está quedando chico y aburrido."
+- Dots 9 → 8.5. Same as wind, more minimal and sober, less chance of getting it wrong.
+- Carried forward: logged as an open question in taste.md (brand range), not as a rule yet.

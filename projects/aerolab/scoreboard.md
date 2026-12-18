@@ -26,8 +26,6 @@ Biggest disagreements (study these):
 | | Job | Round | Opt | Direction | You | Critic | Idea | Status |
 |---|---|---|---|---|---|---|---|---|
 |  | our-3-new-roles-x | r4 | r4v5 | Ladder 01 sequence | 9.5 | 9 | Shaft front, then head revealed tip-first | picked |
-|  | our-3-new-roles-x | r6 | wind-pattern | Wind line matrix | 9 | - | 10px lines on the 24px grid rotating +-7deg in place following a wind pattern | picked |
-|  | our-3-new-roles-x | r6 | dots-uniform | Dot grid | 9 | - | Uniform 24px dot grid, gust nudge <=1.5px | picked |
 |  | our-3-new-roles-x | r2 | v7 | Pressure loop | - | 9 | Feathered wipe continues through the head | picked |
 
 ## 7-8
@@ -41,11 +39,13 @@ Biggest disagreements (study these):
 |  | our-3-new-roles-x | r2 | v6 | Pressure loop | - | 8.8 | Head exits in one frame | rejected |
 |  | our-3-new-roles-x | r4 | r4v2 | Ladder 01 sequence | - | 8.8 | 5.8s loop, head fades in | rejected |
 |  | our-3-new-roles-x | r4 | r4v1 | Ladder 01 sequence | - | 8.6 | Ease-out only, staggered in/out, per-arrow layer, start at zero | rejected |
+|  | our-3-new-roles-x | r6 | dots-uniform | Dot grid | 8.5 | - | Uniform 24px dot grid, gust nudge <=1.5px | picked |
 |  | our-3-new-roles-x | r3 | r3v3 | Ladder 01 sequence | 8.5 | 9 | Chevron-first head, sine fade, longer trails, denser open-side wind | picked |
 |  | our-3-new-roles-x | r3 | r3v2 | Ladder 01 sequence | - | 8.4 | Short empty beat, mitred head growth, area downscale, chip fills | rejected |
 |  | our-3-new-roles-x | r5 | dots-a | Ladder 01 dot grid | - | 8.3 | 26px dots, gust nudge | rejected |
 |  | our-3-new-roles-x | r5 | dots-b | Ladder 01 dot grid | - | 8.3 | 24px, r1.4, gust +14% | rejected |
 |  | our-3-new-roles-x | r2 | v4 | Pressure loop | - | 8.2 | Even density, feathered wipe, uneven beats | rejected |
+|  | our-3-new-roles-x | r6 | wind-pattern | Wind line matrix | 8 | - | 10px lines on the 24px grid rotating +-7deg in place following a wind pattern | picked |
 |  | our-3-new-roles-x | r2 | v7-l01 | Pressure loop, Ladder 01 | 8 | 9 | Same system on the centred zigzag layout | picked |
 |  | our-3-new-roles-x | r3 | r3v1 | Ladder 01 sequence | - | 7.8 | Cap-height arrows, tip fix, equal chips, orange-to-white sequence | rejected |
 |  | our-3-new-roles-x | r5 | wind-a | Wind 01 dash field | - | 7.3 | Dash vanes on a fixed grid, flow below only | rejected |
