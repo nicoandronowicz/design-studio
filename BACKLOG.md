@@ -64,6 +64,7 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 |---|---|---|---|
 | 30 | **Compile reads `reviews`** | scoreboard.md only uses the owner's score. Add team average and calibration per person and per role. | S |
 | 31 | **Round upload in one command** | Uploading media, updating board.json and seeding is four steps Claude runs by hand. One `board.mjs publish-round` that prints the exact ArtifactData batch. | S |
+| 33 | **Brand kit versions** | Aerolab's rebrand is coming. Support kit v1/v2 side by side: brand-extract writes a new version, jobs and board pieces record the kit version they used, and taste rules are re-validated per version. | M |
 | 32 | **Board thumbnail** | Pages with a database get no gallery picture; a cover from the latest finalist. | S |
 
 ## Open decisions
