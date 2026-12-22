@@ -25,7 +25,7 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 | 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. Documents started: `doc-a4` + `scripts/pdf.mjs` + the PDF proposal (classic) delivery. | L |
 | 11 | **`/blend`** | Blends are common ("b's layout with d's type"). An explicit command that takes parts from named options beats a free-text note. | S |
 | 12 | **Image anchors for critics** | Critics read your notes but don't look at your 9s and 4s. Feed them the screenshots of your top and bottom options as visual anchors before scoring. | S |
-| 13 | **Critic tuning check** | Every 5 jobs, check the calibration miss. If it's over 1.5 points, rewrite the critic prompt that drifts most, using the biggest disagreements as examples. | M |
+| 13 | **Critic tuning check** | Every 5 jobs, check the calibration miss. If it's over 1.5 points, rewrite the critic prompt that drifts most, using the biggest disagreements as examples. **Started 2026-12-22:** blind 10-piece set, see `studio/calibration/`. | M |
 | 14 | **Reference library per project** | Refero results are one-off. Keep a curated `refs/` per brand with tags and "what to steal" notes that carries across jobs. | M |
 
 ## Later: scope and scale

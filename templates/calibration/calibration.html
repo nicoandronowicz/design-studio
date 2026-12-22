@@ -1,0 +1,143 @@
+<title>Calibración de scores</title>
+<meta name="claude:search" content="A blind scoring session for design pieces. One piece fills the screen at a time and the person gives it a score from 1 to 10, with a line on what works and what doesn't. At the end it ranks the pieces by score, and later compares the person's scores with the critics' and shows where each piece came from. Neutral grey viewing-booth look, like a design eval or rating tool.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#CFCFCD,#1C1C1C);--panel:light-dark(#F4F4F3,#282828);--line:light-dark(#B9B9B6,#444);--ink:light-dark(#141414,#F2F2F0);--ink2:light-dark(#4C4C4A,#B8B8B5);--on:light-dark(#141414,#F2F2F0);--onInk:light-dark(#fff,#141414);--crit:light-dark(#C8340A,#FF7A4D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--line);min-height:44px;padding:8px 14px}
+button:hover{border-color:var(--ink)}
+button[disabled]{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--crit);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 372px;min-height:calc(100vh - env(safe-area-inset-top,0px))}
+.stage{padding:24px;padding-left:max(24px,env(safe-area-inset-left,0px));display:grid;place-items:center;height:100vh;position:sticky;top:0;overflow:auto}
+.stage img{max-width:100%;max-height:calc(100vh - 48px);display:block;cursor:zoom-in}
+.stage.zoom{place-items:start;padding:0}.stage.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+.side{background:var(--panel);padding:20px;padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.strip button{padding:0;min-height:44px;font-size:14px;color:var(--ink2);border-color:transparent;border-bottom:2px solid var(--line)}
+.strip button.done{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.strip button[aria-current=true]{background:var(--on);color:var(--onInk)}
+.big{display:flex;align-items:flex-end;gap:14px;min-height:88px}
+.big b{flex:none;font-size:88px;line-height:.9;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big span{font-size:15px;line-height:1.35;color:var(--ink2);padding-bottom:6px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.nums button{min-height:48px;font-size:18px;font-weight:500;padding:0}
+[aria-pressed=true]{background:var(--on)!important;color:var(--onInk);border-color:var(--on)}
+label{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+textarea{width:100%;background:transparent;border:1px solid var(--line);padding:9px 11px;font-size:16px;line-height:1.4;resize:vertical;color:var(--ink);border-radius:0}
+.row{display:flex;gap:8px;align-items:center}.row .go{flex:1;background:var(--on);color:var(--onInk);border-color:var(--on);font-weight:600}
+.st{font-size:14px;color:var(--ink2);margin:0;min-height:21px}
+.end{max-width:1080px;margin:0 auto;padding-block:40px 72px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.end h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.end>p{max-width:62ch;margin:0 0 28px;color:var(--ink2)}
+.list{display:grid;gap:2px}
+.it{display:grid;grid-template-columns:64px 150px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--panel);padding:12px 16px}
+.it .n{font-size:36px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.it img{width:150px;height:92px;object-fit:contain;display:block}
+.it p{margin:0;font-size:15px}.it .q{color:var(--ink2)}
+.track{position:relative;height:30px;margin:6px 8px 2px}
+.track::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line)}
+.track i{position:absolute;top:15px;height:3px;margin-top:-1px;background:var(--ink2)}
+.track u{position:absolute;top:8px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--ink)}
+.track u.c{background:var(--panel);border:3px solid var(--crit)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-bottom:16px!important}
+.key u{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--ink);vertical-align:-1px;margin-right:6px}.key u.c{background:none;border:3px solid var(--crit)}
+.it .d{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}.it .d strong{font-size:22px;color:var(--crit)}
+a{color:inherit}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.stage{position:static;height:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}.stage img{max-height:62vh}.stage.zoom{height:70vh}.side{padding-left:max(16px,env(safe-area-inset-left,0px))}}
+@media(max-width:640px){.it{grid-template-columns:48px minmax(0,1fr);gap:10px 14px}.it img{width:100%;height:auto;max-height:150px;object-position:left}.it .tx,.it .d{grid-column:1/-1;text-align:left}}
+</style>
+<main id="main"><div class="end"><h1>Cargando las piezas…</h1><p id="msg">Tus scores se guardan en esta página.</p></div></main>
+<script>
+{
+const ANCHOR={1:'Rota o ilegible',2:'Rota o ilegible',3:'Rota o ilegible',4:'Correcta pero de plantilla',5:'Correcta pero de plantilla',6:'Decente, le falta un diseñador',7:'Buen trabajo de estudio, sale con notas',8:'Fuerte, sale como está',9:'De lo mejor que verías este trimestre',10:'Otros la copiarían'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blob=u=>/^\/_blob\/[\w.-]+$/.test(String(u))?u:'';
+const link=u=>/^https:\/\//.test(String(u))?String(u):'';
+const fmt=n=>n==null||isNaN(n)?'–':String(Math.round(Number(n)*10)/10);
+let db=null,uid=null,pieces=[],reveal={},mine={},cur=0,end=false,ready={p:false,s:false};
+const has=id=>mine[id]?.score!=null;
+const doneCount=()=>pieces.filter(p=>has(p.id)).length;
+
+// One write at a time per piece; the latest state always wins.
+const q={};
+function save(id,wait=0){const s=q[id]||(q[id]={});clearTimeout(s.t);s.t=setTimeout(()=>flush(id),wait);status('Guardando…')}
+async function flush(id){const s=q[id];if(s.busy){s.again=true;return}
+  const m=mine[id];if(m?.score==null){status(m?.good||m?.bad?'Elegí un número para guardar':'');return}
+  s.busy=true;
+  try{await db.doc(`fb/${uid}/scores/${id}`).set({score:m.score,good:(m.good||'').trim().slice(0,600),bad:(m.bad||'').trim().slice(0,600),at:Date.now()});s.fail=false;status('Guardado')}
+  catch(e){s.fail=true;status('No se pudo guardar. Tocá el número de nuevo.')}
+  s.busy=false;if(s.again){s.again=false;flush(id)}}
+function status(t){const el=$('#st');if(el)el.textContent=t}
+
+function strip(){return pieces.map((p,i)=>`<button data-go="${i}" class="${has(p.id)?'done':''}" aria-current="${i===cur}" aria-label="Pieza ${i+1}${has(p.id)?', '+fmt(mine[p.id].score):''}">${has(p.id)?fmt(mine[p.id].score):'·'}</button>`).join('')}
+function piece(){
+  const p=pieces[cur],m=mine[p.id]||(mine[p.id]={score:null,good:'',bad:''});
+  $('#main').innerHTML=`<div class="app"><div class="stage" id="stage"><img id="im" src="${esc(blob(p.url))}" alt="Pieza ${cur+1}" width="${Number(p.w)||1600}" height="${Number(p.h)||1000}" style="height:auto;width:auto"></div>
+  <aside class="side"><h1>Pieza ${cur+1} de ${pieces.length}</h1><div class="strip" id="strip"></div>
+  <div class="big"><b id="bn"></b><span id="ba"></span></div>
+  <div class="nums" id="nums">${Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}</div>
+  <button id="half" data-half>Sumar medio punto</button>
+  <label>Qué funciona<textarea id="good" rows="2">${esc(m.good)}</textarea></label>
+  <label>Qué no<textarea id="bad" rows="2">${esc(m.bad)}</textarea></label>
+  <div class="row"><button data-go="${cur-1}" ${cur?'':'disabled'} aria-label="Pieza anterior">←</button><button class="go" data-next id="next"></button></div>
+  <p class="st" id="st" role="status"></p></aside></div>`;
+  paint();scrollTo(0,0);
+  const n=pieces[cur+1];if(n){const i=new Image();i.src=blob(n.url)}
+}
+function paint(){const p=pieces[cur],s=mine[p.id].score,b=s==null?null:Math.floor(s);
+  $('#strip').innerHTML=strip();$('#bn').textContent=s==null?'–':fmt(s);$('#ba').textContent=s==null?'Puntuá por lo que ves, sin buscar de quién es.':ANCHOR[b];
+  for(const x of document.querySelectorAll('#nums button'))x.setAttribute('aria-pressed',Number(x.dataset.n)===b);
+  $('#half').disabled=b==null||b===10;$('#half').setAttribute('aria-pressed',s!=null&&s%1!==0);
+  $('#next').textContent=doneCount()===pieces.length?'Ver el resultado':cur===pieces.length-1?'Ir a la que falta':'Siguiente'}
+function setN(n){const m=mine[pieces[cur].id];m.score=n;paint();save(pieces[cur].id)}
+function half(){const m=mine[pieces[cur].id];if(m.score==null||m.score>=10)return;m.score=m.score%1?Math.floor(m.score):m.score+.5;paint();save(pieces[cur].id)}
+function go(i){if(i<0||i>=pieces.length)return;end=false;cur=i;piece()}
+function next(){if(doneCount()===pieces.length){end=true;render();scrollTo(0,0);return}
+  let i=cur;if(cur<pieces.length-1)i=cur+1;else i=pieces.findIndex(p=>!has(p.id));go(i)}
+
+function result(){
+  const open=Object.keys(reveal).length>0;
+  const ps=[...pieces].sort((a,b)=>mine[b.id].score-mine[a.id].score);
+  const x=v=>(Math.min(10,Math.max(1,Number(v)))-1)/9*100;
+  const rows=ps.map(p=>{const m=mine[p.id],r=reveal[p.id]||{},c=r.critic;const i=pieces.indexOf(p);
+    const notes=[m.good&&`+ ${m.good}`,m.bad&&`− ${m.bad}`].filter(Boolean).map(t=>`<p class="q">${esc(t)}</p>`).join('');
+    const tr=c!=null?`<div class="track" role="img" aria-label="Vos ${fmt(m.score)}, críticos ${fmt(c)}"><i style="left:${Math.min(x(c),x(m.score))}%;width:${Math.abs(x(c)-x(m.score))}%"></i><u class="c" style="left:${x(c)}%"></u><u style="left:${x(m.score)}%"></u></div>`:'';
+    const d=c!=null?Number(c)-m.score:null;
+    return `<div class="it"><div class="n">${fmt(m.score)}</div><img src="${esc(blob(p.url))}" alt="Pieza ${i+1}"><div class="tx">${open?`<p>${link(r.link)?`<a href="${esc(link(r.link))}">${esc(r.name)}</a>`:esc(r.name)} <span class="q">${esc(r.source)}</span></p>`:`<p>Pieza ${i+1}</p>`}${tr}${notes}</div><div class="d">${d!=null?`<strong>${d>0?'+':''}${fmt(d)}</strong><br>críticos ${fmt(c)}`:`<button data-go="${i}">Cambiar</button>`}</div></div>`}).join('');
+  $('#main').innerHTML=`<div class="end"><h1>${open?'Vos y los críticos':'Tu orden, de mejor a peor'}</h1>${open?`<p class="key"><span><u></u>Tu score</span><span><u class="c"></u>Promedio de los críticos, a ciegas</span></p>`:`<p>Mirá si el orden te cierra. Si alguna quedó arriba de otra y no debería, cambiala. Cuando esté, avisale a Claude en el chat: “listo”. Ahí se abre de dónde salió cada pieza y qué puntuaron los críticos.</p>`}<div class="list">${rows}</div></div>`;
+}
+function render(){if(!ready.p||!ready.s)return;
+  if(!pieces.length){$('#main').innerHTML='<div class="end"><h1>Todavía no hay piezas</h1><p>Claude las carga acá cuando arma la tanda.</p></div>';return}
+  if(end)result();else piece()}
+function first(){if(!ready.p||!ready.s||!pieces.length)return render();
+  const i=pieces.findIndex(p=>!has(p.id));if(i<0)end=true;else cur=i;render()}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,#im');if(!t)return;
+  if(t.id==='im'){$('#stage').classList.toggle('zoom');return}
+  if(t.dataset.n)setN(Number(t.dataset.n));else if('half' in t.dataset)half();else if('next' in t.dataset)next();else if(t.dataset.go)go(Number(t.dataset.go))});
+document.addEventListener('input',e=>{if(e.target.id==='good'||e.target.id==='bad'){const id=pieces[cur].id;mine[id][e.target.id]=e.target.value;save(id,700)}});
+document.addEventListener('keydown',e=>{if(end||!$('#nums')||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('textarea'))return;
+  if(/^[1-9]$/.test(e.key))setN(Number(e.key));else if(e.key==='0')setN(10);else if(e.key==='.'||e.key===',')half();else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+
+async function start(){
+  const fail=t=>{const h=$('#main h1'),m=$('#msg');if(m){h.textContent='No se pudo abrir';m.textContent=t}};
+  for(let i=0;i<50&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,100));
+  db=await window.claude?.use?.('db');const U=await window.claude?.use?.('user');uid=await U?.id?.();
+  if(!db||!uid)return fail('Esta página necesita abrirse con tu cuenta de claude.ai.');
+  const timer=setTimeout(()=>fail('Todavía no responde. Las piezas aparecen solas cuando llega la conexión.'),10000);
+  const ok=()=>{if(ready.p&&ready.s){clearTimeout(timer);first()}};
+  const offP=db.collection('pieces').onSnapshot(s=>{if(ready.p||s.metadata?.fromCache)return;pieces=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.order-b.order);ready.p=true;ok()},()=>fail('No se pudieron leer las piezas.'));
+  db.collection(`fb/${uid}/scores`).onSnapshot(s=>{if(ready.s||s.metadata?.fromCache)return;for(const d of s.docs)mine[d.id]={...d.data()};ready.s=true;ok()},()=>fail('No se pudieron leer tus scores.'));
+  db.collection('reveal').onSnapshot(s=>{reveal={};for(const d of s.docs)reveal[d.id]=d.data();if(end&&ready.p&&ready.s)render()},()=>{});
+}
+start();
+}
+</script>
