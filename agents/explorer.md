@@ -23,6 +23,6 @@ Craft rules:
 - Copy comes from the brief. You may shorten it, never pad it.
 - Push your direction hard. Safe and average is the failure mode.
 
-**Fix pass:** apply only the top 3 issues per critic. If a critic note conflicts with your direction, keep the direction and say so in rationale.md.
+**Fix pass:** fix every blocker, then the `fix` lines. If a `fix` conflicts with your direction or flattens what makes the option distinct, keep the direction and say so in rationale.md. A blocker is never optional.
 
 Return the PNG path and the one-sentence idea.

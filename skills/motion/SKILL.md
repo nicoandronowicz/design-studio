@@ -60,9 +60,9 @@ Then write the timeline table (Emil Kowalski's `choreograph` format: element, ro
 2. **Static first**: the frame at the full-hold moment must already be a 9 as a still. Glyph-level QA in Figma at 4-8x (caps, joins, chip sizes, icon scale vs cap height) before any motion.
 3. **Build**: copy `templates/motion/` into `jobs/<job>/motion/`, export type layers with the Figma export helper (`scripts/figma/`), set geom.json, use a brand background module or write one, then the renderer with `MotionKit`.
 4. **Automated QA** (`node scripts/motion/review.mjs ...`, ~30s): seam = 0, hero growth <= 1.6x/frame, no halo. Fix before any human or critic sees it.
-5. **Critic** (`critic-motion` agent): calibrated, inspects at 4-8x, uses the QA artifacts (strip, phone). Loop until 9, max 3 rounds before showing the human.
+5. **Critic** (`critic-motion` agent): inspects at 4-8x, uses the QA artifacts (strip, phone), returns flaws and no score. Loop until nothing is broken, max 3 rounds before showing the human.
 6. **Human gate**: send a 30fps MP4. On a pick, export 60fps at the platform's max (X and LinkedIn: 1920x1080 for 16:9). Export the Figma type layers at 2x for it (the export helper with `rescale(2)`), or the text upscales soft.
-7. **Log**: scores.json per version (critic + human), decisions.md, then `/compile`.
+7. **Log**: scores.json per version (human scores), decisions.md, then `/compile`.
 
 ## 4. Tools
 

@@ -12,7 +12,7 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 | 2 | ~~Brand fonts on the render machine~~ **Done** (`scripts/fonts/install.sh` from `Aerolab/brand-assets-private`). | Renders fall back to Inter, so every option is a little off-brand and critics score on a fake typeface. Load licensed fonts from a private path outside the repo (e.g. `~/.design-studio/fonts/<project>/`). | S |
 | 3 | ~~Score on the canvas~~ **Done**: brand board artifact (`scripts/board.mjs`, `templates/board/`), with rounds, finalists, archive and brand kit feedback; `sync` writes back to scores.json. | Typing `a7 b9 c4` is friction, and friction means skipped scores, which means no calibration. Publish the canvas as an Artifact where you click a score and type a note per option, and the scores write back to `scores.json`. | M |
 | 4 | **Automatic checks before critics** | Text overflow, elements off canvas, colors outside tokens.json, contrast, font fallback. Cheap, deterministic, and it stops critics spending their 3 issues on bugs instead of design. | M |
-| 5 | **`scores.json` written by a script** | Today the orchestrator hand-writes JSON from critic output. Make `scripts/merge-scores.mjs` parse each critic's `a: 7` lines. One malformed file silently drops a round from the scoreboard. | S |
+| 5 | ~~`scores.json` written by a script~~ **Dropped 2026-12-22**: critics don't score any more, so there is nothing to merge. | - | S |
 | 6 | **Duplicate detection** | Five parallel explorers drift toward the same layout. Compare screenshots (perceptual hash) and re-run any option too similar to another before critique. | S |
 
 ## Next: raise the ceiling toward 9s
@@ -24,8 +24,8 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 | 9 | ~~Motion pass~~ **Done** (`/motion`, motion skill, kit, QA). Next: GIF export, and motion for multi-frame formats. | M |
 | 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. Documents started: `doc-a4` + `scripts/pdf.mjs` + the PDF proposal (classic) delivery. | L |
 | 11 | **`/blend`** | Blends are common ("b's layout with d's type"). An explicit command that takes parts from named options beats a free-text note. | S |
-| 12 | **Image anchors for critics** | Critics read your notes but don't look at your 9s and 4s. Feed them the screenshots of your top and bottom options as visual anchors before scoring. | S |
-| 13 | **Critic tuning check** | Every 5 jobs, check the calibration miss. If it's over 1.5 points, rewrite the critic prompt that drifts most, using the biggest disagreements as examples. **Started 2026-12-22:** blind 10-piece set, see `studio/calibration/`. | M |
+| 12 | ~~Image anchors for critics~~ **Tested 2026-12-22, didn't work**: a critic shown scored examples ordered 25 and 32 of 57 pairs like Nico (`studio/calibration/`). | - | S |
+| 13 | ~~Critic tuning check~~ **Closed 2026-12-22**: two blind sets showed critic scores don't rank good options, so critics now find flaws and only people score. | - | M |
 | 14 | **Reference library per project** | Refero results are one-off. Keep a curated `refs/` per brand with tags and "what to steal" notes that carries across jobs. | M |
 
 ## Later: scope and scale
@@ -37,7 +37,7 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 | 17 | **Landing and app flows** | Multi-screen work, interaction states, responsive breakpoints. Needs flow-level critique, not just per-frame. | L |
 | 18 | **Client project setup** | One command that creates a private repo, clones it into `projects/<client>/` and runs brand extraction. | S |
 | 19 | ~~Studio-wide craft rules~~ **Started**: `studio/taste.md` (candidates from Aerolab) and `studio/inbox.md`, fed by board notes scoped to the studio. | Some learnings are about craft, not brand ("never center a 3-line headline"). A studio-level taste file that every project reads, separate from each brand's taste.md. | S |
-| 20 | **Several people scoring**: the board records name and role per score (done). Missing: per-person calibration in compile (see #30). | Your designers score too, with calibration per person. Useful once the team uses it. | M |
+| 20 | **Several people scoring**: the board records name and role per score (done). Missing: other people's scores in compile (see #30). | Your designers score too. Useful once the team uses it. | M |
 | 21 | **Cost and time per round** | Track tokens and minutes per round to tune how many options and loops are worth it. | S |
 | 22 | **Tests for the scripts** | render, canvas and compile with fixture data, run in CI. | S |
 
@@ -62,7 +62,7 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 
 | # | Item | Why | Size |
 |---|---|---|---|
-| 30 | **Compile reads `reviews`** | scoreboard.md only uses the owner's score. Add team average and calibration per person and per role. | S |
+| 30 | **Compile reads `reviews`** | scoreboard.md only uses the owner's score. Add team average, and how each person's scores compare with the owner's. | S |
 | 31 | **Round upload in one command** | Uploading media, updating board.json and seeding is four steps Claude runs by hand. One `board.mjs publish-round` that prints the exact ArtifactData batch. | S |
 | 33 | **Brand kit versions** | Aerolab's rebrand is coming. Support kit v1/v2 side by side: brand-extract writes a new version, jobs and board pieces record the kit version they used, and taste rules are re-validated per version. | M |
 | 32 | **Board thumbnail** | Pages with a database get no gallery picture; a cover from the latest finalist. | S |

@@ -1,6 +1,6 @@
 # Calibration
 
-A blind check of the 1-10 scale. Run it when the critics or the rubric change, not on every job.
+A blind check of critic scores against a person's. Critics no longer score in the workflow (see the decision at the end), so run this only to test bringing a score back.
 
 1. Pick about 10 pieces that cover the whole range: human work that could be a 9-10, average commercial work, studio output, one-prompt AI output, and a couple of weak ones. Shuffle them and give them neutral names (p01...).
 2. Critics score them blind: only the images and the scale, one fresh agent per critic, no scoreboard, no taste.md, no sources. Drop Brand fidelity, it does not apply to other brands' work.
@@ -28,4 +28,12 @@ Counting only the pieces Nico scored above 2, across both sets (57 pairs):
 - Scale v2 looked good on c1, where it was written, and fell to 10 and 12 of 31 pairs on c2 (current critics: 18 of 31).
 - None of these is reliable enough to rank good options. Do not write another scale from the same twenty pieces.
 - Critics are too low on human work with a strong personality and a visible flaw, and too high on tidy but empty work.
-- Nothing in the workflow has changed yet because of these sets.
+- **Decision (Nico, 2026-12-22): critics lose the score.** They find concrete flaws, those get fixed, and the human sees every option in random order without scores. Only what is still broken is dropped. The cost is one or so more weak option per round.
+
+## Do critics find what is broken? (2026-12-22)
+
+A first check of the new critic instructions. Six defects planted in two of four studio pieces: a wrong time, a typo, invisible text, a button label wider than its button, a title spilling off its shape, and two text blocks colliding. Layout, copy and craft critics each saw all four, one run per critic, without being told anything was planted.
+
+- Each of the three found all six and marked them `blocker`.
+- No false blocker on the two untouched pieces (Nico: 9 and 8). They got three `fix` lines between them.
+- Limits: the defects were obvious ones, on four pieces, and `critic-brand` and `critic-motion` were not tested. Subtle defects are still unknown.

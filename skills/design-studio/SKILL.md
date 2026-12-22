@@ -36,7 +36,7 @@ In the card, each option is a label plus a one-line description with **only what
 
 1. **Variantes por ronda**: 1 (rápido, para revisar) / 3 / 5 / 9-12. Default 5. "Other" accepts any number.
 2. **Rondas**: one-shot (moodboard off, 1 explore, 0 polish) / estándar (moodboard + 1 explore + 1 polish) / profundo (moodboard + 2 explore + 2 polish). "Other" for a custom mix ("2 explore, 3 polish").
-3. **Dónde frenar para revisar** (multiSelect checkboxes): brief / moodboard / exploraciones / polish. **None checked = run to the end** and show only the final result with its score; the brand sheet gate for new brands always stops.
+3. **Dónde frenar para revisar** (multiSelect checkboxes): brief / moodboard / exploraciones / polish. **None checked = run to the end** and show the final result without a score. If a round with several variants had no stop, one had to be chosen to continue: say it was Claude's guess and show the other variants next to the result. The brand sheet gate for new brands always stops.
 4. **Motion**: no / al final / solo motion. Skip this question when the request already says.
 
 After the pick, reply with one line: the plan and the total estimate, step by step with a pause mark on each review stop, including roll-out to the extra pieces. Show the totals in the card's Rondas previews per piece count, not for one piece only. Then run. Save the choices in `status.md` (`Setup:` line) so "sigamos" keeps them.
@@ -109,7 +109,7 @@ A **project** is one brand: its kit, its jobs, and its accumulated taste. Each p
 projects/<project>/
   project.md          # who the brand is for, channels, default formats, links (Figma, site, drive)
   taste.md            # distilled rules from your feedback. Agents read it every round.
-  scoreboard.md       # generated: every option by score band + calibration
+  scoreboard.md       # generated: every option you scored, by band
   feedback.md         # generated: every note you gave, by job
   brand/              # the brand kit (see brand-extract skill)
     tokens.json  brand.md  sheet.html  logos/  refs/  source/  fonts/  STATUS
@@ -118,8 +118,8 @@ projects/<project>/
     refs/             # Refero references, one md per reference
     rounds/rN/
       a/ b/ c/ d/ e/  # each: index.html  shot.png  rationale.md
-      critique.md     # merged critic issues (human-readable)
-      scores.json     # critic + your scores per option (machine-readable)
+      critique.md     # flaws critics found, per option
+      scores.json     # your scores per option (machine-readable)
       canvas.html     # all options side by side, for the human
     moodboard/mN/     # sketches (<id>/index.html + meta.json), refs/, matrix.md, picks.json, moodboard.html
     decisions.md      # every pick and why. Append-only.
@@ -140,7 +140,7 @@ projects/<project>/
 | Explore | `/explore` | explorer x5 parallel (directions = moodboard picks), critics x4 parallel, fix loops | GATE: canvas, pick / blend / another round |
 | Pick | `/pick` | none | your 1-10 scores + notes in scores.json, decisions.md |
 | Compile | `/compile` | none | scoreboard.md, feedback.md, taste.md |
-| Polish | `/polish` | critics x4, explorers x3 | 3 variants of one option, each fixing "what stops this from a 9" |
+| Polish | `/polish` | critics x4, explorers x3 | 3 variants of one option, each solving your notes and the critics' flaws a different way |
 | Export | `/export` | none | Figma page, PNG/PDF set, or code handoff |
 | Motion | `/motion` | critic-motion | Looping MP4 via the motion skill: brief gate, template, automated QA, critic loop, 60fps export |
 
@@ -151,9 +151,9 @@ Refine, build and polish are more `/explore` rounds with narrower notes ("push b
 1. **Divergence first.** Round 1 runs 5 explorers on 5 different directions. If two options look alike, say so at the gate and count it as a miss.
 2. **Auto-loop max 2 times** per round (explore, critique, fix, critique, fix). Then stop at the gate. Never pass a gate alone.
 3. **Read before generating:** job decisions.md, project taste.md and `studio/taste.md`. Rejected directions stay rejected unless the human reopens them.
-4. **Critics score, explorers fix.** Critics never edit. Explorers apply only the top 3 issues per critic.
-5. **Kill rule.** Critic average under 5 after the first critique: drop the option, say why, do not polish it.
-6. **Sort the gate.** Show options sorted by critic average. Flag anything under 6.
+4. **Critics find flaws, explorers fix them, the human judges.** Critics never edit, score, rank or pick a favourite. Max 3 flaws per critic per option, each a `blocker` (broken) or a `fix`.
+5. **Drop only what is broken.** An option leaves the round only if a blocker survives the fix loops and you see it too in the shot. A weak, safe or ugly option stays: deciding that is the human's job. A concept that missed the brief also stays, named at the gate. If everything is broken, show it anyway and say so.
+6. **Neutral gate.** Every option, in the shuffled order the scripts give, with no score, no favourite and no recommendation.
 7. **Fewer, better after round 1.** Once a direction is picked, use `/polish` instead of another wide round.
 
 ## Directions (round 1, one per explorer)
@@ -168,7 +168,7 @@ Later rounds: directions come from the human's pick and notes, for example 3 var
 
 ## Scoring (1-10)
 
-Critics score each criterion 1-10. You score each option 1-10 at `/pick`. Both use the same anchors:
+Only people score. You score each option 1-10 in the board or at `/pick`:
 
 | Score | Means |
 |---|---|
@@ -180,9 +180,7 @@ Critics score each criterion 1-10. You score each option 1-10 at `/pick`. Both u
 | 9 | Best thing on the brand's feed this quarter. Belongs on Refero |
 | 10 | Others would copy it |
 
-Criteria: **Brand fidelity** (exact tokens, motif rules, voice), **Hierarchy** (one entry point, read order in 2 seconds), **Copy economy** (nothing left to cut), **Originality** (not mistakable for a template), **Craft** (alignment, rhythm, type detail).
-
-Critics are harsh by default: an option with no clear flaw is a 7, not a 9. A 9 needs a reason a person would stop scrolling.
+Critics stopped scoring on 2026-12-22. Over two blind sets, on the pieces Nico scored above 2, they put 29 pairs in the same order as him and 26 in the opposite one (`studio/calibration/`). Don't bring critic scores back without a new blind set where they do clearly better than that.
 
 ### scores.json (one per round, the machine-readable record)
 
@@ -193,35 +191,38 @@ Critics are harsh by default: an option with no clear flaw is a 7, not a 9. A 9 
     "a": {
       "direction": "Faithful",
       "idea": "One sentence from rationale.md",
-      "critic": { "brand": 8, "hierarchy": 6, "copy": 7, "originality": 4, "craft": 6 },
-      "critic_avg": 6.2,
-      "critic_top_issue": "Headline and logo compete for the entry point",
       "human": { "score": 5, "note": "Safe. Looks like every agency post." },
       "status": "rejected"
+    },
+    "b": {
+      "direction": "Editorial",
+      "idea": "One sentence from rationale.md",
+      "status": "dropped",
+      "dropped_because": "The date is cut off at the right edge after two fix loops"
     }
   }
 }
 ```
 
-`status` is one of: picked, blend, rejected, killed (dropped by the kill rule). The orchestrator writes critic fields after critique and human fields at `/pick`.
+`status` is one of: picked, blend, rejected, dropped (broken, with `dropped_because`). The flaws live in `critique.md`. Rounds before 2026-12-22 also carry `critic`, `critic_avg` and the status `killed`: history, no script or agent uses those scores.
 
 ## Project memory: scoreboard, feedback, taste
 
 `node scripts/compile.mjs <project>` rebuilds two files from every `scores.json` in the project:
-- **scoreboard.md**: every option ever made, grouped into 9-10 / 7-8 / 5-6 / 1-4 by your score (critic score if you haven't scored it yet), with thumbnails. Also a **Calibration** table: critic avg vs your score, the gap overall and per direction.
+- **scoreboard.md**: every option ever made, grouped into 9-10 / 7-8 / 5-6 / 1-4 by your score, with thumbnails, and your average per direction. What you haven't scored is listed apart.
 - **feedback.md**: every note you gave, newest first, grouped by job.
 
 Then `/compile` distills feedback.md into **taste.md** (short rules: likes, dislikes, what the 9s share). Run it after every `/pick`; `/project` also runs it on switch.
 
 Who reads what:
 - **Explorers** read taste.md and look at the 9-10 section of scoreboard.md before designing. Those are the target.
-- **Critics** read the Calibration table. If critics have been scoring more than 1 point above you, subtract that bias and say so. They use your 9s and your 4s, with your notes, as anchors.
+- **Critics** read taste.md, to catch what you have already called wrong. They don't read your scores.
 
 ## Review medium: HTML + canvas
 
 Work is HTML/CSS, one self-contained file per option, at the exact canvas size from `templates/formats.json`.
 - Render each with `node scripts/render.mjs <index.html> <WxH>`. Multi-page documents (`"pages": true` formats) use `node scripts/pdf.mjs <index.html>` instead: one PDF, page PNGs and a `shot.png` contact sheet the canvas picks up.
-- Build the round's board with `node scripts/canvas.mjs <rounds/rN>`. It writes `canvas.html` with all options, scores and ideas, and opens it in the browser when running on a desktop.
+- Build the round's board with `node scripts/canvas.mjs <rounds/rN>`. It writes `canvas.html` with all options and their ideas, shuffled and without critic opinions, and opens it in the browser when running on a desktop.
 - In a cloud session with no browser, publish `canvas.html` as an Artifact (built with `--inline`) and give the human the link.
 
 Figma is an export target only, used at `/export`. For motion, Figma stays the source of the static layers and the loop is rendered in code (see the `motion` skill).
@@ -239,4 +240,4 @@ Each brand has one board: a claude.ai artifact with four tabs. **Rondas**: every
 
 ## Gate message
 
-Short. Link to the brand board on this round (or canvas.html when there is no board), one line per option (idea, average score, main weakness), your recommendation and why, then: pick / blend (which parts) / another round (what to push). Remind once per job that scores can go in the board or in chat.
+Short. Link to the brand board on this round (or canvas.html when there is no board), one line per option with its idea, in the order `canvas.mjs` prints. No scores, weaknesses or recommendation: they would steer the answer. Then one line on what was dropped and why, and one on any option whose concept missed the brief. Then: pick / blend (which parts) / another round (what to push). Give your own opinion after the scores are in, or if the human asks for it. Remind once per job that scores can go in the board or in chat.

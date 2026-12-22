@@ -20,10 +20,9 @@
    "key": "a",
    "title": "Ladder 04 + Figma motion intro/outro",
    "idea": "Words step in as a wave, exit together, bg zoom",
-   "critic": null,
    "status": "deprecated",
    "date": "2026-12-01",
-   "order": 0,
+   "order": 1,
    "legacy": [
     {
      "by": "Nico",
@@ -44,10 +43,9 @@
    "key": "b",
    "title": "Ladder 01 + Figma motion intro/outro",
    "idea": "Same choreography on the zigzag layout",
-   "critic": null,
    "status": "deprecated",
    "date": "2026-12-01",
-   "order": 1,
+   "order": 0,
    "legacy": [
     {
      "by": "Nico",
@@ -81,10 +79,9 @@
    "key": "v1",
    "title": "Pressure loop",
    "idea": "Living pressure map, orange passes down the ladder",
-   "critic": 6.5,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 0,
+   "order": 6,
    "legacy": [],
    "media": {
     "url": "/_blob/70c885f81057df36644ab6df6d182e28",
@@ -100,10 +97,9 @@
    "key": "v3",
    "title": "Pressure loop",
    "idea": "Draw-on orange, calm eye, type dimming",
-   "critic": 7.3,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 1,
+   "order": 3,
    "legacy": [],
    "media": {
     "url": "/_blob/06f26c9cdc18a12169c45e28ee788999",
@@ -119,7 +115,6 @@
    "key": "v4",
    "title": "Pressure loop",
    "idea": "Even density, feathered wipe, uneven beats",
-   "critic": 8.2,
    "status": "rejected",
    "date": "2026-12-01",
    "order": 2,
@@ -138,10 +133,9 @@
    "key": "v5",
    "title": "Pressure loop",
    "idea": "Visible trails, gradient-scaled wind",
-   "critic": 8.8,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 3,
+   "order": 4,
    "legacy": [],
    "media": {
     "url": "/_blob/d7c837f758865eefffaaae294d959b44",
@@ -157,10 +151,9 @@
    "key": "v6",
    "title": "Pressure loop",
    "idea": "Head exits in one frame",
-   "critic": 8.8,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 4,
+   "order": 1,
    "legacy": [],
    "media": {
     "url": "/_blob/5430dbdda21e14ff1ee4094945b99260",
@@ -176,7 +169,6 @@
    "key": "v7",
    "title": "Pressure loop",
    "idea": "Feathered wipe continues through the head",
-   "critic": 9,
    "status": "picked",
    "date": "2026-12-01",
    "order": 5,
@@ -195,10 +187,9 @@
    "key": "v7-l01",
    "title": "Pressure loop, Ladder 01",
    "idea": "Same system on the centred zigzag layout",
-   "critic": 9,
    "status": "picked",
    "date": "2026-12-01",
-   "order": 6,
+   "order": 0,
    "legacy": [
     {
      "by": "Nico",
@@ -233,10 +224,9 @@
    "key": "r3v1",
    "title": "Ladder 01 sequence",
    "idea": "Cap-height arrows, tip fix, equal chips, orange-to-white sequence",
-   "critic": 7.8,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 0,
+   "order": 2,
    "legacy": [],
    "media": {
     "url": "/_blob/3a46b34c0e51e1c423f5a0a1d2ceb817",
@@ -252,10 +242,9 @@
    "key": "r3v2",
    "title": "Ladder 01 sequence",
    "idea": "Short empty beat, mitred head growth, area downscale, chip fills",
-   "critic": 8.4,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 1,
+   "order": 0,
    "legacy": [],
    "media": {
     "url": "/_blob/34339d7a9e2e15f26171c059289b2b95",
@@ -271,10 +260,9 @@
    "key": "r3v3",
    "title": "Ladder 01 sequence",
    "idea": "Chevron-first head, sine fade, longer trails, denser open-side wind",
-   "critic": 9,
    "status": "picked",
    "date": "2026-12-01",
-   "order": 2,
+   "order": 1,
    "legacy": [
     {
      "by": "Nico",
@@ -309,10 +297,9 @@
    "key": "r4v1",
    "title": "Ladder 01 sequence",
    "idea": "Ease-out only, staggered in/out, per-arrow layer, start at zero",
-   "critic": 8.6,
    "status": "rejected",
    "date": "2026-12-01",
-   "order": 0,
+   "order": 4,
    "legacy": [],
    "media": {
     "url": "/_blob/6851984e24c7e841c192cd6e903bbc83",
@@ -328,7 +315,6 @@
    "key": "r4v2",
    "title": "Ladder 01 sequence",
    "idea": "5.8s loop, head fades in",
-   "critic": 8.8,
    "status": "rejected",
    "date": "2026-12-01",
    "order": 1,
@@ -347,7 +333,6 @@
    "key": "r4v3",
    "title": "Ladder 01 sequence",
    "idea": "Final glyph revealed by one diagonal front",
-   "critic": 8.9,
    "status": "rejected",
    "date": "2026-12-01",
    "order": 2,
@@ -366,7 +351,6 @@
    "key": "r4v4",
    "title": "Ladder 01 sequence",
    "idea": "Shaft front, then arms from the point outward",
-   "critic": 8.9,
    "status": "rejected",
    "date": "2026-12-01",
    "order": 3,
@@ -385,10 +369,9 @@
    "key": "r4v5",
    "title": "Ladder 01 sequence",
    "idea": "Shaft front, then head revealed tip-first",
-   "critic": 9,
    "status": "finalist",
    "date": "2026-12-01",
-   "order": 4,
+   "order": 0,
    "legacy": [
     {
      "by": "Nico",
@@ -424,10 +407,9 @@
    "key": "wind-a",
    "title": "Wind 01 dash field",
    "idea": "Dash vanes on a fixed grid, flow below only",
-   "critic": 7.3,
    "status": "rejected",
    "date": "2026-12-02",
-   "order": 0,
+   "order": 4,
    "legacy": [],
    "media": {
     "url": "/_blob/b1f92e1a918de5e5c228be13015a11d1",
@@ -443,10 +425,9 @@
    "key": "dots-a",
    "title": "Ladder 01 dot grid",
    "idea": "26px dots, gust nudge",
-   "critic": 8.3,
    "status": "rejected",
    "date": "2026-12-02",
-   "order": 1,
+   "order": 0,
    "legacy": [],
    "media": {
     "url": "/_blob/e37b5497d247155488ca9e506bd1e2f1",
@@ -462,7 +443,6 @@
    "key": "wind-b",
    "title": "Wind 01 dash field",
    "idea": "Jittered tapered vanes, flow everywhere, soft wide gust",
-   "critic": 8.8,
    "status": "rejected",
    "date": "2026-12-02",
    "order": 2,
@@ -481,10 +461,9 @@
    "key": "dots-b",
    "title": "Ladder 01 dot grid",
    "idea": "24px, r1.4, gust +14%",
-   "critic": 8.3,
    "status": "rejected",
    "date": "2026-12-02",
-   "order": 3,
+   "order": 1,
    "legacy": [],
    "media": {
     "url": "/_blob/9b0e859ea7799589345270181eb540d6",
@@ -500,10 +479,9 @@
    "key": "wind-c",
    "title": "Wind 01 dash field",
    "idea": "wind-b + top 7%, tail-pivot vanes, 0.8px head",
-   "critic": null,
    "status": "deprecated",
    "date": "2026-12-02",
-   "order": 4,
+   "order": 3,
    "legacy": [
     {
      "by": "Nico",
@@ -525,7 +503,6 @@
    "key": "dots-c",
    "title": "Ladder 01 dot grid",
    "idea": "dots-b with gust +6%",
-   "critic": null,
    "status": "picked",
    "date": "2026-12-02",
    "order": 5,
@@ -563,15 +540,14 @@
    "key": "wind-pattern",
    "title": "Wind line matrix",
    "idea": "10px lines on the 24px grid rotating +-7deg in place following a wind pattern",
-   "critic": null,
    "status": "finalist",
    "date": "2026-12-09",
-   "order": 0,
+   "order": 1,
    "legacy": [
     {
      "by": "Nico",
-     "score": 9,
-     "note": "Lo haría un poco más visible el movimiento de las líneas simulando viento real que gira las líneas, que no sea una locura sino que se vea una brisa pasar."
+     "score": 8,
+     "note": "+ Prolijo, minimalista pero sin ser aburrido. Fitea bien brand aero. - Creo que el brand ya esta quedando chico y aburrido"
     }
    ],
    "media": {
@@ -589,15 +565,14 @@
    "key": "dots-uniform",
    "title": "Dot grid",
    "idea": "Uniform 24px dot grid, gust nudge <=1.5px",
-   "critic": null,
    "status": "finalist",
    "date": "2026-12-09",
-   "order": 1,
+   "order": 0,
    "legacy": [
     {
      "by": "Nico",
-     "score": 9,
-     "note": "Está correcto, no necesita mucho más."
+     "score": 8.5,
+     "note": "+ Al igual que el otro, pero este mas minimalista y funciona un poco más sobrio y menos chance de errar"
     }
    ],
    "media": {
@@ -1040,6 +1015,26 @@
   }
  },
  {
+  "path": "kit/reglas-de-fabricacion-038",
+  "data": {
+   "section": "Reglas de fabricación",
+   "title": "Is the minimal Aerolab system getting too small and boring? Nico, board 2026-12-18, on the wind pattern (8, down from 9): \"el brand ya está quedando chico y aburrido\". Dots rescored 8.5 (from 9): sober, less room to go wrong. Nico confirmed it's about the brand, not the piece.",
+   "body": "Open questions",
+   "order": 38,
+   "source": "taste.md"
+  }
+ },
+ {
+  "path": "kit/reglas-de-fabricacion-039",
+  "data": {
+   "section": "Reglas de fabricación",
+   "title": "**Rebrand coming.** The brand team is building a new system with new guidelines (Nico, 2026-12-18). Until it lands, keep using the current kit and don't redesign the brand inside a job. When it arrives: extract it as kit v2 (brand-extract skill, approval gate), keep v1 in `brand/v1/` for reference, and re-check every rule in this file against v2 before agents use it. Rules marked (weak) are the first to drop.",
+   "body": "Open questions",
+   "order": 39,
+   "source": "taste.md"
+  }
+ },
+ {
   "path": "meta/board",
   "data": {
    "brand": "Aerolab",
@@ -1048,7 +1043,7 @@
     "Reglas de marca",
     "Reglas de fabricación"
    ],
-   "seededAt": "2026-12-18"
+   "seededAt": "2026-12-22"
   }
  }
 ]

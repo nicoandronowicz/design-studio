@@ -43,4 +43,4 @@ From the Endeavor One 2027 proposal (Nov 2026), Nico's feedback. Spec: `template
 - **Rebrand coming.** The brand team is building a new system with new guidelines (Nico, 2026-12-18). Until it lands, keep using the current kit and don't redesign the brand inside a job. When it arrives: extract it as kit v2 (brand-extract skill, approval gate), keep v1 in `brand/v1/` for reference, and re-check every rule in this file against v2 before agents use it. Rules marked (weak) are the first to drop.
 
 ## Critic blind spots
-- Critic scored r2 v7 at 9.0, client 8: critic judged motion and missed glyph geometry. Fixed by having the critic inspect at 4-8x with a glyph checklist; after that, critic 9.0 vs client 9.5 (critic slightly harsh).
+- Critic scored r2 v7 at 9.0, client 8: critic judged motion and missed glyph geometry. Fixed by having the critic inspect at 4-8x with a glyph checklist; after that, critic 9.0 vs client 9.5. Critics stopped scoring on 2026-12-22; the checklist stays.

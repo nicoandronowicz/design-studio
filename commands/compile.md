@@ -9,6 +9,7 @@ Load the `design-studio` skill. Project = $ARGUMENTS or `.studio/active`.
 2. Read both, then rewrite `taste.md` (keep it under 40 lines):
    - **Likes / Dislikes:** rules backed by at least 2 notes or scores, each with the jobs that support it.
    - **What the 9s share:** concrete traits (scale, color ratio, copy length, motif use), only from options you scored 9-10.
-   - **Critic blind spots:** where the Calibration table shows critics consistently off, and in which direction.
+   - **Critic blind spots:** what the human complained about that critics should have caught as a flaw.
+   - A missing score says nothing about quality. Take rules from scores, picks and notes only.
    - Keep any rule the human wrote by hand. Mark rules backed by a single data point as `(weak)`.
-3. Show a 3-line summary: options and jobs counted, the calibration gap, and any new or changed rule in taste.md.
+3. Show a 3-line summary: options and jobs counted, and any new or changed rule in taste.md.

@@ -12,4 +12,4 @@ Load the `design-studio` skill. Project = `.studio/active`. Round = latest in th
 4. Append to the job's `decisions.md`: date, round, picked, rejected, their reason, what to carry forward, what never to do again.
 5. Mark the picked piece in the board (`pieces/<id>` status `picked`, ArtifactData update pinned to its version) and close the round (`open: false`).
 6. Run `/compile` steps for the project.
-7. Show the calibration line from scoreboard.md (for example "critics +1.4 over you"), then ask: `/polish` the pick, another wide `/explore`, or `/export`.
+7. Now that the scores are in, show the flaws critics left unfixed on the pick (critique.md), if any, then ask: `/polish` the pick, another wide `/explore`, or `/export`.

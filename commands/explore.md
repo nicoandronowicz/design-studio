@@ -11,7 +11,8 @@ Load the `design-studio` skill. Project = `.studio/active`. Job = `projects/<pro
    - Later rounds: from the last pick and the notes.
 2. Spawn the `explorer` agents **in one message** so they run in parallel, one per direction, letters a, b, c...
 3. When all return, spawn `critic-brand`, `critic-layout`, `critic-copy`, `critic-craft` **in one message**, each over all options in the round.
-4. Merge into `rounds/rN/critique.md` (issues per option) and `rounds/rN/scores.json` (critic scores per criterion, average, top issue, direction, idea; schema in the skill).
-5. Kill rule (critic avg < 5 is dropped, status `killed`). Spawn explorers in fix mode for survivors, in parallel. Re-run critics. Max 2 loops total.
-6. Build the canvas: `node scripts/canvas.mjs <round path>`. In a cloud session add `--inline` and publish canvas.html as an Artifact.
-7. GATE: canvas link, options sorted by critic score (flag under 6), your recommendation, then ask for scores and a pick: `/pick <slug> a7 b9 ... pick b <why>`.
+4. Merge into `rounds/rN/critique.md` (flaws per option, blockers first) and write `rounds/rN/scores.json` (direction and idea per option, no critic scores; schema in the skill).
+5. Spawn explorers in fix mode for every option with flaws, in parallel. Re-run critics. Max 2 loops total.
+6. **Drop only what is broken.** If a blocker is still there after the loops, look at the shot yourself. If you see it too, set status `dropped` and `dropped_because`. If you don't, or it is about the concept and not something broken, the option stays. Never drop an option for being weak, safe or ugly.
+7. Build the canvas: `node scripts/canvas.mjs <round path>`. In a cloud session add `--inline` and publish canvas.html as an Artifact. The script shuffles the options and prints the order.
+8. GATE: see "Gate message" in the skill. Every option in the canvas order, no scores, no favourite, no recommendation. Say what was dropped and why. Ask for scores and a pick in plain words ("a 7, b 9, me quedo con la b porque...").

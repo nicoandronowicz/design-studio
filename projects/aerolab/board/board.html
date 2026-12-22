@@ -136,7 +136,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const src=m=>{const u=String(m?.url||'');return /^(\/_blob\/[\w.-]+|https:\/\/)/.test(u)?u:''};
 const fmt=n=>n==null||isNaN(n)?'–':(Math.round(n*10)/10).toString().replace(/\.0$/,'');
 const toast=t=>{const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)};
-const byRound=(a,b)=>(a.order??0)-(b.order??0)||String(a.key).localeCompare(String(b.key));
+const byRound=(a,b)=>(a.dropped?1:0)-(b.dropped?1:0)||(a.order??0)-(b.order??0)||String(a.key).localeCompare(String(b.key));
 const roundId=r=>r.id;
 const me=()=>S.people[uid];
 
@@ -146,6 +146,8 @@ function reviewsFor(pid){
   return out.sort((a,b)=>(b.at||0)-(a.at||0));
 }
 function teamAvg(pid){const r=reviewsFor(pid);return r.length?r.reduce((a,b)=>a+Number(b.score),0)/r.length:null}
+// The team average stays hidden until you score the piece, here and in the archive.
+function teamSeen(pid){if(db&&S.scores[uid]?.[pid]?.score==null)return '';const a=teamAvg(pid);return a==null?'':`equipo ${fmt(a)}`}
 
 function media(p,cls=''){
   const u=src(p.media);
@@ -183,8 +185,8 @@ function scoreBox(p){
 
 function card(p){
   return `<article class="card" id="p-${esc(p.id)}">${media(p)}<div class="body">
-  <div class="title"><h3>${esc(p.key)}</h3><span class="mono">${[p.critic!=null&&`crítico ${fmt(p.critic)}`,teamAvg(p.id)!=null&&`equipo ${fmt(teamAvg(p.id))}`].filter(Boolean).join(' · ')}</span></div>
-  ${p.idea?`<p class="idea">${esc(p.idea)}</p>`:''}
+  <div class="title"><h3>${esc(p.key)}</h3><span class="mono">${teamSeen(p.id)}</span></div>
+  ${p.idea?`<p class="idea">${esc(p.idea)}</p>`:''}${p.dropped?`<p class="idea">Descartada por rota: ${esc(p.dropped)}</p>`:''}
   <div id="sb-${esc(p.id)}">${scoreBox(p)}</div></div></article>`;
 }
 
@@ -229,7 +231,7 @@ function viewArchive(){
   const rmeta=id=>S.rounds.find(r=>r.id===id)||{};
   return `<div class="roundhead"><div><h2>Archivo</h2><p>Todo lo fabricado para la marca, con su estado. Lo deprecado queda como referencia de qué no repetir.</p></div><div class="mono">${S.pieces.length} piezas</div></div>
   <div class="chips">${Object.entries(F).map(([k,v])=>`<button class="chip" data-act="filter" data-f="${k}" aria-pressed="${archFilter===k}">${v} <span class="mono">${k==='all'?S.pieces.length:S.pieces.filter(p=>p.status===k).length}</span></button>`).join('')}</div>
-  <div class="archive">${Object.entries(jobs).map(([j,rs])=>`<section><h3>${esc(j)}</h3>${Object.entries(rs).sort((a,b)=>(rmeta(a[0]).order??0)-(rmeta(b[0]).order??0)).map(([rid,list])=>`<p class="mono" style="margin:16px 0 8px">${esc(rmeta(rid).label||rid)} · ${esc(rmeta(rid).title||'')}</p><div class="thumbs">${list.sort(byRound).map(p=>`<div class="thumb">${media(p)}<div class="meta"><b>${esc(p.key)}</b><span class="note">${esc(p.idea||'')}</span><span class="mono">${p.critic!=null?'crítico '+fmt(p.critic):''}${teamAvg(p.id)!=null?' · equipo '+fmt(teamAvg(p.id)):''}${(p.legacy||[])[0]?.score!=null?' · '+esc(p.legacy[0].by)+' '+fmt(p.legacy[0].score):''}</span>
+  <div class="archive">${Object.entries(jobs).map(([j,rs])=>`<section><h3>${esc(j)}</h3>${Object.entries(rs).sort((a,b)=>(rmeta(a[0]).order??0)-(rmeta(b[0]).order??0)).map(([rid,list])=>`<p class="mono" style="margin:16px 0 8px">${esc(rmeta(rid).label||rid)} · ${esc(rmeta(rid).title||'')}</p><div class="thumbs">${list.sort(byRound).map(p=>`<div class="thumb">${media(p)}<div class="meta"><b>${esc(p.key)}</b><span class="note">${esc(p.idea||'')}</span><span class="mono">${[teamSeen(p.id),(p.legacy||[])[0]?.score!=null&&esc(p.legacy[0].by)+' '+fmt(p.legacy[0].score)].filter(Boolean).join(' · ')}</span>
     ${canEdit?`<select data-act="status" data-pid="${esc(p.id)}" aria-label="Estado de ${esc(p.key)}">${Object.entries(STATUS).filter(([k])=>k!=='open').map(([k,v])=>`<option value="${k}" ${p.status===k?'selected':''}>${v}</option>`).join('')}</select>`:`<span class="mono">${esc(STATUS[p.status]||p.status)}</span>`}
     <a href="#rondas" data-act="goround" data-r="${esc(p.round)}" class="mono">Puntuar en la ronda</a></div></div>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
 }

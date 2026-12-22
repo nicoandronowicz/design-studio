@@ -7,7 +7,7 @@
 // The board's data lives in the artifact's db:
 //   meta/board                     board settings (kit section order)
 //   rounds/<roundId>               one per round: job, label, title, mode, date, open
-//   pieces/<pieceId>               one per option: job, round, key, idea, critic, status, media {url, kind}, legacy scores
+//   pieces/<pieceId>               one per option: job, round, key, idea, status, order (shuffled), dropped (why, if broken), media {url, kind}, legacy scores
 //   kit/<ruleId>                   brand kit items: tokens, brand rules, fabrication rules
 //   fb/<uid>                       a person: label, role, owner
 //   fb/<uid>/scores/<pieceId>      score 1-10 (halves allowed), good, bad, tags
@@ -16,6 +16,7 @@
 // Media and the board URL are recorded in projects/<brand>/board/board.json.
 import fs from 'node:fs';
 import path from 'node:path';
+import { shuffled, isDropped } from './lib/order.mjs';
 
 const [cmd, brand, dumpFile] = process.argv.slice(2);
 if (!cmd || !brand) { console.error('usage: board.mjs build|seed|sync <brand> [dump.json]'); process.exit(1); }
@@ -30,7 +31,6 @@ const brandName = tokens.brand || brand;
 const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pieceId = (job, round, key) => slug(`${job}-${round}-${key}`).slice(0, 120);
 const roundId = (job, round) => slug(`${job}-${round}`);
-const avg = (c) => { const v = Object.values(c || {}).filter(n => typeof n === 'number'); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; };
 
 function rounds() {
   const out = [];
@@ -62,7 +62,8 @@ if (cmd === 'seed') {
     docs.push({ path: `rounds/${rid}`, data: {
       job, label: round.toUpperCase(), ...(cfg.rounds?.[rid] || {}), title: cfg.rounds?.[rid]?.title || data.title || `${round.toUpperCase()}: ${[...new Set(opts.map(([, o]) => o.direction).filter(Boolean))].join(', ')}`,
       summary: cfg.rounds?.[rid]?.summary || data.summary || '', mode: data.mode || '', date: data.date || '', open: !!data.open, order: i } });
-    opts.forEach(([key, o], j) => {
+    const order = shuffled(job, round, opts.map(([key]) => key));
+    opts.forEach(([key, o]) => {
       const id = pieceId(job, round, key);
       const m = cfg.media[id] || null;
       let status = o.status === 'picked' ? 'picked' : 'rejected';
@@ -70,8 +71,9 @@ if (cmd === 'seed') {
       if (cfg.deprecated.includes(id)) status = 'deprecated';
       const legacy = o.human?.score != null || o.human?.note ? [{ by: o.human.by || cfg.ownerLabel || 'Owner', score: o.human.score ?? null, note: o.human.note || '' }] : [];
       docs.push({ path: `pieces/${id}`, data: {
-        job, round: rid, key, title: o.direction || key, idea: o.idea || '', critic: o.critic_avg ?? avg(o.critic),
-        status, date: data.date || '', order: j, legacy,
+        job, round: rid, key, title: o.direction || key, idea: o.idea || '',
+        status, date: data.date || '', order: order.indexOf(key), legacy,
+        ...(isDropped(o) ? { dropped: o.dropped_because || 'Rota' } : {}),
         media: m ? { url: m.url, kind: m.kind } : { missing: 'Sin media: esta opción se hizo fuera del renderer' },
         ...(cfg.finalists[id] ? { file: cfg.finalists[id] } : {}) } });
     });

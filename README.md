@@ -1,6 +1,6 @@
 # design-studio
 
-A Claude Code plugin that runs design work as a chain of agents. A brief goes in. Five explorers work in parallel. Four critics score them. Explorers fix the top issues. Then it stops and shows you a canvas to pick from. Each brand is a **project** with its own brand kit, jobs and taste log.
+A Claude Code plugin that runs design work as a chain of agents. A brief goes in. Five explorers work in parallel. Four critics look for flaws. Explorers fix them. Then it stops and shows you every option, in random order and without scores, and you decide. Each brand is a **project** with its own brand kit, jobs and taste log.
 
 ## How it works
 
@@ -19,7 +19,7 @@ flowchart LR
     5 directions
     in parallel`"]
     C["`**04 Critique**
-    4 critics score,
+    4 critics find flaws,
     explorers fix`"]
     K["`**05 Pick**
     You score
@@ -42,23 +42,23 @@ flowchart LR
 | 2. Brief | `/brief "..."` | Researcher writes the brief and pulls Refero references | Brief to approve |
 | 2b. Moodboard | `/moodboard <job>` | 3-4 sketchers make 12-16 quick sketches, each a different way to build the piece | A board to pick or combine 2-4 from |
 | 3. Explore | `/explore <job>` | 5 explorers design in parallel, one direction per moodboard pick | 5 options |
-| 4. Critique | (inside explore) | 4 critics score each option 1-10, explorers fix the top issues, twice | A canvas sorted by score |
+| 4. Critique | (inside explore) | 4 critics find flaws, explorers fix them, up to twice. Only what is still broken gets dropped | A canvas in random order, no scores |
 | 5. Pick | `/pick <job> a7 b9 c4 d6 e5 pick b "why"` | You score every option and say why | Updated scoreboard and feedback log |
 | 6. Export | `/export <job> r2/b figma` | Final files | PNG, PDF, Figma page, code or video |
-| + Motion | `/motion <job>` | Motion brief gate, loop built from the motion template, automated QA, critic loop to 9 | A seamless looping MP4 |
+| + Motion | `/motion <job>` | Motion brief gate, loop built from the motion template, automated QA, critic loop until nothing is broken | A seamless looping MP4 |
 | + Documents | (delivery: PDF proposal classic) | Content gate first, then the A4 template filled and checked by `scripts/pdf.mjs` | One PDF in the studio's brand, client logo only |
 
-Between 5 and 6, `/polish <job> r1/b` takes one option and makes 3 variants that each fix "what stops this from a 9". Repeat until it scores 9+.
+Between 5 and 6, `/polish <job> r1/b` takes one option and makes 3 variants that each solve your notes a different way. Repeat until it scores 9+.
 
 ## Getting to 9s
 
 Each project keeps three files that every round reads:
 
-- **scoreboard.md**: every option ever made, grouped 9-10 / 7-8 / 5-6 / 1-4 with thumbnails, plus a calibration table of critic scores vs yours.
+- **scoreboard.md**: every option you scored, grouped 9-10 / 7-8 / 5-6 / 1-4 with thumbnails, plus your average per direction.
 - **feedback.md**: every note you gave, by job.
 - **taste.md**: rules distilled from the two above (`/compile`), like "likes: one oversized word, dislikes: centered layouts".
 
-Explorers study your 9s before designing. Critics correct for how far off they've been from you. Early jobs for a brand will be mid. The scoreboard is how it gets better.
+Explorers study your 9s before designing. Critics don't score: in two blind tests their order matched the human's about half the time ([studio/calibration](studio/calibration/README.md)). Early jobs for a brand will be mid. The scoreboard is how it gets better.
 
 ## Install
 
@@ -85,7 +85,7 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 
 | Path | What |
 |---|---|
-| `skills/design-studio/` | The process: projects, phases, loop rules, directions, rubric, gates |
+| `skills/design-studio/` | The process: projects, phases, loop rules, directions, scoring, gates |
 | `skills/brand-extract/` | How to find or extract any brand into the fixed kit shape |
 | `agents/` | researcher, brand-keeper, sketcher, explorer, critics (brand, layout, copy, craft, motion) |
 | `commands/` | /project /brief /moodboard /explore /pick /polish /compile /export /motion |
