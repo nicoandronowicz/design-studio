@@ -13,3 +13,4 @@ Third-party images are for internal reference. Keep them in the private artifact
 | Set | Date | Pieces | Board | Status |
 |---|---|---|---|---|
 | c1 | 2026-12-22 | 10 | https://claude.ai/artifact/J6uvgrRp9oMRuuSM1huHPU | done: `c1.json`. Critics do not rank like Nico above the weak pieces. Draft fix: `scale-v2-draft.md`, not in use until it passes a new set |
+| c2 | 2026-12-22 | 10 | https://claude.ai/artifact/JbnChSHjrmRRX7j2kWDvzo | waiting for Nico. Tests `scale-v2-draft.md` (frozen before this set) and `explorer-rules-v2-draft.md` |
