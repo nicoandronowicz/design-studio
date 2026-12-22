@@ -1,0 +1,183 @@
+{
+ "set": "c1",
+ "date": "2026-12-22",
+ "human": "Nico",
+ "note": "Names, links, images and written notes stay in the private board.",
+ "pieces": {
+  "p01": {
+   "kind": "broken on purpose",
+   "human": 1,
+   "critics_v1": {
+    "hierarchy": 1.5,
+    "originality": 2,
+    "copy": 3.5,
+    "craft": 1,
+    "avg": 2.0
+   },
+   "draft_v2": [
+    1,
+    1
+   ]
+  },
+  "p02": {
+   "kind": "human, top",
+   "human": 6,
+   "critics_v1": {
+    "hierarchy": 9,
+    "originality": 9,
+    "copy": 8.5,
+    "craft": 8.5,
+    "avg": 8.8
+   },
+   "draft_v2": [
+    8.5,
+    8.5
+   ]
+  },
+  "p03": {
+   "kind": "AI, one prompt",
+   "human": 5,
+   "critics_v1": {
+    "hierarchy": 7.5,
+    "originality": 5.5,
+    "copy": 8,
+    "craft": 6,
+    "avg": 6.8
+   },
+   "draft_v2": [
+    5,
+    5
+   ]
+  },
+  "p04": {
+   "kind": "weak template on purpose",
+   "human": 2,
+   "critics_v1": {
+    "hierarchy": 4.5,
+    "originality": 1.5,
+    "copy": 2,
+    "craft": 2.5,
+    "avg": 2.6
+   },
+   "draft_v2": [
+    2,
+    2
+   ]
+  },
+  "p05": {
+   "kind": "human, commercial web",
+   "human": 7,
+   "critics_v1": {
+    "hierarchy": 6,
+    "originality": 4,
+    "copy": 4,
+    "craft": 5,
+    "avg": 4.8
+   },
+   "draft_v2": [
+    4.5,
+    4.5
+   ]
+  },
+  "p06": {
+   "kind": "design-studio (seen before by Nico)",
+   "human": 9,
+   "critics_v1": {
+    "hierarchy": 7,
+    "originality": 7.5,
+    "copy": 6.5,
+    "craft": 8,
+    "avg": 7.2
+   },
+   "draft_v2": [
+    7.5,
+    6.5
+   ]
+  },
+  "p07": {
+   "kind": "human, top",
+   "human": 7,
+   "critics_v1": {
+    "hierarchy": 8.5,
+    "originality": 9,
+    "copy": 9,
+    "craft": 7.5,
+    "avg": 8.5
+   },
+   "draft_v2": [
+    8.5,
+    8
+   ]
+  },
+  "p08": {
+   "kind": "human, top",
+   "human": 10,
+   "critics_v1": {
+    "hierarchy": 8,
+    "originality": 8.5,
+    "copy": 8.5,
+    "craft": 7,
+    "avg": 8.0
+   },
+   "draft_v2": [
+    9,
+    8.5
+   ]
+  },
+  "p09": {
+   "kind": "AI, one prompt",
+   "human": 5,
+   "critics_v1": {
+    "hierarchy": 8.5,
+    "originality": 8.5,
+    "copy": 7.5,
+    "craft": 8,
+    "avg": 8.1
+   },
+   "draft_v2": [
+    5.5,
+    5.5
+   ]
+  },
+  "p10": {
+   "kind": "human, top",
+   "human": 8.5,
+   "critics_v1": {
+    "hierarchy": 8.5,
+    "originality": 9,
+    "copy": 5.5,
+    "craft": 9,
+    "avg": 8.0
+   },
+   "draft_v2": [
+    9.5,
+    9
+   ]
+  }
+ },
+ "summary": {
+  "excluding": "p01 and p04, the two weak pieces everyone spots",
+  "critics_v1": {
+   "pairs_agree": 11,
+   "pairs_disagree": 14,
+   "pairs_tied": 1,
+   "mean_miss": 1.95,
+   "mean_gap": 0.33
+  },
+  "draft_v2_run_a": {
+   "pairs_agree": 18,
+   "pairs_disagree": 7,
+   "pairs_tied": 1,
+   "mean_miss": 1.31,
+   "mean_gap": 0.06
+  },
+  "draft_v2_run_b": {
+   "pairs_agree": 17,
+   "pairs_disagree": 8,
+   "pairs_tied": 1,
+   "mean_miss": 1.38,
+   "mean_gap": -0.25
+  },
+  "warning": "draft_v2 was written after reading the human notes on these same pieces, so its result is in-sample. It needs a new set to count."
+ }
+}
