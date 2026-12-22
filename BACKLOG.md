@@ -22,7 +22,7 @@ The pilot ran (Our 3 new roles). What's left here makes every run cheaper to tru
 | 7 | **Copy round before visuals** | On social, the headline is often what separates a 7 from a 9. A copy agent writes 8-10 headline options, you pick 2-3, and explorers design with those. | S |
 | 8 | **Imagery and illustration** | HTML-only work tops out around 7-8 for anything that needs images. Add a per-project asset library (photos, 3D, illustrations) and generation through Figma's image and vector tools. | L |
 | 9 | ~~Motion pass~~ **Done** (`/motion`, motion skill, kit, QA). Next: GIF export, and motion for multi-frame formats. | M |
-| 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. Documents started: `doc-a4` + `scripts/pdf.mjs` + the PDF proposal (classic) delivery. | L |
+| 10 | **Multi-frame formats** | Carousels, slide decks, story sets. Needs consistency across frames: one shared system, frames designed together, and critics that review the set. Documents started: `doc-a4` + `scripts/pdf.mjs` + the PDF proposal (classic) delivery. Decks started: `scripts/deck.mjs` + the animated deck proposal delivery. | L |
 | 11 | **`/blend`** | Blends are common ("b's layout with d's type"). An explicit command that takes parts from named options beats a free-text note. | S |
 | 12 | ~~Image anchors for critics~~ **Tested 2026-12-22, didn't work**: a critic shown scored examples ordered 25 and 32 of 57 pairs like Nico (`studio/calibration/`). | - | S |
 | 13 | ~~Critic tuning check~~ **Closed 2026-12-22**: two blind sets showed critic scores don't rank good options, so critics now find flaws and only people score. | - | M |

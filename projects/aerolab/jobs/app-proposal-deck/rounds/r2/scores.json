@@ -1,0 +1,16 @@
+{
+  "job": "app-proposal-deck",
+  "round": 2,
+  "date": "2026-12-22",
+  "mode": "polish",
+  "options": {
+    "a": {
+      "direction": "Animated deck proposal",
+      "idea": "Restructured in sections, with dividers, real mockups and bento cases",
+      "human": {
+        "note": "25 notes. Main ones: icon-only tab bar, a traditional contents page, dividers with slide numbers, prototype playing in place and returning to its slide, high resolution wallpaper, even lines across bullets, one roadmap with row lines, a section about us with the shared history, centred logos, LinkedIn instead of CVs."
+      },
+      "status": "picked"
+    }
+  }
+}

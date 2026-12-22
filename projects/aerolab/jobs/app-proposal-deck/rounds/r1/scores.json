@@ -1,0 +1,16 @@
+{
+  "job": "app-proposal-deck",
+  "round": 1,
+  "date": "2026-12-22",
+  "mode": "explore",
+  "options": {
+    "a": {
+      "direction": "Animated deck proposal",
+      "idea": "First full deck: phone prototype, roadmap and price in one long run of slides",
+      "human": {
+        "note": "26 notes. Main ones: titles as labels instead of phrases, sections with an index, thinner phone bezel, screens matched to Figma in overlay, grain on gradients, subtler world map, more space above the footer, icons on lists, proactive moments, one high-level roadmap with QA and store approval, a branded bento for the main case, a price slide with less text, close signed by the studio."
+      },
+      "status": "rejected"
+    }
+  }
+}

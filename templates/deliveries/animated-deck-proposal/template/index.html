@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>[Client], a proposal by Aerolab</title>
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- Delivery: animated deck proposal. Spec and rules: README.md next to this template.
+     Replace every [bracketed] text. data-sec starts a section, data-t names a slide, data-i draws an icon.
+     Contents, dividers, header and slide numbers are generated, so slides can be moved or deleted freely. -->
+<body data-header="Aerolab + [Client]: [Project]" data-footer="Aerolab 2027">
+<main id="stage">
+
+<!-- Cover -->
+<section class="s sea cover" data-t="Cover"><canvas class="net"></canvas>
+  <div class="lock2" data-in="fade"><span class="clogo">[Client logo]</span><span>×</span><img src="assets/logos/aerolab-white.svg" alt="Aerolab"></div>
+  <h1>The app players<br>open <em>every week</em></h1><p class="lead" data-in>[Project name], [phase]</p>
+  <div class="float" style="right:170px;top:112px;rotate:4deg"><div data-in style="--i:5"><div data-flow="home" data-still data-z=".98"></div></div></div>
+</section>
+
+<!-- Contents: filled by deck.js -->
+<section class="s dusk" data-t="Contents"><h2>Contents</h2><div class="idx"></div></section>
+
+<!-- ===== Our Approach ===== -->
+<section class="s dusk div" data-sec="Our Approach" data-ic="compass"><div><span class="n" data-in></span><h1>Our Approach</h1></div><ol></ol></section>
+
+<!-- Context -->
+<section class="s deep" data-t="Context">
+  <div class="hd2" style="align-items:flex-start"><h2>Context</h2><p class="lead">What happens today, in one or two sentences from the client’s own brief.</p></div>
+  <svg class="pulse" viewBox="0 0 1920 560" aria-hidden="true"><defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" x2="1920" y1="0" y2="0"><stop stop-color="var(--accent)" stop-opacity=".25"/><stop offset=".2" stop-color="var(--accent)"/><stop offset=".48" stop-color="var(--accent)"/><stop offset=".62" stop-color="#8a877f"/><stop offset="1" stop-color="#8a877f" stop-opacity=".5"/></linearGradient><linearGradient id="pa" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs><path class="ar" fill="url(#pa)"/><path class="c" pathLength="1"/><g font-family="Repro,Inter" font-size="22" fill="#fcfcfc"><text x="690" y="58" text-anchor="middle">The peak</text><text x="1560" y="440" text-anchor="middle" opacity=".6">An ordinary week</text></g></svg>
+  <p class="note mt" data-in>Illustration of the pattern described in the brief, not usage data.</p>
+</section>
+
+<!-- Experience Pillars -->
+<section class="s foam" data-t="Experience Pillars">
+  <div class="hd2"><h2>Experience Pillars</h2><p class="lead">The few reasons this product exists.</p></div><div class="trio">
+    <div class="loop" data-in><span class="ib"><svg data-i="search"></svg></span><b>Ask</b><p>Players say what they want in their own words and get people worth playing with, with the reason why.</p></div>
+    <div class="loop" data-in><span class="ib"><svg data-i="sparkles"></svg></span><b>Match</b><p>The app looks for partners in the background and offers them at the pace each player chose.</p></div>
+    <div class="loop" data-in><span class="ib"><svg data-i="bell"></svg></span><b>Notify</b><p>A court opens up, the weather turns or an invite waits. The app sends one message with the reason.</p></div>
+  </div>
+</section>
+
+<!-- Ask for a Match -->
+<section class="s sea" data-t="Ask for a Match" id="prototype" data-keep>
+  <h2>Ask for a Match</h2><p class="lead" style="width:760px">An example question, answered.</p><p class="hint noprint">Tap the phone to explore it, or open the <a href="prototype.html">full prototype</a></p>
+  <div class="steps"><div class="li y" data-st="understand"><span class="ib"><svg data-i="message-square-quote"></svg></span><div><b>Understand</b><span>The question becomes filters: a sport, a day and a time.</span></div></div><div class="li y" data-st="find"><span class="ib"><svg data-i="search"></svg></span><div><b>Find</b><span>Search runs on the club’s own data, among active players.</span></div></div><div class="li y" data-st="rank"><span class="ib"><svg data-i="list-ordered"></svg></span><div><b>Rank</b><span>Code orders the results by signals the team can inspect.</span></div></div><div class="li y" data-st="explain"><span class="ib"><svg data-i="sparkles"></svg></span><div><b>Explain</b><span>The signals that decided the rank become the reasons.</span></div></div></div>
+  <div class="pr" style="right:300px;top:92px"><div data-flow="ask" data-z="1.02"></div></div>
+</section>
+
+<!-- Smart Matching -->
+<section class="s foam" data-t="Smart Matching">
+  <h2>Smart Matching</h2><p class="lead" style="width:760px">Every match arrives with its reasons, never a score.</p>
+  <div class="sig mt"><div class="y" data-in><svg data-i="sparkles"></svg>Free at the same time<small>Main reason</small></div><div class="y" data-in><svg data-i="calendar"></svg>Availability<small>Supporting</small></div><div class="y" data-in><svg data-i="activity"></svg>Same level<small>Supporting</small></div><div class="y" data-in><svg data-i="map-pin"></svg>Same club<small>Supporting</small></div><div class="" data-in><svg data-i="clock"></svg>Date of the last match<small>Not decisive here</small></div></div><svg class="wires" aria-hidden="true"></svg>
+  <div class="pr" style="right:290px;top:92px"><div data-in style="--i:4"><div data-flow="match" data-still data-z="1.02"></div></div></div>
+</section>
+
+<!-- Proactive Moments -->
+<section class="s dusk" data-t="Proactive Moments">
+  <div class="hd2"><h2>Proactive Moments</h2><p class="lead">Sent only when there is something useful to say.</p></div>
+  <div class="mom"><div class="mo" data-in="pop"><div class="t"><svg data-i="user-plus"></svg>Partner found<small>At launch</small></div><div class="nn"><i style="font-style:normal;font-weight:600">[A]</i><div><b>Nora is free on Saturday</b><p>She plays at your level, and court 2 is open at 9.</p></div></div></div><div class="mo" data-in="pop"><div class="t"><svg data-i="zap"></svg>Weather change<small>At launch</small></div><div class="nn"><i style="font-style:normal;font-weight:600">[A]</i><div><b>Rain at 6 pm</b><p>Court 5 is indoor and free. Move your match in one tap.</p></div></div></div><div class="mo" data-in="pop"><div class="t"><svg data-i="mail"></svg>Weekly digest<small>At launch</small></div><div class="nn"><i style="font-style:normal;font-weight:600">[A]</i><div><b>Your week at the club</b><p>Two people to play with and one tournament near you.</p></div></div></div><div class="mo" data-in="pop"><div class="t"><svg data-i="calendar-check"></svg>Match prep<small>Optional</small></div><div class="nn"><i style="font-style:normal;font-weight:600">[A]</i><div><b>Doubles tonight at 7</b><p>You play with Ines. Theo and Sam won their last three.</p></div></div></div><div class="mo" data-in="pop"><div class="t"><svg data-i="handshake"></svg>Follow-up<small>Optional</small></div><div class="nn"><i style="font-style:normal;font-weight:600">[A]</i><div><b>You played with Theo</b><p>Book the next one while you both have the date in mind.</p></div></div></div><div class="mo" data-in="pop"><div class="t"><svg data-i="star"></svg>Court rating<small>Concept</small></div><div class="nn"><i style="font-style:normal;font-weight:600">[A]</i><div><b>How was court 4?</b><p>One tap helps the club decide which net to change first.</p></div></div></div></div>
+</section>
+
+<!-- ===== Technology ===== -->
+<section class="s dusk div" data-sec="Technology" data-ic="layers"><div><span class="n" data-in></span><h1>Technology</h1></div><ol></ol></section>
+
+<!-- Architecture -->
+<section class="s deep" data-t="Architecture">
+  <div class="hd2"><h2>Architecture</h2><p class="lead">What exists, what this project extends and what is new.</p></div>
+  <div class="arc"><div data-in><div class="bxx x"><b>Current app</b><span>iOS and Android</span></div><div class="bxx"><b>Staff tools</b><span>Where the team works today</span></div></div>
+  <div data-in><div class="bxx new"><b>New service</b><span>Search, ranking and agents, in the client’s own cloud</span></div></div>
+  <div data-in><div class="bxx x"><b>Search index</b><span>Keyword and meaning</span></div><div class="bxx"><b>API</b><span>The only path to the records</span></div></div>
+  <div data-in><div class="bxx"><b>Source of record</b><span>CRM or database</span></div><div class="bxx"><b>Model providers</b><span>From the approved list</span></div></div></div>
+  <div class="lg" style="margin-top:48px;align-self:center"><span><i class="k1"></i>Exists today</span><span><i class="k2"></i>Extended in this project</span><span><i class="k3"></i>New in this project</span></div>
+</section>
+
+<!-- Matching Engine -->
+<section class="s dusk" data-t="Matching Engine">
+  <div class="hd2"><h2>Matching Engine</h2><p class="lead">Every result is stored with its signals, so the team can see why it was recommended.</p></div>
+  <div class="pipe"><div class="pc" data-in><span class="ib"><svg data-i="brain"></svg></span><h3>Understand</h3><p>A model turns the question into structured filters. It does not pick people.</p><div class="bx"><div class="tk t">Sport<span>Tennis</span></div><div class="tk t">Day<span>Saturday</span></div><div class="tk t">Time<span>Morning</span></div></div></div><div class="pc" data-in><span class="ib"><svg data-i="database"></svg></span><h3>Find</h3><p>The index searches by keyword and by meaning, with no second data store.</p><div class="bx"><div class="tk">Free on Saturday</div><div class="tk">Level 3 to 5</div><div class="tk">Same club</div></div></div><div class="pc" data-in><span class="ib"><svg data-i="list-ordered"></svg></span><h3>Rank</h3><p>Plain, testable code weighs the signals, so the same input gives the same order.</p><div class="bx"><div class="tk">Nora<span>1</span></div><div class="tk">Theo<span>2</span></div><div class="tk">Ines<span>3</span></div></div></div><div class="pc" data-in><span class="ib"><svg data-i="message-square-quote"></svg></span><h3>Explain</h3><p>A model words the reasons from the signals behind the rank, and each one is checked.</p><div class="bx"><div class="tk l">Free on Saturday</div><div class="tk l">Plays at your level</div><div class="tk l">3 matches together</div></div></div></div>
+</section>
+
+<!-- Controls and Monitoring -->
+<section class="s dark" data-t="Controls and Monitoring">
+  <div class="cols"><div style="width:640px;display:flex;flex-direction:column"><h2>Controls and Monitoring</h2><div class="mt" style="display:grid;gap:34px"><div class="li" ><span class="ib"><svg data-i="power"></svg></span><div><b>Pause in minutes</b><span>Any agent can be stopped for everyone without an app release.</span></div></div><div class="li" ><span class="ib"><svg data-i="gauge"></svg></span><div><b>Spending limits</b><span>One limit per player and one for the whole club, with current spend always visible.</span></div></div><div class="li" ><span class="ib"><svg data-i="eye"></svg></span><div><b>Traceable</b><span>Every recommendation shows why it was made, and is never repeated.</span></div></div></div></div><div style="flex:1;align-self:center" data-in><div class="con"><div class="ag"><svg data-i="users"></svg><span>Suggested partners</span><span class="st" id="flipl">Running</span><small>Weekly</small><span class="tgl" id="flip"></span></div><div class="ag"><svg data-i="zap"></svg><span>Weather changes</span><span class="st">Running</span><small>As needed</small><span class="tgl"></span></div><div class="ag"><svg data-i="mail"></svg><span>Club digest</span><span class="st">Running</span><small>Fridays</small><span class="tgl"></span></div><div class="ag" style="grid-template-columns:44px 1fr auto;color:var(--lil)"><svg data-i="sparkles"></svg><span>Why was Nora suggested?</span><small>Open trace</small></div></div><p class="note" style="margin-top:18px;text-align:right">Illustrative</p></div></div>
+</section>
+
+<!-- Quality and Performance -->
+<section class="s foam" data-t="Quality and Performance">
+  <div class="hd2"><h2>Quality and Performance</h2><p class="lead">In the first week we agree on what a good answer looks like, and test every change against it.</p></div><div class="facts"><div class="fact" data-in><b>&lt; 1 s</b><span>Regular search across the club, for 95% of queries</span></div><div class="fact" data-in><b>&lt; 4 s</b><span>First names in Ask for a Match, median time</span></div><div class="fact" data-in><b>&lt; 10 s</b><span>Full answer with its reasons, for 95% of queries</span></div><div class="fact" data-in><b>A/B</b><span>Tests for visible changes to search and matches</span></div></div><p class="note" style="margin-top:40px">Initial targets, confirmed on real data by [date].</p>
+</section>
+
+<!-- ===== Scope and Roadmap ===== -->
+<section class="s dusk div" data-sec="Scope and Roadmap" data-ic="route"><div><span class="n" data-in></span><h1>Scope and Roadmap</h1></div><ol></ol></section>
+
+<!-- Proposed Scope -->
+<section class="s foam" data-t="Proposed Scope">
+  <div class="hd2"><h2>Proposed Scope</h2><div class="lg" id="legend" style="padding-bottom:12px"></div></div><p class="lead" style="max-width:none;margin-top:16px"><span data-n="0"></span> of the <span data-n="all"></span> items fit in the first release.</p><div class="board" id="board"></div>
+</section>
+
+<!-- Roadmap Overview -->
+<section class="s light" data-t="Roadmap Overview">
+  <h2>Roadmap Overview</h2><div class="rm" id="rm"></div>
+</section>
+
+<!-- Milestones -->
+<section class="s foam" data-t="Milestones">
+  <div class="hd2"><h2>Milestones</h2><p class="lead">An internal release at each step, approved by [Client] before the next one.</p></div><div class="mst"><div class="z" data-in><span class="ib"><svg data-i="flag"></svg></span><small>[22 January]</small><b>Foundation</b><ul><li>Repo review and plan</li><li>Design direction</li><li>Acceptance criteria</li></ul></div><div class="z" data-in><span class="ib"><svg data-i="git-branch"></svg></span><small>[19 February]</small><b>Internal release 1</b><ul><li>Search and matching</li><li>iOS and Android</li><li>Last day to swap scope</li></ul></div><div class="z" data-in><span class="ib"><svg data-i="package"></svg></span><small>[5 March]</small><b>Internal release 2</b><ul><li>All first release items</li><li>Full QA complete</li><li>Store submission</li></ul></div><div class="" data-in><span class="ib"><svg data-i="users"></svg></span><small>[22 March]</small><b>Live test</b><ul><li>First group of players</li><li>Items accepted</li><li>Fixes sent over the air</li></ul></div><div class="" data-in><span class="ib"><svg data-i="rocket"></svg></span><small>[12 April]</small><b>Final launch</b><ul><li>Launch items</li><li>Public in both stores</li><li>Release approval</li></ul></div></div>
+</section>
+
+<!-- Assumptions and Risks -->
+<section class="s dusk" data-t="Assumptions and Risks">
+  <h2>Assumptions and Risks</h2><div class="cols mt" style="align-items:flex-start;flex:none"><div style="flex:1"><p class="sm" style="margin-bottom:12px">Needed from [Client]</p><table class="tbl" ><tr><td>[Date]</td><td>Access to the repo</td></tr><tr><td>[Date]</td><td>Approved AI providers and an owner for approvals</td></tr><tr><td>[Date]</td><td>App Store and Google Play accounts</td></tr><tr><td>[Date]</td><td>First comments from legal counsel</td></tr></table></div><div style="flex:1"><p class="sm" style="margin-bottom:12px">Risks and response</p><table class="tbl" ><tr><td>Unseen code</td><td>We review the repo as soon as it opens and raise any change in scope before signing.</td></tr><tr><td>Incomplete profiles</td><td>Players with little information get weaker matches. We measure this in week one.</td></tr><tr><td>Store review</td><td>Two weeks is usually enough, but review times and feedback can be unpredictable.</td></tr><tr><td>Not included</td><td>[What the client could assume is in, and is not]</td></tr></table></div></div>
+</section>
+
+<!-- ===== Aerolab ===== -->
+<section class="s dusk div" data-sec="Aerolab" data-ic="users"><div><span class="n" data-in></span><h1>Aerolab</h1></div><ol></ol></section>
+
+<!-- About Aerolab -->
+<section class="s dark" data-t="About Aerolab">
+  <!-- Team photo: <img class="shot" src="assets/team.webp" alt="" style="opacity:.32;filter:grayscale(1)"> -->
+  <h2 style="font-size:96px;width:1300px">About Aerolab</h2><p class="lead" style="font-size:34px;max-width:1060px">Product, design and engineering in one team since 2012. We are a team in Argentina, based in Buenos Aires, New York and Madrid.</p>
+  <div class="facts"><div class="fact" data-in><b><span data-count="350" style="all:unset"></span>+</b><span>Products launched</span></div><div class="fact" data-in><b><span data-count="5" style="all:unset"></span></b><span>Clients that became unicorns</span></div><div class="fact" data-in><b>B Corp</b><span>Certified</span></div><div class="fact" data-in><b>ISO 9001</b><span>Certified quality management</span></div></div>
+</section>
+
+<!-- Work with the Client -->
+<section class="s foam" data-t="Work with the Client">
+  <div class="hd2"><h2>Work with [Client]</h2><p class="lead">[Working together since year], on the same data this project uses.</p></div><div class="two mt"><div class="wk wh" data-in><h3>Platforms we build with [Client]</h3><div class="li" ><span class="ib"><svg data-i="layout-dashboard"></svg></span><div><b>[Platform]</b><span>What it is and who uses it, checked against<br>project records before it is written here.</span></div></div><div class="li" ><span class="ib"><svg data-i="database"></svg></span><div><b>[Platform]</b><span>One line on what it does for the client’s<br>team today, in words they would use.</span></div></div><div class="li" ><span class="ib"><svg data-i="map"></svg></span><div><b>[Platform]</b><span>Only work that shipped and is in use today.<br>Leave out anything that was cancelled.</span></div></div></div><div class="wk wh" data-in><h3>Our part in this project so far</h3><div class="li" ><span class="ib"><svg data-i="smartphone"></svg></span><div><b>[Contribution]</b><span>A concrete contribution with its date, such<br>as a prototype, a review or a data schema.</span></div></div><div class="li" ><span class="ib"><svg data-i="git-branch"></svg></span><div><b>[Contribution]</b><span>Something their team would recognise<br>because they used it or asked for it.</span></div></div><div class="li" ><span class="ib"><svg data-i="image"></svg></span><div><b>[Contribution]</b><span>Skip this slide for new clients. Use it only<br>when there is a real shared history.</span></div></div></div></div>
+</section>
+
+<!-- Delivery -->
+<section class="s dusk" data-t="Delivery">
+  <div class="hd2"><h2>Delivery</h2><p class="lead">A working product that meets every agreed requirement.</p></div><div class="trio">
+    <div class="loop g" data-in><span class="ib"><svg data-i="clipboard-check"></svg></span><b>Business owner approval</b><p>Criteria are agreed in week one. The business owner tests each item in the product, and it is done once approved.</p></div>
+    <div class="loop g" data-in><span class="ib"><svg data-i="wallet"></svg></span><b>Fixed price</b><p>It covers the agreed scope, working and approved. If an item takes longer than planned, the price stays the same.</p></div>
+    <div class="loop g" data-in><span class="ib"><svg data-i="users"></svg></span><b>One team</b><p>The people who design the product also build it, test it and support the launch, with a weekly demo and shared hours.</p></div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="s light" data-t="Clients">
+  <div class="hd2"><h2>Clients</h2><p class="lead">Pick companies this client knows or respects.</p></div><div class="lgw"><b style="font-weight:400;opacity:.45">[Logo 1]</b><b style="font-weight:400;opacity:.45">[Logo 2]</b><b style="font-weight:400;opacity:.45">[Logo 3]</b><b style="font-weight:400;opacity:.45">[Logo 4]</b><b style="font-weight:400;opacity:.45">[Logo 5]</b><b style="font-weight:400;opacity:.45">[Logo 6]</b><b style="font-weight:400;opacity:.45">[Logo 7]</b><b style="font-weight:400;opacity:.45">[Logo 8]</b><b style="font-weight:400;opacity:.45">[Logo 9]</b><b style="font-weight:400;opacity:.45">[Logo 10]</b><b style="font-weight:400;opacity:.45">[Logo 11]</b><b style="font-weight:400;opacity:.45">[Logo 12]</b><b style="font-weight:400;opacity:.45">[Logo 13]</b><b style="font-weight:400;opacity:.45">[Logo 14]</b></div>
+</section>
+
+<!-- Project Team -->
+<section class="s foam" data-t="Project Team">
+  <div class="hd2"><h2>Project Team</h2><p class="lead">One senior team, with shared working hours.</p></div><div class="ppl"><div class="role wh" data-in><div class="top"><span class="ib"><svg data-i="code"></svg></span><span class="todo in"><svg data-i="linkedin"></svg>Name</span></div><b>Product Engineer</b><p>Full-stack developer. Builds the app, the backend and the AI layer, with automated tests and store releases.</p></div><div class="role wh" data-in><div class="top"><span class="ib"><svg data-i="pen-tool"></svg></span><span class="todo in"><svg data-i="linkedin"></svg>Name</span></div><b>Design Engineer</b><p>Designs the new flows in the visual style of the product and refines them in code, screen by screen.</p></div><div class="role wh" data-in><div class="top"><span class="ib"><svg data-i="clipboard-check"></svg></span><span class="todo in"><svg data-i="linkedin"></svg>Name</span></div><b>Product Manager</b><p>Main contact for the client. Runs the plan, the weekly demo, QA and approvals, and reports progress weekly.</p></div></div>
+  <div class="ldr" data-in><span>Led by</span><div><span class="av2"></span><p>[Name]<span>Head of Engineering</span></p><span class="in todo" title="LinkedIn link pending"><svg data-i="linkedin"></svg></span></div><div><span class="av2"></span><p>[Name]<span>Head of Design</span></p><span class="in todo" title="LinkedIn link pending"><svg data-i="linkedin"></svg></span></div><div><span class="av2"></span><p>[Name]<span>Head of Production</span></p><span class="in todo" title="LinkedIn link pending"><svg data-i="linkedin"></svg></span></div></div>
+</section>
+
+<!-- ===== Selected Work ===== -->
+<section class="s dusk div" data-sec="Selected Work" data-ic="smartphone"><div><span class="n" data-in></span><h1>Selected Work</h1></div><ol></ol></section>
+
+<!-- Case Study -->
+<section class="s dark" data-t="Case Study">
+  <div class="bento" style="--c1:#1d1433;--c2:#6b3fd4;--c3:#ece4ff">
+    <div class="bt c1" data-in="pop" style="grid-area:a"><div class="slot">[Real product mockup]</div></div>
+    <div class="bt c2" data-in="pop" style="grid-area:b"><p>[Case logo]</p><h3 class="mt" style="font-size:52px">What the product does, in one line</h3><p>One or two sentences that sell the client’s product first, and our work second.</p></div>
+    <div class="bt c3" data-in="pop" style="grid-area:c"><div class="slot">[Real product mockup]</div></div>
+    <div class="bt c1" data-in="pop" style="grid-area:d"><h3 class="mt">[Number or fact]</h3><p>Only with a source the client allows us to share.</p></div>
+    <div class="bt c3" data-in="pop" style="grid-area:e"><h3>What Aerolab built</h3><p>The mobile app, from design to both stores, and the SDK that runs inside other products.</p></div>
+    <div class="bt c2" data-in="pop" style="grid-area:f"><h3 class="mt" style="font-size:27px">Live since [month year]</h3><p>[App Store] [Google Play]</p></div>
+  </div>
+</section>
+
+<!-- More Work -->
+<section class="s dark" data-t="More Work">
+  <h2>More Work</h2><div class="gal"><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#33283f,#1a1916)">[Case 1]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#0f5653,#1a1916)">[Case 2]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#5a2a1c,#1a1916)">[Case 3]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#203b83,#1a1916)">[Case 4]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#4a3a12,#1a1916)">[Case 5]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#3b1d3a,#1a1916)">[Case 6]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#1d4a35,#1a1916)">[Case 7]</div><div class="slot" style="height:620px;border-radius:28px;background:linear-gradient(160deg,#45403a,#1a1916)">[Case 8]</div></div>
+</section>
+
+<!-- ===== Investment ===== -->
+<section class="s dusk div" data-sec="Investment" data-ic="wallet"><div><span class="n" data-in></span><h1>Investment</h1></div><ol></ol></section>
+
+<!-- Investment -->
+<section class="s sea" data-t="Investment">
+  <h2>Investment</h2><div class="price" style="margin-top:84px"><small>USD</small><span data-count="00000"></span></div><p class="lead" style="font-size:34px;margin-top:40px">Fixed price for the full proposed scope <span class="todo">[amount in data-count]</span></p><div class="inc"><div data-in><svg data-i="layers"></svg>All scope items, including the ones after launch</div><div data-in><svg data-i="pen-tool"></svg>Design, development, QA and project management</div><div data-in><svg data-i="store"></svg>iOS and Android releases, with store approvals</div><div data-in><svg data-i="shield-check"></svg>Consent, data rights and documentation</div></div>
+</section>
+
+<!-- Payment Schedule -->
+<section class="s foam" data-t="Payment Schedule">
+  <div class="hd2"><h2>Payment Schedule</h2><p class="lead">The same total, invoiced in three parts as milestones are approved.</p></div><div class="ps"><div style="--i:0"><div class="top wh"><span class="ib"><svg data-i="flag"></svg></span><span>30%</span></div><b>[$]</b><p>Foundation approved</p><small style="margin:6px 0 0">[date]</small></div><div style="--i:1"><div class="top wh"><span class="ib"><svg data-i="git-branch"></svg></span><span>30%</span></div><b>[$]</b><p>Internal release 1 approved</p><small style="margin:6px 0 0">[date]</small></div><div style="--i:2"><div class="top wh"><span class="ib"><svg data-i="users"></svg></span><span>40%</span></div><b>[$]</b><p>Live test accepted</p><small style="margin:6px 0 0">[date]</small></div></div>
+</section>
+
+<!-- Ongoing Support -->
+<section class="s foam" data-t="Ongoing Support">
+  <div class="hd2"><h2>Ongoing Support</h2><p class="lead">An optional monthly subscription after launch.</p></div><div class="pl"><div class="wh" data-in><div style="display:flex;align-items:center;gap:20px"><span class="ib"><svg data-i="rocket"></svg></span><span>Full-time team</span></div><b>[$] <small>per month</small></b><p>A full-time Product Engineer with product management and design. New features every month, plus updates, security and incidents.</p></div><div class="wh" data-in><div style="display:flex;align-items:center;gap:20px"><span class="ib"><svg data-i="headset"></svg></span><span>Half-time team</span></div><b>[$] <small>per month</small></b><p>A half-time Product Engineer with product management and design. Updates, security, store requirements and incidents.</p></div></div>
+</section>
+
+<!-- Close: signed by the studio, no date or call to action -->
+<section class="s sea cover" data-t="Close"><canvas class="net"></canvas><h1 style="font-size:150px">Let’s build it<br><em>together</em></h1><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:96px" data-in><img src="assets/logos/aerolab-white.svg" alt="Aerolab" style="height:52px"><p class="lead" style="margin:0">aerolab.co</p></div></section>
+
+<!-- ===== Appendix ===== -->
+<section class="s dusk div" data-sec="Appendix" data-ic="file-check"><div><span class="n" data-in></span><h1>Appendix</h1></div><ol></ol></section>
+
+<!-- Scope Detail -->
+<section class="s light xs" data-t="Scope Detail">
+  <h2>Scope Detail</h2><table class="tbl" id="scope"></table>
+</section>
+
+<!-- Commercial Terms -->
+<section class="s light" data-t="Commercial Terms">
+  <h2>Commercial Terms</h2><div class="mt"><table class="tbl" style="font-size:25px"><tr><td>Scope swaps</td><td>Until [date], items whose development has not started can be swapped for others of the same size, at no cost.</td></tr><tr><td>Agreement</td><td>Fixed-scope SOW under a master services agreement, with milestone invoices in USD.</td></tr><tr><td>Third-party costs</td><td>AI models, cloud and store fees run on the client’s accounts.</td></tr><tr><td>References</td><td><span class="todo">[Two or three contacts]</span></td></tr></table></div>
+</section>
+
+</main>
+<div id="hud"><button id="prev" aria-label="Previous slide">←</button><span id="num"></span><button id="next" aria-label="Next slide">→</button></div><div id="prog"></div>
+<script src="icons.js"></script><script src="world.js"></script><script src="app.js"></script><script src="phone.js"></script><script src="content.js"></script><script src="deck.js"></script>
+</body>
+</html>

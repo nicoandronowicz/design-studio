@@ -47,6 +47,7 @@ flowchart LR
 | 6. Export | `/export <job> r2/b figma` | Final files | PNG, PDF, Figma page, code or video |
 | + Motion | `/motion <job>` | Motion brief gate, loop built from the motion template, automated QA, critic loop until nothing is broken | A seamless looping MP4 |
 | + Documents | (delivery: PDF proposal classic) | Content gate first, then the A4 template filled and checked by `scripts/pdf.mjs` | One PDF in the studio's brand, client logo only |
+| + Proposal decks | (delivery: animated deck proposal) | Content gate first, then an HTML deck with a tappable phone prototype, checked by `scripts/deck.mjs` | A live deck and its PDF |
 
 Between 5 and 6, `/polish <job> r1/b` takes one option and makes 3 variants that each solve your notes a different way. Repeat until it scores 9+.
 
@@ -91,7 +92,8 @@ Works best with the Refero MCP, the Figma MCP (for export) and the `no-ai-slop`,
 | `commands/` | /project /brief /moodboard /explore /pick /polish /compile /export /motion |
 | `scripts/render.mjs` | HTML to PNG (Playwright) |
 | `scripts/pdf.mjs` | Multi-page HTML to one PDF, page PNGs and a contact sheet, with layout checks (footer collisions, placeholders, page numbers, font fallback) |
-| `templates/deliveries/` | Delivery presets: spec, checklist and starting template per kind of piece (`pdf-proposal-classic`) |
+| `templates/deliveries/` | Delivery presets: spec, checklist and starting template per kind of piece (`pdf-proposal-classic`, `animated-deck-proposal`) |
+| `scripts/deck.mjs` | Animated deck proposal: scaffold a deck, check it (safe zone, even lines, titles, images, logos, prototype behaviour), screenshots and PDF |
 | `scripts/moodboard.mjs` | Builds a moodboard board from sketches and references; `--inline` for a self-contained file |
 | `scripts/canvas.mjs` | Builds a round's side-by-side board; `--inline` for a self-contained file |
 | `scripts/board.mjs` | Brand board (claude.ai artifact): `build` the page, `seed` rounds, pieces and kit, `sync` everyone's scores and notes back into the repo |

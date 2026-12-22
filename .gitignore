@@ -19,3 +19,7 @@ node_modules/
 
 # Motion review renders are rebuildable; only final videos in export/ are committed
 **/motion/review/
+
+# Decks: font files are copied in from the private fonts, shots are rebuildable
+templates/deliveries/animated-deck-proposal/template/assets/fonts/*
+!templates/deliveries/animated-deck-proposal/template/assets/fonts/.gitkeep

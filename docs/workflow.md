@@ -58,6 +58,18 @@ Say it plainly: "armame la propuesta para X en PDF", "la proposal clásica para 
 | Layout | Fills the template (cover with In short, context and stats, numbered scopes, feature cards with icons, rollout, roadmap, team, investment with total, assumptions, terms used, next steps), drops what isn't needed, renders with `scripts/pdf.mjs` and fixes what it flags (placeholders, footer collisions, page numbers, font fallback). Critics review the pages at 2x. | **Gate:** score and notes on the PDF. |
 | Export | One PDF into `export/`, committed. Figma A4 frames only if you ask. | Send it. |
 
+## 4. Animated deck proposal
+
+Say it plainly: "armemos la propuesta para el RFP de X, como la de la app", "un deck animado con prototipo para Y". Claude picks the **animated deck proposal** delivery: a 1920 x 1080 deck that plays in the browser, with a phone the client can tap, plus its PDF. Spec, rules and template: `templates/deliveries/animated-deck-proposal/`.
+
+| Step | Claude | You |
+|---|---|---|
+| Read | The brief or RFP, past calls and decks, and what we know about the client. A short list of questions for them, by theme. | Point to the sources. Send the questions. |
+| Content | Slide list by section, copy, scope with sizes and dates, roadmap, price and payments, each claim with its source. | **Gate:** approve content and numbers. |
+| Build | Copies the template to a private repo, applies the client's colors and real UI, runs `scripts/deck.mjs check` and the critics. | Nothing. |
+| Review | Sends the live deck and the PDF. | **Gate:** numbered notes, as many as you want. Two rounds took the first one to a 9-10. |
+| Export | PDF and deck folder in the private repo. Goes online only if you say so. | Share the link. |
+
 ## What you always do
 
 1. Approve or correct at each gate. Nothing moves past a gate without you.

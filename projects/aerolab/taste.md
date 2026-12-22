@@ -38,6 +38,17 @@ From the Endeavor One 2027 proposal (Nov 2026), Nico's feedback. Spec: `template
 - One PDF file at the end, never one file per page. [endeavor-proposal] (weak)
 - Liked the result as a whole: "whatever skill or combination of things you used, keep them". [endeavor-proposal]
 
+## Proposal decks (animated)
+From the app proposal of December 2026: 51 notes in two rounds, then 9.5. Full rules: `templates/deliveries/animated-deck-proposal/README.md`.
+- Titles are one to three word labels; no slogans, no AI or colloquial lines. Same as in documents. [app-proposal-deck, endeavor-proposal]
+- Show the product working inside the slide instead of linking out to it. [app-proposal-deck] (weak)
+- Contents and dividers read like a book index: names and slide numbers, no chips. [app-proposal-deck] (weak)
+- Icons on every list, and the same number of text lines on every item. [app-proposal-deck] (weak)
+- Dark gradients need grain; background art stays subtle and doesn't float. [app-proposal-deck] (weak)
+- Generous space above the footer; footer in small, faint caps. [app-proposal-deck] (weak)
+- Price slide: the number, one line, what it includes. Anything else goes on another slide. [app-proposal-deck] (weak)
+- Cases in the case's own brand, as a bento with real mockups, never one cropped image. [app-proposal-deck] (weak)
+
 ## Open questions
 - Is the minimal Aerolab system getting too small and boring? Nico, board 2026-12-18, on the wind pattern (8, down from 9): "el brand ya está quedando chico y aburrido". Dots rescored 8.5 (from 9): sober, less room to go wrong. Nico confirmed it's about the brand, not the piece.
 - **Rebrand coming.** The brand team is building a new system with new guidelines (Nico, 2026-12-18). Until it lands, keep using the current kit and don't redesign the brand inside a job. When it arrives: extract it as kit v2 (brand-extract skill, approval gate), keep v1 in `brand/v1/` for reference, and re-check every rule in this file against v2 before agents use it. Rules marked (weak) are the first to drop.

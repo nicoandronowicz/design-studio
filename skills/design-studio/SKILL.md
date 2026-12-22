@@ -63,8 +63,11 @@ A delivery is a preset that fixes the format, the template, the render and expor
 |---|---|---|---|---|
 | Social / static (default) | Posts, carousels, slides, sections, banners | From the request (`templates/formats.json`) | As in the setup card above | `render.mjs`, `/export` |
 | **PDF proposal (classic)** (`templates/deliveries/pdf-proposal-classic/`) | Client proposals, quotes, one-pagers and short documents someone reads without a presenter ("una propuesta en PDF", "la proposal clásica", "PDF para mandar") | `doc-a4`, 3-5 pages | 1 variant, one-shot + 1 polish, moodboard off, stops at brief (content) and final. The system is fixed: no A-E directions; 2 variants only to compare section order or density | `scripts/pdf.mjs` (one PDF + page PNGs + contact sheet + checks) |
+| **Animated deck proposal** (`templates/deliveries/animated-deck-proposal/`) | Bids and RFPs, product proposals that have to impress ("una propuesta como la de la app", "deck animado", "presentación con prototipo") | 1920 x 1080 HTML deck with a tappable phone prototype, plus PDF | 1 variant, one-shot + 2 polish, moodboard off, stops at brief (content) and at each full deck. The system is fixed; the client's accent colors and real UI go in | `scripts/deck.mjs` (`new`, `check`, `shots`, `pdf`) |
 
-For a document delivery, the brief gate is the **content** gate: copy and numbers are approved before layout, from the source the person names (usually a Notion draft). A deck stays a Slides/slide-16x9 job, not this delivery.
+For both proposal deliveries, the brief gate is the **content** gate: copy and numbers are approved before layout, from the source the person names (usually a Notion draft or the client's RFP). Use the PDF when the client reads it alone, the animated deck when it is presented or has to stand out. A deck that isn't a proposal, or that the team will edit in Figma, stays a Slides/slide-16x9 job.
+
+Client decks never live in this repo: it is public. Put them in `Aerolab/proposals` or the client's private project.
 
 ### Reading replies at gates
 
@@ -221,7 +224,7 @@ Who reads what:
 ## Review medium: HTML + canvas
 
 Work is HTML/CSS, one self-contained file per option, at the exact canvas size from `templates/formats.json`.
-- Render each with `node scripts/render.mjs <index.html> <WxH>`. Multi-page documents (`"pages": true` formats) use `node scripts/pdf.mjs <index.html>` instead: one PDF, page PNGs and a `shot.png` contact sheet the canvas picks up.
+- Render each with `node scripts/render.mjs <index.html> <WxH>`. Multi-page documents (`"pages": true` formats) use `node scripts/pdf.mjs <index.html>` instead: one PDF, page PNGs and a `shot.png` contact sheet the canvas picks up. Animated decks use `node scripts/deck.mjs shots <deck>`, which writes the same `shot.png`.
 - Build the round's board with `node scripts/canvas.mjs <rounds/rN>`. It writes `canvas.html` with all options and their ideas, shuffled and without critic opinions, and opens it in the browser when running on a desktop.
 - In a cloud session with no browser, publish `canvas.html` as an Artifact (built with `--inline`) and give the human the link.
 

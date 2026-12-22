@@ -1,0 +1,17 @@
+{
+  "job": "app-proposal-deck",
+  "round": 3,
+  "date": "2026-12-22",
+  "mode": "polish",
+  "options": {
+    "a": {
+      "direction": "Animated deck proposal",
+      "idea": "Prototype inside the slide, book-style index, single roadmap, section about the shared history",
+      "human": {
+        "score": 9.5,
+        "note": "Creo que está espectacular (9 o 10 fácil). (score inferred: the middle of the range he gave)"
+      },
+      "status": "picked"
+    }
+  }
+}
