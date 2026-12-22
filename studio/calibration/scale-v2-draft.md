@@ -1,5 +1,7 @@
 # How to score
 
+> **Rejected 2026-12-22.** It fitted set c1, whose notes it was written from, and lost to the current scale in c2. Kept as a record; do not use.
+
 Give one overall score, 1-10, as a design director deciding what the studio puts its name on. Overall impression first, then reasons. Do not average sub-scores.
 
 | Score | Means |

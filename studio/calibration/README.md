@@ -12,5 +12,20 @@ Third-party images are for internal reference. Keep them in the private artifact
 
 | Set | Date | Pieces | Board | Status |
 |---|---|---|---|---|
-| c1 | 2026-12-22 | 10 | https://claude.ai/artifact/J6uvgrRp9oMRuuSM1huHPU | done: `c1.json`. Critics do not rank like Nico above the weak pieces. Draft fix: `scale-v2-draft.md`, not in use until it passes a new set |
-| c2 | 2026-12-22 | 10 | https://claude.ai/artifact/JbnChSHjrmRRX7j2kWDvzo | waiting for Nico. Tests `scale-v2-draft.md` (frozen before this set) and `explorer-rules-v2-draft.md` |
+| c1 | 2026-12-22 | 10 | https://claude.ai/artifact/J6uvgrRp9oMRuuSM1huHPU | done: `c1.json`. Critics do not rank like Nico above the weak pieces. Draft fix `scale-v2-draft.md` was rejected in c2 |
+| c2 | 2026-12-22 | 10 | https://claude.ai/artifact/JbnChSHjrmRRX7j2kWDvzo | done: `c2.json`. Both drafts failed: scale v2 ranks worse than the current scale out of sample, and the draft explorer rules lost both pairs |
+
+## What two sets say (2026-12-22)
+
+Counting only the pieces Nico scored above 2, across both sets (57 pairs):
+
+| Critic | Same order as Nico | Opposite order | Tied |
+|---|---|---|---|
+| Current critics, plain average | 29 | 26 | 2 |
+| Critic with the other set as examples, run 1 | 25 | 25 | 7 |
+| Critic with the other set as examples, run 2 | 32 | 20 | 5 |
+
+- Scale v2 looked good on c1, where it was written, and fell to 10 and 12 of 31 pairs on c2 (current critics: 18 of 31).
+- None of these is reliable enough to rank good options. Do not write another scale from the same twenty pieces.
+- Critics are too low on human work with a strong personality and a visible flaw, and too high on tidy but empty work.
+- Nothing in the workflow has changed yet because of these sets.

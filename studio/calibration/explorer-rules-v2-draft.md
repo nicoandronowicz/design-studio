@@ -1,5 +1,7 @@
 # Explorer rules, draft v2
 
+> **Rejected 2026-12-22.** Lost both pairs in c2 (10 vs 9, 8 vs 5). Likely reason, from the notes and not tested: "build depth" and "finish it" push the piece to pile on effects. Kept as a record; do not use.
+
 Not in use. Written from the notes in set c1 and tested in c2 against the current rules in `agents/explorer.md`, two briefs, one piece per rule set.
 
 - One idea, and a world around it. Before layout, name the world in one sentence (place, light, material, era) and make every choice belong to it.

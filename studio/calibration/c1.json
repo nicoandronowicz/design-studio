@@ -179,5 +179,84 @@
    "mean_gap": -0.25
   },
   "warning": "draft_v2 was written after reading the human notes on these same pieces, so its result is in-sample. It needs a new set to count."
+ },
+ "examples_test": {
+  "what": "Critic shown the other set (images, scores, notes) as examples, then asked to predict this one. Out of sample.",
+  "scores": {
+   "p01": [
+    1,
+    1
+   ],
+   "p02": [
+    9.5,
+    9
+   ],
+   "p03": [
+    5,
+    5
+   ],
+   "p04": [
+    2,
+    1.5
+   ],
+   "p05": [
+    5,
+    4.5
+   ],
+   "p06": [
+    7.5,
+    6.5
+   ],
+   "p07": [
+    9,
+    9
+   ],
+   "p08": [
+    8.5,
+    8.5
+   ],
+   "p09": [
+    8,
+    7.5
+   ],
+   "p10": [
+    10,
+    10
+   ]
+  },
+  "all_ten": [
+   {
+    "pairs_agree": 32,
+    "pairs_disagree": 10,
+    "pairs_tied": 1,
+    "mean_miss": 1.5
+   },
+   {
+    "pairs_agree": 32,
+    "pairs_disagree": 10,
+    "pairs_tied": 1,
+    "mean_miss": 1.6
+   }
+  ],
+  "above_2": [
+   {
+    "pairs_agree": 15,
+    "pairs_disagree": 10,
+    "pairs_tied": 1,
+    "mean_miss": 1.88
+   },
+   {
+    "pairs_agree": 15,
+    "pairs_disagree": 10,
+    "pairs_tied": 1,
+    "mean_miss": 1.94
+   }
+  ],
+  "critics_v1_above_2": {
+   "pairs_agree": 11,
+   "pairs_disagree": 14,
+   "pairs_tied": 1,
+   "mean_miss": 1.95
+  }
  }
 }

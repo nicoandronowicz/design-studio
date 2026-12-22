@@ -1,0 +1,300 @@
+{
+ "set": "c2",
+ "date": "2026-12-22",
+ "human": "Nico",
+ "note": "Names of third parties, links, images and written notes stay in the private board. Scale v2 was frozen before this set, so its result here is out-of-sample.",
+ "pieces": {
+  "p01": {
+   "kind": "human",
+   "human": 9,
+   "critics_v1": {
+    "hierarchy": 7,
+    "originality": 7,
+    "copy": 6,
+    "craft": 7,
+    "avg": 6.8
+   },
+   "draft_v2": [
+    8,
+    8
+   ]
+  },
+  "p02": {
+   "kind": "design-studio, current explorer rules",
+   "brief": "lumbre",
+   "human": 8,
+   "critics_v1": {
+    "hierarchy": 8,
+    "originality": 8.5,
+    "copy": 8.5,
+    "craft": 7.5,
+    "avg": 8.1
+   },
+   "draft_v2": [
+    7.5,
+    8
+   ]
+  },
+  "p03": {
+   "kind": "design-studio, current explorer rules",
+   "brief": "nocturna",
+   "human": 10,
+   "critics_v1": {
+    "hierarchy": 8.5,
+    "originality": 9,
+    "copy": 8,
+    "craft": 8,
+    "avg": 8.4
+   },
+   "draft_v2": [
+    8,
+    8.5
+   ]
+  },
+  "p04": {
+   "kind": "human",
+   "human": 9,
+   "critics_v1": {
+    "hierarchy": 4,
+    "originality": 6,
+    "copy": 6.5,
+    "craft": 4.5,
+    "avg": 5.2
+   },
+   "draft_v2": [
+    6,
+    6.5
+   ]
+  },
+  "p05": {
+   "kind": "human",
+   "human": 2,
+   "critics_v1": {
+    "hierarchy": 6.5,
+    "originality": 4.5,
+    "copy": 8.5,
+    "craft": 6.5,
+    "avg": 6.5
+   },
+   "draft_v2": [
+    4.5,
+    4.5
+   ]
+  },
+  "p06": {
+   "kind": "human",
+   "human": 7,
+   "critics_v1": {
+    "hierarchy": 7.5,
+    "originality": 4.5,
+    "copy": 5,
+    "craft": 7,
+    "avg": 6.0
+   },
+   "draft_v2": [
+    6,
+    5.5
+   ]
+  },
+  "p07": {
+   "kind": "human",
+   "human": 10,
+   "critics_v1": {
+    "hierarchy": 6.5,
+    "originality": 7.5,
+    "copy": 6.5,
+    "craft": 7,
+    "avg": 6.9
+   },
+   "draft_v2": [
+    7,
+    7
+   ]
+  },
+  "p08": {
+   "kind": "design-studio, draft explorer rules",
+   "brief": "nocturna",
+   "human": 9,
+   "critics_v1": {
+    "hierarchy": 7.5,
+    "originality": 8.5,
+    "copy": 8,
+    "craft": 8,
+    "avg": 8.0
+   },
+   "draft_v2": [
+    8.5,
+    9
+   ]
+  },
+  "p09": {
+   "kind": "design-studio, draft explorer rules",
+   "brief": "lumbre",
+   "human": 5,
+   "critics_v1": {
+    "hierarchy": 8,
+    "originality": 8.5,
+    "copy": 7.5,
+    "craft": 8,
+    "avg": 8.0
+   },
+   "draft_v2": [
+    9,
+    9
+   ]
+  },
+  "p10": {
+   "kind": "human",
+   "human": 7,
+   "critics_v1": {
+    "hierarchy": 6.5,
+    "originality": 7.5,
+    "copy": 4.5,
+    "craft": 7.5,
+    "avg": 6.5
+   },
+   "draft_v2": [
+    8.5,
+    8.5
+   ]
+  }
+ },
+ "summary": {
+  "all_ten": {
+   "critics_v1": {
+    "pairs_agree": 24,
+    "pairs_disagree": 14,
+    "pairs_tied": 2,
+    "mean_miss": 2.09,
+    "mean_gap": -0.56
+   },
+   "draft_v2_run_a": {
+    "pairs_agree": 19,
+    "pairs_disagree": 18,
+    "pairs_tied": 3,
+    "mean_miss": 1.9,
+    "mean_gap": -0.3
+   },
+   "draft_v2_run_b": {
+    "pairs_agree": 21,
+    "pairs_disagree": 16,
+    "pairs_tied": 3,
+    "mean_miss": 1.75,
+    "mean_gap": -0.15
+   }
+  },
+  "without_p05": {
+   "critics_v1": {
+    "pairs_agree": 18,
+    "pairs_disagree": 12,
+    "pairs_tied": 1,
+    "mean_miss": 1.82,
+    "mean_gap": -1.12
+   },
+   "draft_v2_run_a": {
+    "pairs_agree": 10,
+    "pairs_disagree": 18,
+    "pairs_tied": 3,
+    "mean_miss": 1.83,
+    "mean_gap": -0.61
+   },
+   "draft_v2_run_b": {
+    "pairs_agree": 12,
+    "pairs_disagree": 16,
+    "pairs_tied": 3,
+    "mean_miss": 1.67,
+    "mean_gap": -0.44
+   }
+  }
+ },
+ "explorer_rules": {
+  "nocturna": {
+   "current": 10,
+   "draft": 9
+  },
+  "lumbre": {
+   "current": 8,
+   "draft": 5
+  },
+  "result": "Current rules won both pairs. Draft rejected."
+ },
+ "examples_test": {
+  "what": "Critic shown the other set (images, scores, notes) as examples, then asked to predict this one. Out of sample.",
+  "scores": {
+   "p01": [
+    8.5,
+    8.5
+   ],
+   "p02": [
+    7,
+    7
+   ],
+   "p03": [
+    8,
+    8
+   ],
+   "p04": [
+    5,
+    5
+   ],
+   "p05": [
+    5.5,
+    5.5
+   ],
+   "p06": [
+    7,
+    6.5
+   ],
+   "p07": [
+    8,
+    8.5
+   ],
+   "p08": [
+    8.5,
+    7.5
+   ],
+   "p09": [
+    8.5,
+    7.5
+   ],
+   "p10": [
+    8.5,
+    8.5
+   ]
+  },
+  "all_ten": [
+   {
+    "pairs_agree": 18,
+    "pairs_disagree": 16,
+    "pairs_tied": 6,
+    "mean_miss": 1.85
+   },
+   {
+    "pairs_agree": 25,
+    "pairs_disagree": 11,
+    "pairs_tied": 4,
+    "mean_miss": 1.85
+   }
+  ],
+  "above_2": [
+   {
+    "pairs_agree": 10,
+    "pairs_disagree": 15,
+    "pairs_tied": 6,
+    "mean_miss": 1.67
+   },
+   {
+    "pairs_agree": 17,
+    "pairs_disagree": 10,
+    "pairs_tied": 4,
+    "mean_miss": 1.67
+   }
+  ],
+  "critics_v1_above_2": {
+   "pairs_agree": 18,
+   "pairs_disagree": 12,
+   "pairs_tied": 1,
+   "mean_miss": 1.82
+  }
+ }
+}
