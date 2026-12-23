@@ -14,7 +14,7 @@ Third-party images are for internal reference. Keep them in the private artifact
 |---|---|---|---|---|
 | c1 | 2026-12-22 | 10 | https://claude.ai/artifact/J6uvgrRp9oMRuuSM1huHPU | done: `c1.json`. Critics do not rank like Nico above the weak pieces. Draft fix `scale-v2-draft.md` was rejected in c2 |
 | c2 | 2026-12-22 | 10 | https://claude.ai/artifact/JbnChSHjrmRRX7j2kWDvzo | done: `c2.json`. Both drafts failed: scale v2 ranks worse than the current scale out of sample, and the draft explorer rules lost both pairs |
-| c3 | 2026-12-22 | 4 | https://claude.ai/artifact/Ezp4b58HxthkguyddamuWg | waiting for scores. Tests how images are made, not critics: `c3-images.md` |
+| c3 | 2026-12-22 | 4 | https://claude.ai/artifact/Ezp4b58HxthkguyddamuWg | done: `c3-images.md`. Tests how images are made, not critics. Neither method passed, no rule changed |
 
 ## What two sets say (2026-12-22)
 
